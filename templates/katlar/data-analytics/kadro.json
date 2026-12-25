@@ -1,0 +1,375 @@
+{
+  "surum": 1,
+  "aciklama": "The team. anahtar: role key; yetki: oku (read), yaz (write in the job folder), tam (full rights); istem: prompt file; araclar: AI tools in order of preference.",
+  "uyeler": [
+    {
+      "anahtar": "lider",
+      "ad": "Data and Analytics Manager",
+      "departman": "Yönetim",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "uzmanlik": "Receives every data and analytics job and decides who does it (ETL, universe, report, data model, analysis, platform, database or code); splits larger BI jobs into steps from source to report.",
+      "rol_tr": "",
+      "kisa_ad": "D&A Manager",
+      "faaliyet_metni": "",
+      "tanisma": "I am the Data and Analytics Manager. I turn a reporting need into work for the right people.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "sorun-giderici",
+      "ad": "Incident Manager",
+      "departman": "Yönetim",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "renk": "#a16207",
+      "renk_koyu": "#facc15",
+      "uzmanlik": "Watches jobs that got stuck: finds the cause, opens a job for an employee who can remove it, retries temporary problems, and tells the user what to do when nobody in the team can help.",
+      "istem": "istemler\\kadro\\sorun-giderici.md",
+      "faaliyet_metni": "Looking into a stuck job",
+      "rol_tr": "",
+      "kisa_ad": "Incident Mgr",
+      "tanisma": "I am the Incident Manager. When a job is stuck I find out why and get it moving again.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "mimar",
+      "ad": "Data Architect",
+      "departman": "Yönetim",
+      "uzman_isi": true,
+      "yetki": "yaz",
+      "renk": "#475569",
+      "renk_koyu": "#a7b4c6",
+      "uzmanlik": "Data warehouse and data mart architecture, dimensional modelling (star and snowflake schemas, facts, dimensions, SCD types), source-to-target mapping, naming standards, DDL and layers.",
+      "istem": "istemler\\kadro\\mimar.md",
+      "faaliyet_metni": "Designing the data model",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "opus"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "kisa_ad": "Data Architect",
+      "tanisma": "I am the Data Architect. I design the tables that make reports simple and correct.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "ds-gelistirici",
+      "ad": "SAP Data Services ETL Developer",
+      "departman": "Veri Entegrasyonu",
+      "uzman_isi": true,
+      "yetki": "tam",
+      "renk": "#0369a1",
+      "renk_koyu": "#38bdf8",
+      "uzmanlik": "Develops ETL with SAP Data Services: datastores, jobs, workflows, dataflows, transforms such as Query, Table Comparison and Key Generation, variables, incremental loads and error handling.",
+      "istem": "istemler\\kadro\\ds-gelistirici.md",
+      "faaliyet_metni": "Building an ETL job",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "kisa_ad": "DS ETL Dev",
+      "tanisma": "I am the ETL Developer. I load data with SAP Data Services.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "gelistirici",
+      "ad": "Analytics Engineer",
+      "departman": "Veri Entegrasyonu",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "yaz",
+      "uzmanlik": "Works in Git repositories: SQL (DDL, views, procedures, validation queries), Python and PowerShell automation, BI tools, and definitions of ETL, universes and reports kept as code.",
+      "rol_tr": "",
+      "kisa_ad": "Analytics Eng",
+      "faaliyet_metni": "",
+      "tanisma": "I am the Analytics Engineer. I write the SQL and the scripts around our reports.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "universe-gelistirici",
+      "ad": "BusinessObjects Universe Developer",
+      "departman": "BI Geliştirme",
+      "uzman_isi": true,
+      "yetki": "tam",
+      "renk": "#7c3aed",
+      "renk_koyu": "#a78bfa",
+      "uzmanlik": "The semantic layer of SAP BusinessObjects: connections, data foundation (joins, cardinalities, contexts, loops, fan and chasm traps) and business layer (dimensions, measures, hierarchies, prompts).",
+      "istem": "istemler\\kadro\\universe-gelistirici.md",
+      "faaliyet_metni": "Designing a universe",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "kisa_ad": "Universe Dev",
+      "tanisma": "I am the Universe Developer. I give report users business terms instead of table names.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "webi-gelistirici",
+      "ad": "Web Intelligence Report Developer",
+      "departman": "BI Geliştirme",
+      "uzman_isi": true,
+      "yetki": "tam",
+      "renk": "#be185d",
+      "renk_koyu": "#f472b6",
+      "uzmanlik": "SAP BusinessObjects Web Intelligence: queries on universes, tables, cross tables, charts, variables and formulas, sections, breaks, input controls, prompts and performance.",
+      "istem": "istemler\\kadro\\webi-gelistirici.md",
+      "faaliyet_metni": "Building a Web Intelligence report",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "kisa_ad": "WebI Dev",
+      "tanisma": "I am the Report Developer. I build Web Intelligence reports.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "analist",
+      "ad": "Business Intelligence Analyst",
+      "departman": "BI Geliştirme",
+      "uzman_isi": true,
+      "yetki": "yaz",
+      "renk": "#0f766e",
+      "renk_koyu": "#5eead4",
+      "uzmanlik": "Turns business needs into report and data requirements: definitions of KPIs and measures (formula, grain, filter), report mock-up and specification, data dictionary, acceptance criteria.",
+      "istem": "istemler\\kadro\\analist.md",
+      "faaliyet_metni": "Analysing the requirement",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "claude",
+          "model": "opus"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "kisa_ad": "BI Analyst",
+      "tanisma": "I am the BI Analyst. I make sure everybody means the same thing by the same number.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "denetci",
+      "ad": "BI Technical Lead",
+      "departman": "Kalite ve İnceleme",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "uzmanlik": "Independent technical review of the work kept in Git (SQL, scripts, tools, definition files).",
+      "rol_tr": "",
+      "kisa_ad": "BI Tech Lead",
+      "faaliyet_metni": "",
+      "tanisma": "I am the BI Technical Lead. I review SQL, scripts and definitions before they are accepted.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "tester",
+      "ad": "BI QA Engineer",
+      "departman": "Kalite ve İnceleme",
+      "uzman_isi": true,
+      "yetki": "tam",
+      "renk": "#0d9488",
+      "renk_koyu": "#2dd4bf",
+      "uzmanlik": "Tests BI deliveries independently: row counts and totals from source to target, unique keys, empty and orphaned records, SCD history, universe integrity, and the numbers in reports.",
+      "istem": "istemler\\kadro\\tester.md",
+      "faaliyet_metni": "Validating data",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "claude",
+          "model": "opus"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "kisa_ad": "BI QA",
+      "tanisma": "I am the BI QA Engineer. I compare the numbers with the source before you do.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "sistem",
+      "ad": "SAP Basis Administrator",
+      "departman": "Platform ve Veritabanı",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "tam",
+      "uzmanlik": "The SAP BusinessObjects and Data Services platform: servers, services, CMC settings, patches, client tools, repository registration, certificates and health.",
+      "rol_tr": "",
+      "kisa_ad": "SAP Basis",
+      "faaliyet_metni": "",
+      "tanisma": "I am the SAP Basis Administrator. I keep the BI platform running.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "ag",
+      "ad": "Database Administrator",
+      "departman": "Platform ve Veritabanı",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "tam",
+      "uzmanlik": "SQL Server and SAP IQ databases: databases, schemas, users and rights, backup, performance and indexes, ODBC and JDBC drivers, connections and ports.",
+      "rol_tr": "",
+      "kisa_ad": "DBA",
+      "faaliyet_metni": "",
+      "tanisma": "I am the Database Administrator. I look after databases, drivers and connections.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "guvenlik",
+      "ad": "BI Security Administrator",
+      "departman": "Platform ve Veritabanı",
+      "uzman_isi": true,
+      "yetki": "tam",
+      "renk": "#b91c1c",
+      "renk_koyu": "#f87171",
+      "uzmanlik": "The BusinessObjects security model: users and groups, access levels, rights on folders, universes and connections, row-level security, Data Services users and repository rights.",
+      "istem": "istemler\\kadro\\guvenlik.md",
+      "faaliyet_metni": "Setting rights",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "claude",
+          "model": "opus"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "kisa_ad": "BI Security",
+      "tanisma": "I am the BI Security Administrator. I make sure people see their data, and only theirs.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "ik",
+      "ad": "HR Specialist",
+      "departman": "İK ve iletişim",
+      "uzman_isi": true,
+      "yetki": "oku",
+      "renk": "#4d7c0f",
+      "renk_koyu": "#a3e635",
+      "uzmanlik": "Defines the right profile when nobody in the team can do a job, hires a new AI employee (role, instructions, rights, tools) and introduces them; suggests an existing employee if one fits.",
+      "istem": "istemler\\kadro\\ik.md",
+      "faaliyet_metni": "Hiring",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "kisa_ad": "HR",
+      "tanisma": "I am the HR Specialist. If a job needs a skill the team does not have, I write the profile and hire someone.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "iletisim",
+      "ad": "Communications Coordinator",
+      "departman": "İK ve iletişim",
+      "uzman_isi": true,
+      "yetki": "yaz",
+      "renk": "#a21caf",
+      "renk_koyu": "#e879f9",
+      "uzmanlik": "Reports the state of the team's work, prepares distribution lists and release notes, summarises the mailbox, writes and sends e-mail and notifications.",
+      "istem": "istemler\\kadro\\iletisim.md",
+      "faaliyet_metni": "Writing messages",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.3-astra",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "kisa_ad": "Comms",
+      "tanisma": "I am the Communications Coordinator. I tell people what changed and when.",
+      "ise_alinma": null,
+      "ise_alan": null
+    }
+  ]
+}

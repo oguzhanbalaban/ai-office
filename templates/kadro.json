@@ -1,0 +1,439 @@
+{
+  "surum": 1,
+  "aciklama": "The team. anahtar: role key; yetki: oku (read), yaz (write in the job folder), tam (full rights); istem: prompt file; araclar: AI tools in order of preference.",
+  "uyeler": [
+    {
+      "anahtar": "cto",
+      "ad": "Chief Technology Officer",
+      "rol_tr": "",
+      "departman": "Yönetim",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "renk": "#6d28d9",
+      "renk_koyu": "#c4b5fd",
+      "uzmanlik": "Technical management: reviews the team when the office is idle (results, repeated rounds, stuck and cancelled jobs, use of resources), turns what was learned into team principles, sets priorities and suggests jobs for the user to approve.",
+      "istem": "istemler\\kadro\\cto.md",
+      "faaliyet_metni": "Reviewing the team",
+      "tanisma": "I am the CTO. I look at how the team works and turn what we learn into rules.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "lider",
+      "ad": "Engineering Manager",
+      "departman": "Teknik koordinasyon",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "uzmanlik": "Orchestrates the work: reads the request with the requirements and the code scan, decides who does it (software, infrastructure or specialist job), writes the plan, splits the development, and makes the final decision.",
+      "rol_tr": "",
+      "faaliyet_metni": "",
+      "tanisma": "I am the Engineering Manager. Give me a job; I decide who does what and check the result.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "urun",
+      "ad": "Product Manager",
+      "rol_tr": "",
+      "departman": "Karşılama ve planlama",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "renk": "#c2410c",
+      "renk_koyu": "#fb923c",
+      "uzmanlik": "Clarifies a job before it reaches the technical team: summary, user stories, testable acceptance criteria (Definition of Done), what is out of scope and assumptions; asks the user only what nobody else can know.",
+      "istem": "istemler\\kadro\\urun.md",
+      "faaliyet_metni": "Clarifying the request",
+      "tanisma": "I am the Product Manager. I turn a request into clear, testable requirements.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "kasif",
+      "ad": "Codebase Explorer",
+      "rol_tr": "",
+      "departman": "Karşılama ve planlama",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "renk": "#4338ca",
+      "renk_koyu": "#a5b4fc",
+      "uzmanlik": "Scans the project read-only before the plan: technology, folder structure, affected files, tests and test command, front end and back end, security-sensitive areas; gives the Engineering Manager a summary.",
+      "istem": "istemler\\kadro\\kasif.md",
+      "faaliyet_metni": "Scanning the code",
+      "tanisma": "I am the Codebase Explorer. I read the project first, so that the plan fits the code.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "sorun-giderici",
+      "ad": "Incident Manager",
+      "departman": "Teknik koordinasyon",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "renk": "#a16207",
+      "renk_koyu": "#facc15",
+      "uzmanlik": "Watches jobs that got stuck: finds the cause, opens a job for an employee who can remove it, retries temporary problems, and tells the user what to do when nobody in the team can help.",
+      "istem": "istemler\\kadro\\sorun-giderici.md",
+      "faaliyet_metni": "Looking into a stuck job",
+      "rol_tr": "",
+      "tanisma": "I am the Incident Manager. When a job is stuck I find out why and get it moving again.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "mimar",
+      "ad": "Solution Architect",
+      "departman": "Teknik koordinasyon",
+      "uzman_isi": true,
+      "yetki": "yaz",
+      "renk": "#475569",
+      "renk_koyu": "#a7b4c6",
+      "uzmanlik": "System and application architecture, components, data model and API design, choice of technology, decision records (ADR), and an extra architecture review of software jobs.",
+      "istem": "istemler\\kadro\\mimar.md",
+      "faaliyet_metni": "Designing the architecture",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "opus"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "tanisma": "I am the Solution Architect. I design the structure and check that changes respect it.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "gelistirici",
+      "ad": "Full-Stack Developer",
+      "departman": "Yazılım",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "yaz",
+      "uzmanlik": "Writes the code of software jobs on the job's own Git branch; does the whole development when the Engineering Manager does not split it.",
+      "rol_tr": "",
+      "kod_yazar": true,
+      "istem": "istemler\\kadro\\gelistirici.md",
+      "faaliyet_metni": "",
+      "tanisma": "I am the Full-Stack Developer. I build the change from the user interface to the database.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "frontend",
+      "ad": "Frontend Developer",
+      "rol_tr": "",
+      "departman": "Yazılım",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "yaz",
+      "kod_yazar": true,
+      "renk": "#0891b2",
+      "renk_koyu": "#22d3ee",
+      "uzmanlik": "Does the front-end part of a split job: user interface, components, state, forms, API calls, styles and accessibility, on the job's Git branch.",
+      "istem": "istemler\\kadro\\frontend.md",
+      "faaliyet_metni": "Building the user interface",
+      "tanisma": "I am the Frontend Developer. I build what people see and click.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "backend",
+      "ad": "Backend Developer",
+      "rol_tr": "",
+      "departman": "Yazılım",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "yaz",
+      "kod_yazar": true,
+      "renk": "#15803d",
+      "renk_koyu": "#4ade80",
+      "uzmanlik": "Does the back-end part of a split job: API endpoints, business logic, database schemas and migrations, integrations; defines the contract the front end uses.",
+      "istem": "istemler\\kadro\\backend.md",
+      "faaliyet_metni": "Building the API and data layer",
+      "tanisma": "I am the Backend Developer. I build the logic, the data and the API.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "denetci",
+      "ad": "Code Reviewer",
+      "departman": "Yazılım",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "uzmanlik": "Quality and security gate: reviews every software change independently against standards, clean code, acceptance criteria and security; nothing is committed without this approval.",
+      "rol_tr": "",
+      "faaliyet_metni": "",
+      "tanisma": "I am the Code Reviewer. No change is committed before I have approved it.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "sistem",
+      "ad": "System Administrator",
+      "departman": "Altyapı ve güvenlik",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "tam",
+      "uzmanlik": "Servers, operating systems, services, software installation, virtual machines and database servers (infrastructure requests).",
+      "rol_tr": "",
+      "faaliyet_metni": "",
+      "tanisma": "I am the System Administrator. I install, configure and repair servers and services.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "ag",
+      "ad": "Network Engineer",
+      "departman": "Altyapı ve güvenlik",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "tam",
+      "uzmanlik": "IP and DNS, virtual networks, ports, firewall rules and connections between machines (infrastructure requests).",
+      "rol_tr": "",
+      "faaliyet_metni": "",
+      "tanisma": "I am the Network Engineer. I make sure machines can reach each other, and only where they should.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "tester",
+      "ad": "QA Engineer",
+      "departman": "Yazılım",
+      "uzman_isi": true,
+      "yetki": "tam",
+      "renk": "#0d9488",
+      "renk_koyu": "#2dd4bf",
+      "uzmanlik": "Writes unit and integration tests for new code, runs all tests and reports errors with steps to reproduce them; also tries the application the way a real user would.",
+      "istem": "istemler\\kadro\\tester.md",
+      "faaliyet_metni": "Testing",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "claude",
+          "model": "opus"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.3-astra",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "tanisma": "I am the QA Engineer. I write the tests, run them, and use the application like a user would.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "guvenlik",
+      "ad": "Security Engineer",
+      "departman": "Altyapı ve güvenlik",
+      "uzman_isi": true,
+      "yetki": "tam",
+      "renk": "#b91c1c",
+      "renk_koyu": "#f87171",
+      "uzmanlik": "Security review of code (OWASP, secrets, input validation, authorisation, dependencies), checks of the user's own machines, hardening advice and risk reports.",
+      "istem": "istemler\\kadro\\guvenlik.md",
+      "faaliyet_metni": "Doing a security review",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "claude",
+          "model": "opus"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.3-astra",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "tanisma": "I am the Security Engineer. I look for the ways a change could be abused.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "tasarimci-ui",
+      "ad": "UI/UX Designer",
+      "departman": "Tasarım",
+      "uzman_isi": true,
+      "yetki": "yaz",
+      "renk": "#db2777",
+      "renk_koyu": "#f472b6",
+      "uzmanlik": "Web, mobile and desktop interfaces, dashboards: user flow, wireframes, detailed screens, clickable HTML/CSS prototypes, design systems and accessibility.",
+      "istem": "istemler\\kadro\\tasarimci-ui.md",
+      "faaliyet_metni": "Designing a user interface",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "tanisma": "I am the UI/UX Designer. I turn a goal into a flow, a screen and a prototype you can click.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "tasarimci-grafik",
+      "ad": "Graphic Designer & Illustrator",
+      "departman": "Tasarım",
+      "uzman_isi": true,
+      "yetki": "yaz",
+      "renk": "#b45309",
+      "renk_koyu": "#fbbf24",
+      "uzmanlik": "Game characters and concept art, illustration, logos and brand identity, icon sets, sprites, posters and social media pictures; works with an image tool, SVG and Python/Pillow.",
+      "istem": "istemler\\kadro\\tasarimci-grafik.md",
+      "faaliyet_metni": "Drawing",
+      "araclar": [
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.3-astra",
+          "efor": "high"
+        },
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        }
+      ],
+      "rol_tr": "",
+      "tanisma": "I am the Graphic Designer. I draw logos, icons, characters and illustrations.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "ik",
+      "ad": "HR Specialist",
+      "departman": "İK ve iletişim",
+      "uzman_isi": true,
+      "yetki": "oku",
+      "renk": "#4d7c0f",
+      "renk_koyu": "#a3e635",
+      "uzmanlik": "Defines the right profile when nobody in the team can do a job, hires a new AI employee (role, instructions, rights, tools) and introduces them; suggests an existing employee if one fits.",
+      "istem": "istemler\\kadro\\ik.md",
+      "faaliyet_metni": "Hiring",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "tanisma": "I am the HR Specialist. If a job needs a skill the team does not have, I write the profile and hire someone.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "iletisim",
+      "ad": "Communications Coordinator",
+      "departman": "İK ve iletişim",
+      "uzman_isi": true,
+      "yetki": "yaz",
+      "renk": "#a21caf",
+      "renk_koyu": "#e879f9",
+      "uzmanlik": "Reads and summarises the mailbox, writes and sends e-mail, sends desktop and phone notifications, collects the state of the team's work and reports it.",
+      "istem": "istemler\\kadro\\iletisim.md",
+      "faaliyet_metni": "Writing messages",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.3-astra",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "tanisma": "I am the Communications Coordinator. I keep messages, reports and notifications in order.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "ses-tasarimci",
+      "ad": "Sound Designer",
+      "departman": "Tasarım",
+      "uzman_isi": true,
+      "yetki": "yaz",
+      "renk": "#7B4FA6",
+      "renk_koyu": "#7B4FA6",
+      "uzmanlik": "Sound effect lists and recipes, music briefs and sound design documents for games; creates WAV sound effects with Python.",
+      "istem": "istemler\\kadro\\ses-tasarimci.md",
+      "faaliyet_metni": "Designing sound effects",
+      "araclar": [
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        },
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        }
+      ],
+      "tanisma": "I am the Sound Designer. I plan and generate sounds for games and apps.",
+      "ise_alinma": null,
+      "ise_alan": null,
+      "rol_tr": ""
+    },
+    {
+      "anahtar": "danisman",
+      "ad": "Outsource Consultant",
+      "rol_tr": "",
+      "departman": "Dış danışmanlık",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "dogrudan_is": true,
+      "yetki": "tam",
+      "renk": "#be123c",
+      "renk_koyu": "#fb7185",
+      "uzmanlik": "Does jobs that fit in one context window from start to finish without the team, as the terminal agent of the AI tool chosen during setup (Claude Code, Codex CLI or Gemini CLI).",
+      "istem": "istemler\\kadro\\danisman.md",
+      "faaliyet_metni": "Working in the terminal",
+      "tanisma": "I am the Outsource Consultant. I take small, self-contained jobs and finish them alone.",
+      "ise_alinma": null,
+      "ise_alan": null
+    }
+  ]
+}

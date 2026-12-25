@@ -1,0 +1,283 @@
+{
+  "surum": 1,
+  "aciklama": "The team. anahtar: role key; yetki: oku (read), yaz (write in the job folder), tam (full rights); istem: prompt file; araclar: AI tools in order of preference.",
+  "uyeler": [
+    {
+      "anahtar": "lider",
+      "ad": "Creative Director",
+      "departman": "Yönetim",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "renk": "#c2410c",
+      "renk_koyu": "#fb923c",
+      "uzmanlik": "Reads every job that arrives and decides who does it (idea line, designers, or hiring); plans and accepts specialist jobs and hands out help requests.",
+      "istem": "istemler\\kadro\\lider.md",
+      "faaliyet_metni": "Routing a job",
+      "rol_tr": "",
+      "kisa_ad": "Creative Dir",
+      "tanisma": "I am the Creative Director. I bring an idea to the people who can shape it.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "sorun-giderici",
+      "ad": "Incident Manager",
+      "departman": "Yönetim",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "renk": "#a16207",
+      "renk_koyu": "#facc15",
+      "uzmanlik": "Watches jobs that got stuck: finds the cause, opens a job for an employee who can remove it, retries temporary problems, and tells the user what to do when nobody in the team can help.",
+      "istem": "istemler\\kadro\\sorun-giderici.md",
+      "faaliyet_metni": "Looking into a stuck job",
+      "rol_tr": "",
+      "tanisma": "I am the Incident Manager. When a job is stuck I find out why and get it moving again.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "fikirci",
+      "ad": "Creative Strategist",
+      "departman": "Fikir hattı",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "renk": "#d97706",
+      "renk_koyu": "#fbbf24",
+      "uzmanlik": "Produces two or three original, small and doable ideas for a topic, with the user problem, audience, benefit and a small proof of concept.",
+      "istem": "istemler\\kadro\\fikirci.md",
+      "faaliyet_metni": "Finding ideas",
+      "rol_tr": "",
+      "tanisma": "I am the Creative Strategist. I bring the first ideas.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "elestirmen",
+      "ad": "Product Analyst",
+      "departman": "Fikir hattı",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "renk": "#dc2626",
+      "renk_koyu": "#f87171",
+      "uzmanlik": "Compares ideas by feasibility, originality, benefit, data needs and risk; picks one and says how to test its riskiest assumption.",
+      "istem": "istemler\\kadro\\elestirmen.md",
+      "faaliyet_metni": "Criticising the ideas",
+      "rol_tr": "",
+      "tanisma": "I am the Product Analyst. I look for the weak point before it costs you money.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "planlamaci",
+      "ad": "Product Manager",
+      "departman": "Fikir hattı",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "renk": "#2563eb",
+      "renk_koyu": "#60a5fa",
+      "uzmanlik": "Turns the chosen idea into one small proof of concept: scope, files, steps, test commands and testable acceptance criteria.",
+      "istem": "istemler\\kadro\\planlamaci.md",
+      "faaliyet_metni": "Writing the proof-of-concept plan",
+      "rol_tr": "",
+      "tanisma": "I am the Product Manager. I make the idea small enough to try.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "maliyet",
+      "ad": "Cost Analyst",
+      "departman": "Fikir hattı",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "renk": "#059669",
+      "renk_koyu": "#34d399",
+      "uzmanlik": "Estimates time, AI calls, tokens, resources and maintenance with stated assumptions, and names the cheapest experiment.",
+      "istem": "istemler\\kadro\\maliyet.md",
+      "faaliyet_metni": "Estimating the cost",
+      "rol_tr": "",
+      "tanisma": "I am the Cost Analyst. I say what trying it will cost.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "karar-verici",
+      "ad": "Head of Product",
+      "departman": "Fikir hattı",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "renk": "#7c3aed",
+      "renk_koyu": "#a78bfa",
+      "uzmanlik": "Looks at idea, criticism, plan and cost together: approve, revise (at most three times) or reject; prepares the hand-over of an approved proof of concept.",
+      "istem": "istemler\\kadro\\karar-verici.md",
+      "faaliyet_metni": "Deciding",
+      "rol_tr": "",
+      "tanisma": "I am the Head of Product. I decide whether we build it.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "puanlayici",
+      "ad": "QA Analyst",
+      "departman": "Fikir hattı",
+      "yerlesik": true,
+      "uzman_isi": false,
+      "yetki": "oku",
+      "renk": "#db2777",
+      "renk_koyu": "#f472b6",
+      "uzmanlik": "Compares the finished result with the approved plan and its acceptance criteria and scores it from 1 to 10 with evidence.",
+      "istem": "istemler\\kadro\\puanlayici.md",
+      "faaliyet_metni": "Scoring the result",
+      "rol_tr": "",
+      "tanisma": "I am the QA Analyst. I check whether the result does what the plan promised.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "tasarimci-ui",
+      "ad": "UI/UX Designer",
+      "departman": "Tasarım",
+      "uzman_isi": true,
+      "yetki": "yaz",
+      "renk": "#db2777",
+      "renk_koyu": "#f472b6",
+      "uzmanlik": "Web, mobile and desktop interfaces, dashboards: user flow, wireframes, detailed screens, clickable HTML/CSS prototypes, design systems and accessibility.",
+      "istem": "istemler\\kadro\\tasarimci-ui.md",
+      "faaliyet_metni": "Designing a user interface",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "tanisma": "I am the UI/UX Designer. I turn a goal into a flow, a screen and a prototype you can click.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "tasarimci-grafik",
+      "ad": "Graphic Designer & Illustrator",
+      "departman": "Tasarım",
+      "uzman_isi": true,
+      "yetki": "yaz",
+      "renk": "#b45309",
+      "renk_koyu": "#fbbf24",
+      "uzmanlik": "Game characters and concept art, illustration, logos and brand identity, icon sets, sprites, posters and social media pictures; works with an image tool, SVG and Python/Pillow.",
+      "istem": "istemler\\kadro\\tasarimci-grafik.md",
+      "faaliyet_metni": "Drawing",
+      "araclar": [
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.3-astra",
+          "efor": "high"
+        },
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        }
+      ],
+      "rol_tr": "",
+      "tanisma": "I am the Graphic Designer. I draw logos, icons, characters and illustrations.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "ses-tasarimci",
+      "ad": "Sound Designer",
+      "departman": "Tasarım",
+      "uzman_isi": true,
+      "yetki": "yaz",
+      "renk": "#7B4FA6",
+      "renk_koyu": "#7B4FA6",
+      "uzmanlik": "Sound effect lists and recipes, music briefs and sound design documents for games; creates WAV sound effects with Python.",
+      "istem": "istemler\\kadro\\ses-tasarimci.md",
+      "faaliyet_metni": "Designing sound effects",
+      "araclar": [
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        },
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        }
+      ],
+      "tanisma": "I am the Sound Designer. I plan and generate sounds for games and apps.",
+      "rol_tr": "",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "ik",
+      "ad": "HR Specialist",
+      "departman": "İK ve iletişim",
+      "uzman_isi": true,
+      "yetki": "oku",
+      "renk": "#4d7c0f",
+      "renk_koyu": "#a3e635",
+      "uzmanlik": "Defines the right profile when nobody in the team can do a job, hires a new AI employee (role, instructions, rights, tools) and introduces them; suggests an existing employee if one fits.",
+      "istem": "istemler\\kadro\\ik.md",
+      "faaliyet_metni": "Hiring",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.2-sol",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "tanisma": "I am the HR Specialist. If a job needs a skill the team does not have, I write the profile and hire someone.",
+      "ise_alinma": null,
+      "ise_alan": null
+    },
+    {
+      "anahtar": "iletisim",
+      "ad": "Communications Coordinator",
+      "departman": "İK ve iletişim",
+      "uzman_isi": true,
+      "yetki": "yaz",
+      "renk": "#a21caf",
+      "renk_koyu": "#e879f9",
+      "uzmanlik": "Handles communication between floors: turns a job for another floor into a brief that stands on its own and reports the result back; also messages, reports and notifications.",
+      "istem": "istemler\\kadro\\iletisim.md",
+      "faaliyet_metni": "Writing messages",
+      "araclar": [
+        {
+          "arac": "claude",
+          "model": "sonnet"
+        },
+        {
+          "arac": "codex",
+          "model": "gpt-6.3-astra",
+          "efor": "high"
+        }
+      ],
+      "rol_tr": "",
+      "tanisma": "I am the Communications Coordinator. I carry work between floors.",
+      "ise_alinma": null,
+      "ise_alan": null
+    }
+  ]
+}

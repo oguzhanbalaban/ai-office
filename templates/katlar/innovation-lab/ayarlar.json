@@ -1,0 +1,112 @@
+{
+  "surum": 2,
+  "language": "en",
+  "yaratici": {
+    "ana_ofis_yolu": "",
+    "varsayilan_proje": "",
+    "revizyon_siniri": 3,
+    "izleme_araligi_sn": 300,
+    "yardimlasma": false,
+    "aciklama": "An approved proof of concept goes to the main floor of this building (ana_ofis_yolu empty) or to another AI Office folder; varsayilan_proje: target project; revizyon_siniri: how many revisions the decision maker may ask for."
+  },
+  "roller": {
+    "lider": [
+      {
+        "arac": "claude",
+        "model": "opus"
+      },
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "sorun-giderici": [
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "fikirci": [
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "elestirmen": [
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "planlamaci": [
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "maliyet": [
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "karar-verici": [
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "puanlayici": [
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ]
+  },
+  "gunluk_sinir": {
+    "claude": 40,
+    "codex": 30,
+    "gemini": 0
+  },
+  "aciklama": "Settings of this floor only; everything that is missing here comes from the settings of the main floor."
+}

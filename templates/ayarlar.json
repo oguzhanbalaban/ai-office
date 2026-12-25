@@ -1,0 +1,440 @@
+{
+  "surum": 1,
+  "language": "en",
+  "dongu": {
+    "bos_bekleme_sn": 300,
+    "adim_arasi_sn": 2,
+    "hata_bekleme_dk": 10,
+    "max_adim_denemesi": 4,
+    "bekci_dk": 12,
+    "calisma_saatleri": "00:00-24:00"
+  },
+  "zaman_asimi_dk": {
+    "claude": 25,
+    "codex": 45,
+    "gemini": 20,
+    "dogrulama": 15,
+    "altyapi": 240
+  },
+  "gunluk_sinir": {
+    "claude": 100,
+    "codex": 60,
+    "gemini": 40
+  },
+  "claude": {
+    "exe": "",
+    "kullanim_dosyasi": "",
+    "kullanim_dosyasi_gecerlilik_saat": 3,
+    "min_kalan_yuzde": 30
+  },
+  "roller": {
+    "lider": [
+      {
+        "arac": "claude",
+        "model": "claude-opus-5-6"
+      },
+      {
+        "arac": "claude",
+        "model": "claude-fable-5-2"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "gelistirici": [
+      {
+        "arac": "claude",
+        "model": "claude-opus-5-6"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.3-astra",
+        "efor": "high"
+      }
+    ],
+    "denetci": [
+      {
+        "arac": "claude",
+        "model": "opus"
+      },
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.3-astra",
+        "efor": "high"
+      }
+    ],
+    "sistem": [
+      {
+        "arac": "claude",
+        "model": "claude-opus-5-6"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.3-astra",
+        "efor": "high"
+      }
+    ],
+    "ag": [
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "claude",
+        "model": "opus"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.3-astra",
+        "efor": "high"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "sorun-giderici": [
+      {
+        "arac": "claude",
+        "model": "opus"
+      },
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "urun": [
+      {
+        "arac": "claude",
+        "model": "claude-opus-5-6"
+      },
+      {
+        "arac": "claude",
+        "model": "claude-sonnet-5-6"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "kasif": [
+      {
+        "arac": "claude",
+        "model": "claude-sonnet-5-6"
+      },
+      {
+        "arac": "claude",
+        "model": "claude-opus-5-6"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "frontend": [
+      {
+        "arac": "claude",
+        "model": "claude-opus-5-6"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.3-astra",
+        "efor": "high"
+      }
+    ],
+    "backend": [
+      {
+        "arac": "claude",
+        "model": "claude-opus-5-6"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.3-astra",
+        "efor": "high"
+      }
+    ],
+    "cto": [
+      {
+        "arac": "claude",
+        "model": "claude-opus-5-6"
+      },
+      {
+        "arac": "claude",
+        "model": "claude-fable-5-2"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "danisman": [
+      {
+        "arac": "claude",
+        "model": "claude-opus-5-6"
+      },
+      {
+        "arac": "claude",
+        "model": "claude-sonnet-5-6"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ]
+  },
+  "model_katalogu": {
+    "aciklama": "Models offered in the panel. The short names opus and sonnet always mean the newest model of your Claude CLI. With model_updates.enabled = true the office refreshes this list once a day.",
+    "claude": [
+      {
+        "model": "claude-opus-5-6",
+        "ad": "Claude Opus 5.6",
+        "not": "strongest general model"
+      },
+      {
+        "model": "claude-fable-5-2",
+        "ad": "Claude Fable 5.2",
+        "not": "most capable, slower"
+      },
+      {
+        "model": "claude-sonnet-5-6",
+        "ad": "Claude Sonnet 5.6",
+        "not": "fast and balanced"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "ad": "Claude Haiku 5.5",
+        "not": "fastest, cheapest"
+      },
+      {
+        "model": "opus",
+        "ad": "Opus (newest)",
+        "not": "newest Opus of your Claude CLI"
+      },
+      {
+        "model": "sonnet",
+        "ad": "Sonnet (newest)",
+        "not": "newest Sonnet of your Claude CLI"
+      }
+    ],
+    "codex": [
+      {
+        "model": "gpt-6.2-sol",
+        "ad": "GPT-6.2 Sol",
+        "not": "Codex; can also create pictures"
+      },
+      {
+        "model": "gpt-6.3-astra",
+        "ad": "GPT-6.3 Astra",
+        "not": "Codex"
+      }
+    ],
+    "gemini": [
+      {
+        "model": "gemini-2.5-pro",
+        "ad": "Gemini 2.5 Pro",
+        "not": "Gemini CLI"
+      },
+      {
+        "model": "gemini-2.5-flash",
+        "ad": "Gemini 2.5 Flash",
+        "not": "Gemini CLI, faster"
+      }
+    ]
+  },
+  "gorev": {
+    "max_tur": 3,
+    "max_degisen_dosya": 60,
+    "max_kanit_dosya": 300,
+    "kanit_klasorleri": [
+      "cikti/"
+    ],
+    "diff_karakter_siniri": 80000,
+    "lider_kabul": true,
+    "yeni_proje_kok": ""
+  },
+  "sorun_giderici": {
+    "etkin": true,
+    "gorev_basina_en_fazla": 2,
+    "en_eski_saat": 72
+  },
+  "yardimlasma": {
+    "etkin": true,
+    "gorev_basina_en_fazla": 8,
+    "derinlik": 2
+  },
+  "puanlama": {
+    "etkin": true,
+    "aciklama": "The Engineering Manager and the employee who does the job estimate it in Fibonacci story points (1-21), shown on the board."
+  },
+  "paralel": {
+    "etkin": true,
+    "en_fazla": 2,
+    "adim_siniri": 12,
+    "aciklama": "Jobs you start by hand from the panel (Continue / Take over) run in a lane beside the main loop: at most en_fazla lanes, at most adim_siniri steps each."
+  },
+  "planlama": {
+    "analiz": true,
+    "kesif": true,
+    "qa_testi": true,
+    "urun_soru_hakki": 2,
+    "en_fazla_parca": 3,
+    "onay_kapisi": true,
+    "aciklama": "Intake and planning: analiz = the Product Manager writes requirements; kesif = the Codebase Explorer scans the repository; qa_testi = QA tests every software job; urun_soru_hakki = how many questions the Product Manager may ask you per job; en_fazla_parca = into how many parts a development may be split; onay_kapisi = nothing is committed without the approvals."
+  },
+  "ortak_klasorler": {
+    "yollar": [
+      "programlar"
+    ],
+    "aciklama": "Folders every employee may read and write in addition to the job folder, relative to the floor. Checklists of longer programmes live here: programlar\\<name>\\PROGRAM.md."
+  },
+  "yonetim": {
+    "etkin": true,
+    "aralik_saat": 24,
+    "en_az_biten": 1,
+    "ilke_siniri": 15,
+    "ilke_karakter_siniri": 6000,
+    "aciklama": "The CTO reviews the team when the office is idle, at most every aralik_saat hours, updates the team principles and suggests jobs."
+  },
+  "danisman": {
+    "etkin": false,
+    "zaman_asimi_dk": 120,
+    "ag_erisimi": true,
+    "push_engeli": true,
+    "izinli_araclar": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit",
+      "Write",
+      "NotebookEdit",
+      "Bash",
+      "PowerShell",
+      "WebFetch",
+      "WebSearch",
+      "Agent",
+      "Task",
+      "TodoWrite"
+    ],
+    "yasak_araclar": [
+      "Bash(git push *)",
+      "Bash(git remote *)",
+      "Bash(git config --global *)",
+      "Bash(vmrun *)",
+      "Bash(shutdown *)",
+      "Bash(netsh *)",
+      "Bash(reg add *)",
+      "Bash(reg delete *)",
+      "Bash(bcdedit *)",
+      "Bash(format *)",
+      "Bash(rm -rf /)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "PowerShell(git push *)",
+      "PowerShell(vmrun *)",
+      "PowerShell(Set-MpPreference *)",
+      "PowerShell(Add-MpPreference *)",
+      "PowerShell(Set-NetFirewallProfile *)",
+      "PowerShell(Set-NetFirewallRule *)",
+      "PowerShell(New-NetFirewallRule *)",
+      "PowerShell(Set-ExecutionPolicy *)",
+      "PowerShell(Stop-Computer *)",
+      "PowerShell(Restart-Computer *)"
+    ],
+    "aciklama": "Outsource Consultant: does small, self-contained jobs alone in the terminal with the tool chosen during setup. izinli_araclar and yasak_araclar are the allowed and forbidden tools of Claude Code; push_engeli blocks git push."
+  },
+  "korunan_desenler": [
+    ".env",
+    ".env.*",
+    "*.pfx",
+    "*.p12",
+    "*.key",
+    "*.pem",
+    "id_rsa*",
+    "*.kdbx"
+  ],
+  "ik": {
+    "tam_yetki_verebilir": false,
+    "gunluk_ise_alim_siniri": 3
+  },
+  "iletisim": {
+    "gunluk_eposta_siniri": 30
+  },
+  "altyapi": {
+    "vmrun": "",
+    "baglanti_bilgileri": "",
+    "makineler": [],
+    "kurallar": [
+      "Work only on the machines the user has defined and only within the scope of the job.",
+      "Do not change the security settings of the host computer; report steps that need administrator rights.",
+      "Before you shut down a virtual machine, check for active sessions; do not end a session unless the job clearly asks for it. Prefer a soft shutdown.",
+      "Steps that cannot be undone need clear permission in the job and a backup first.",
+      "Never write passwords into a report, a message or a script; read connection data only at run time.",
+      "Do not touch the scripts of the office or files of other jobs.",
+      "Download only from official sources and report source and file."
+    ],
+    "ipuclari": []
+  },
+  "bildirim": {
+    "masaustu": true,
+    "telefon": {
+      "kanal": "ntfy",
+      "ntfy_sunucu": "https://ntfy.sh",
+      "ntfy_konu": ""
+    },
+    "ayni_bildirim_arasi_dk": 60,
+    "ozet_saatleri": [
+      "12:30",
+      "18:30"
+    ]
+  },
+  "model_updates": {
+    "enabled": false,
+    "interval_hours": 24,
+    "aciklama": "true: once a day the office updates the Claude CLI, reads the model lists of the installed tools and moves the roles to newer models of the same family."
+  },
+  "birlestir": {
+    "otomatik": false,
+    "aciklama": "false: a finished job stays on its own branch until you press Merge. true: the office merges an accepted job into the local main branch by itself when the tests pass there."
+  },
+  "kendini_gelistirme": {
+    "etkin": false,
+    "otomatik": false,
+    "aciklama": "etkin true: the team may also work on the code of this office, in a second Git repository beside this folder (<folder>-kaynak). otomatik true: an accepted change is copied into the running office without a question."
+  }
+}

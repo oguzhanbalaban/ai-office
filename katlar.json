@@ -1,0 +1,41 @@
+{
+  "surum": 1,
+  "sirket": "AI Team Company",
+  "aciklama": "The building: every floor is an office. The main floor (ana) keeps its data in this folder; team floors (tur: ekip) have their own staff, settings and jobs under katlar\\<id> and share the code; an application floor (tur: uygulama) is a program with its own server. alan: what the floor is good at, read when a job is routed. kat_no: position in the building.",
+  "katlar": [
+    {
+      "id": "ana",
+      "ad": "AI Team Office",
+      "kisa_ad": "AI Team",
+      "kat_no": 3,
+      "tur": "ekip",
+      "kok": "",
+      "renk": "#2f55d4",
+      "simge": "🏢",
+      "alan": "Software development (web, mobile, desktop, scripts, games), servers, virtual machines and networks, security, interface and graphic design, sound design, testing, e-mail and communication"
+    },
+    {
+      "id": "data-analytics",
+      "ad": "Data and Analytics Office",
+      "kisa_ad": "D&A",
+      "kat_no": 2,
+      "tur": "ekip",
+      "kok": "katlar\\data-analytics",
+      "renk": "#0e7490",
+      "simge": "📊",
+      "alan": "SAP Data Services ETL, SAP BusinessObjects universes (UNX) and Web Intelligence reports, data warehouse (SAP IQ, SQL Server), BI analysis and data quality"
+    },
+    {
+      "id": "innovation-lab",
+      "ad": "Innovation Lab",
+      "kisa_ad": "Innovation",
+      "kat_no": 1,
+      "tur": "ekip",
+      "kok": "katlar\\innovation-lab",
+      "panel": "panel-innovation-lab.html",
+      "renk": "#a21caf",
+      "simge": "🎨",
+      "alan": "Ideas, product and game concepts, criticism, proof-of-concept plan and cost (an approved proof of concept is built on the main floor and scored afterwards); logo, picture, interface and sound design"
+    }
+  ]
+}

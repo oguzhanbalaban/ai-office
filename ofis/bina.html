@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="building.companyName">AI Team Company</title>
+<meta name="theme-color" content="#161a23">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/simge-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI Şirket">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f2328'/%3E%3Crect x='9' y='5' width='14' height='23' rx='2' fill='%237aa7ff'/%3E%3Crect x='12' y='9' width='3' height='3' fill='%231f2328'/%3E%3Crect x='17' y='9' width='3' height='3' fill='%231f2328'/%3E%3Crect x='12' y='15' width='3' height='3' fill='%231f2328'/%3E%3Crect x='17' y='15' width='3' height='3' fill='%231f2328'/%3E%3Crect x='14' y='22' width='4' height='6' fill='%23fb923c'/%3E%3C/svg%3E">
+<style>
+:root { color-scheme:light dark; }
+:root {
+  --zemin:#f4f2ee; --kart:#ffffff; --kart2:#faf8f5; --yazi:#1f2328; --soluk:#666c75; --cizgi:#e2ddd5;
+  --vurgu:#2f55d4; --vurgu-yazi:#fff; --yesil:#17784a; --sari:#8f5b00; --kirmizi:#b42318; --gri:#9aa1ab;
+  --kabin:#262b33; --kabin-yazi:#ffcf6b; --golge-k:0 1px 2px rgba(30,25,15,.06), 0 4px 14px rgba(30,25,15,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --zemin:#131519; --kart:#1b1e23; --kart2:#20242a; --yazi:#e6e8eb; --soluk:#9aa1ab; --cizgi:#2d323a;
+    --vurgu:#7c9cff; --vurgu-yazi:#0d1222; --yesil:#5fd394; --sari:#f2c063; --kirmizi:#ff8b7b; --gri:#6b717a;
+    --kabin:#0d0f13; --kabin-yazi:#ffcf6b; --golge-k:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"] {
+  --zemin:#131519; --kart:#1b1e23; --kart2:#20242a; --yazi:#e6e8eb; --soluk:#9aa1ab; --cizgi:#2d323a;
+  --vurgu:#7c9cff; --vurgu-yazi:#0d1222; --yesil:#5fd394; --sari:#f2c063; --kirmizi:#ff8b7b; --gri:#6b717a;
+  --kabin:#0d0f13; --kabin-yazi:#ffcf6b;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html, body { margin:0; height:100%; }
+body { background:var(--zemin); color:var(--yazi); font:14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; display:grid; grid-template-columns:236px minmax(0, 1fr); overflow:hidden; }
+aside.bina { border-right:1px solid var(--cizgi); background:var(--kart); display:flex; flex-direction:column; min-height:0; }
+.marka { display:flex; gap:10px; align-items:center; padding:14px 14px 10px; }
+.marka svg { flex:none; }
+.marka h1 { font-size:15px; margin:0; line-height:1.2; }
+.marka .alt { color:var(--soluk); font-size:12px; }
+.ekran { margin:0 14px 10px; background:var(--kabin); color:var(--kabin-yazi); border-radius:8px; padding:6px 10px; display:flex; align-items:center; justify-content:space-between; font:600 13px/1.2 "Cascadia Mono", Consolas, monospace; letter-spacing:.04em; }
+.ekran .ok { opacity:.8; }
+.bolum-ad { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--soluk); padding:8px 14px 4px; }
+.katlar { list-style:none; margin:0; padding:0 8px; display:flex; flex-direction:column; gap:4px; }
+.kat-dugme { width:100%; display:grid; grid-template-columns:34px minmax(0, 1fr); gap:10px; align-items:center; text-align:left; border:1px solid transparent; border-left:4px solid var(--kat-renk, var(--gri)); background:transparent; color:inherit; padding:8px 8px 8px 6px; border-radius:8px; cursor:pointer; font:inherit; }
+.kat-dugme:hover { background:var(--kart2); }
+.kat-dugme[aria-current="page"] { background:var(--kart2); border-color:var(--cizgi); border-left-color:var(--kat-renk, var(--vurgu)); box-shadow:var(--golge-k); }
+.kat-dugme:focus-visible { outline:2px solid var(--vurgu); outline-offset:1px; }
+.kat-no { width:34px; height:34px; border-radius:8px; background:var(--kabin); color:var(--kabin-yazi); display:grid; place-items:center; font:700 15px/1 "Cascadia Mono", Consolas, monospace; }
+.kat-ad { font-weight:600; font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.kat-satir { display:flex; gap:6px; align-items:center; font-size:12px; color:var(--soluk); flex-wrap:wrap; }
+.nokta { width:8px; height:8px; border-radius:50%; background:var(--gri); flex:none; }
+.nokta.acik { background:var(--yesil); } .nokta.duraklatildi, .nokta.calismiyor { background:var(--sari); } .nokta.kapali, .nokta.kurulmadi { background:var(--gri); } .nokta.durduruldu { background:var(--kirmizi); }
+.rozet { display:inline-flex; align-items:center; gap:2px; font-size:11px; font-weight:600; padding:0 5px; border-radius:9px; background:var(--zemin); border:1px solid var(--cizgi); color:var(--yazi); }
+.rozet.uyari { color:var(--kirmizi); } .rozet.soru { color:var(--sari); }
+/* Bekleyenler toplamı (#0136): gizli olmayan katlarda senden bekleyen kart sayısı */
+.bk-toplam { margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:4px; font:inherit; font-size:12px; font-weight:700; padding:2px 9px; min-height:28px; border-radius:999px; border:1px solid var(--cizgi); background:var(--zemin); color:var(--sari); cursor:pointer; }
+.bk-toplam:hover { border-color:var(--sari); }
+.bk-toplam:focus-visible { outline:2px solid var(--vurgu); outline-offset:1px; }
+.yazisma { flex:1; min-height:0; overflow:auto; padding-bottom:8px; }
+.yz-liste { list-style:none; margin:0; padding:0 10px; display:flex; flex-direction:column; gap:6px; }
+.yz { border:1px solid var(--cizgi); border-radius:8px; padding:6px 8px; background:var(--kart2); font-size:12px; cursor:pointer; }
+.yz:hover { border-color:var(--vurgu); }
+.yz-yon { font-weight:600; display:flex; gap:4px; align-items:center; flex-wrap:wrap; }
+.yz-baslik { color:var(--yazi); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.yz-durum { color:var(--soluk); }
+.yz-durum.tamamlandi { color:var(--yesil); } .yz-durum.basarisiz, .yz-durum.iptal { color:var(--kirmizi); } .yz-durum.takildi, .yz-durum.beklemede { color:var(--sari); }
+.bos { color:var(--soluk); font-size:12px; padding:2px 14px; }
+.alt-cubuk { border-top:1px solid var(--cizgi); padding:10px 12px; display:flex; gap:8px; align-items:center; }
+.dugme { font:inherit; font-size:12.5px; font-weight:600; border:1px solid var(--cizgi); background:var(--kart); color:var(--yazi); padding:6px 10px; border-radius:7px; cursor:pointer; }
+.dugme:hover { border-color:var(--vurgu); }
+.dugme:disabled { opacity:.5; cursor:default; }
+.dugme.birincil { background:var(--vurgu); color:var(--vurgu-yazi); border-color:var(--vurgu); }
+.dugme.tehlike { color:var(--kirmizi); } .dugme.tehlike:hover { border-color:var(--kirmizi); }
+.alt-cubuk .bilgi { font-size:12px; color:var(--soluk); flex:1; min-width:0; }
+/* Durum yazısı kendi satırında; "Katı kapat" solda, tam durdurma (⏹ Durdur) sağ uçta: yanlışlıkla basılmasın */
+.alt-cubuk { flex-wrap:wrap; } .alt-cubuk .bilgi { flex-basis:100%; } #katDurdur { margin-left:auto; }
+main { position:relative; min-width:0; min-height:0; overflow:hidden; }
+iframe { border:0; width:100%; height:100%; display:block; background:var(--zemin); }
+.yer-tutucu { position:absolute; inset:0; display:grid; place-items:center; padding:16px; }
+.yt-kart { max-width:460px; background:var(--kart); border:1px solid var(--cizgi); border-radius:12px; padding:22px; box-shadow:var(--golge-k); }
+.yt-kart h2 { margin:0 0 6px; font-size:18px; }
+.yt-kart p { margin:0 0 14px; color:var(--soluk); }
+.kapilar { position:absolute; inset:0; pointer-events:none; display:grid; grid-template-columns:1fr 1fr; z-index:3; }
+.kapilar i { background:linear-gradient(90deg, #8c939e, #b8bec7 50%, #8c939e); transform:translateX(-101%); transition:transform .32s ease; }
+.kapilar i + i { transform:translateX(101%); }
+.kapilar.kapali i { transform:none; }
+.kapilar span { position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); background:var(--kabin); color:var(--kabin-yazi); font:700 22px/1 "Cascadia Mono", Consolas, monospace; padding:10px 16px; border-radius:8px; opacity:0; transition:opacity .2s; }
+.kapilar.kapali span { opacity:1; }
+.tost { position:fixed; right:16px; bottom:16px; background:var(--kart); border:1px solid var(--cizgi); border-radius:8px; padding:10px 14px; box-shadow:var(--golge-k); font-size:13px; z-index:9; max-width:min(420px, calc(100vw - 32px)); }
+.tost.hata { border-color:var(--kirmizi); }
+@media (prefers-reduced-motion: reduce) { .kapilar i, .kapilar span { transition:none; } }
+@media (max-width: 760px) {
+  body { grid-template-columns:minmax(0, 1fr); grid-template-rows:auto minmax(0, 1fr); }
+  aside.bina { border-right:0; border-bottom:1px solid var(--cizgi); }
+  .marka { padding:8px 16px 4px; } .marka .alt, .ekran, .bolum-ad, .yazisma, .alt-cubuk { display:none; }
+  .katlar { flex-direction:row; overflow-x:auto; padding:0 16px 8px; gap:6px; }
+  .katlar li { flex:none; }
+  .kat-dugme { grid-template-columns:28px auto; padding:5px 8px 5px 5px; }
+  .kat-no { width:28px; height:28px; font-size:13px; }
+  .kat-ad { max-width:140px; }
+  .bk-toplam { min-height:40px; padding:2px 12px; font-size:13px; }
+}
+</style>
+</head>
+<body>
+<aside class="bina" aria-label="Company building" data-i18n-aria-label="building.ariaLabel">
+  <div class="marka">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f2328"/><rect x="9" y="5" width="14" height="23" rx="2" fill="#7aa7ff"/><rect x="12" y="9" width="3" height="3" fill="#1f2328"/><rect x="17" y="9" width="3" height="3" fill="#1f2328"/><rect x="12" y="15" width="3" height="3" fill="#1f2328"/><rect x="17" y="15" width="3" height="3" fill="#1f2328"/><rect x="14" y="22" width="4" height="6" fill="#fb923c"/></svg>
+    <div><h1 id="sirketAd" data-i18n="building.companyName">AI Team Company</h1><div class="alt" id="sirketAlt" data-i18n="common.connecting">Connecting…</div></div>
+    <button class="bk-toplam" id="bekleyenToplam" type="button" hidden></button>
+  </div>
+  <div class="ekran" aria-hidden="true"><span id="ekranKat">–</span><span class="ok" id="ekranOk">▲▼</span></div>
+  <div class="bolum-ad" id="katBaslik" data-i18n="building.floors">Floors</div>
+  <ul class="katlar" id="katlar" aria-labelledby="katBaslik"></ul>
+  <div class="bolum-ad" id="yzBaslik" title="Each floor's Communications Coordinator (Comms) handles communication between floors" data-i18n-title="building.messagesTooltip" data-i18n="building.messagesTitle">Floor messages · Comms</div>
+  <div class="yazisma"><ul class="yz-liste" id="yazismalar" aria-labelledby="yzBaslik"></ul></div>
+  <div class="alt-cubuk"><span class="bilgi" id="katBilgi"></span><button class="dugme" id="katDugme" type="button" hidden></button><button class="dugme tehlike" id="katDurdur" type="button" hidden title="Stop the floor completely: servers on an app floor, the loop and the running step on a team floor stop at once" data-i18n-title="building.stopTooltip"></button></div>
+</aside>
+<main>
+  <iframe id="katCerceve" title="Floor panel" data-i18n-title="building.floorPanel"></iframe>
+  <div class="yer-tutucu" id="yerTutucu" hidden><div class="yt-kart"><h2 id="ytBaslik"></h2><p id="ytMetin"></p><button class="dugme birincil" id="ytDugme" type="button" hidden></button></div></div>
+  <div class="kapilar" id="kapilar" aria-hidden="true"><i></i><i></i><span id="kapiNo"></span></div>
+</main>
+<script nonce="__NONCE__">
+'use strict';
+const ANAHTAR = '__OFIS_ANAHTARI__';
+const $ = s => document.querySelector(s);
+let bina = null, secili = '', yuklenen = '';
+// ---------------------------------------------------------------- metin kataloğu (E01b / E02a; bina.html, panel.html ve panel-innovation-lab.html içinde birebir aynı kopya)
+// Kaynak: GET /api/lang -> { language, version, texts }. Anahtar yoksa ya da metni boşsa çağıranın verdiği gömülü EN varsayılanı
+// (lang\en.json ile aynı metin) kullanılır ve yalnız maskeli sayaç artar (ADR-05: anahtar adı tutulmaz; ham anahtar ve boş metin
+// gösterilmez). Katalog alınamazsa bu oturumun son geçerli kopyası (sessionStorage), o da yoksa gömülü EN varsayılanları kullanılır.
+// Yer tutucu {AD} biçimindedir. Statik metin data-i18n* öznitelikleriyle, yalnız textContent / öznitelik üzerinden çevrilir.
+let DIL = null, dilEksikSayisi = 0;
+const dilVarsayilan = new WeakMap();
+const DIL_OZNITELIK = [['data-i18n', 'text'], ['data-i18n-title', 'title'], ['data-i18n-aria-label', 'aria-label'], ['data-i18n-placeholder', 'placeholder'], ['data-i18n-value', 'value']];
+function dilMetni(k, d, v) {
+  let m = (DIL && DIL.texts && typeof DIL.texts[k] === 'string' && DIL.texts[k].trim()) ? DIL.texts[k] : '';
+  if (!m) { if (DIL) dilEksikSayisi++; m = (typeof d === 'string' && d.trim()) ? d : '…'; }
+  if (v) for (const a of Object.keys(v)) m = m.split('{' + a + '}').join(String(v[a] == null ? '' : v[a]));
+  return m;
+}
+const dilKatalogGecerli = c => !!(c && typeof c === 'object' && !Array.isArray(c) && c.texts && typeof c.texts === 'object' && !Array.isArray(c.texts) && Object.keys(c.texts).length && Object.values(c.texts).every(v => typeof v === 'string' && v.trim()) && (c.language === 'en' || c.language === 'tr'));
+async function dilKatalogAl(al, saklama) {
+  try { const c = await al(); if (dilKatalogGecerli(c)) { try { sessionStorage.setItem(saklama, JSON.stringify(c)); } catch {} return c; } } catch {}
+  try { const c = JSON.parse(sessionStorage.getItem(saklama) || 'null'); if (dilKatalogGecerli(c)) return c; } catch {}
+  return null;
+}
+function dilUygula(kok) {
+  for (const [ozn, hedef] of DIL_OZNITELIK) for (const el of (kok || document).querySelectorAll('[' + ozn + ']')) {
+    let v = dilVarsayilan.get(el); if (!v) { v = {}; dilVarsayilan.set(el, v); }
+    if (!(hedef in v)) v[hedef] = hedef === 'text' ? el.textContent : (el.getAttribute(hedef) || '');
+    const m = dilMetni(el.getAttribute(ozn), v[hedef]);
+    if (hedef === 'text') { if (el.textContent !== m) el.textContent = m; } else if (el.getAttribute(hedef) !== m) el.setAttribute(hedef, m);
+  }
+  document.documentElement.lang = DIL && DIL.language === 'tr' ? 'tr' : 'en';
+}
+// Bilinmeyen makine değeri (eski / yeni kayıt): okunur biçim (alt çizgi ve tire boşluk olur); hiçbir zaman boş değil
+const okunur = s => { const t = String(s == null ? '' : s).replace(/[_-]+/g, ' ').trim(); return t || '—'; };
+// ---------------------------------------------------------------- metin kataloğu sonu
+// Kat ve yazışma durumları (makine değeri -> katalog anahtarı, gömülü EN varsayılanı)
+const DURUM_ANAHTAR = { acik: ['open', 'open'], kapali: ['closed', 'closed'], duraklatildi: ['paused', 'paused'], calismiyor: ['noLoop', 'no loop'], kurulmadi: ['notInstalled', 'not installed'], durduruldu: ['stopped', 'stopped'] };
+const YZ_ANAHTAR = { gonderildi: ['queued', 'queued'], calisiyor: ['working', 'in progress'], takildi: ['stuck', 'stuck'], tamamlandi: ['done', 'done'], basarisiz: ['failed', 'could not be completed'], iptal: ['cancelled', 'cancelled'], beklemede: ['waiting', 'floor closed, waiting'] };
+const kendiMi = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+const durumAdi = d => kendiMi(DURUM_ANAHTAR, d) ? dilMetni('building.floorState.' + DURUM_ANAHTAR[d][0], DURUM_ANAHTAR[d][1]) : okunur(d);
+const yzDurumAdi = d => kendiMi(YZ_ANAHTAR, d) ? dilMetni('building.messageState.' + YZ_ANAHTAR[d][0], YZ_ANAHTAR[d][1]) : okunur(d);
+const sirketAdi = () => (bina && bina.sirket) || dilMetni('building.companyName', 'AI Team Company');
+const renk = r => /^#[0-9a-fA-F]{6}$/.test(r || '') ? r : '';
+function E(t, o, ...c) {
+  const e = document.createElement(t);
+  if (o) for (const [k, v] of Object.entries(o)) { if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'style') e.setAttribute('style', v); else e.setAttribute(k, v === true ? '' : v); }
+  for (const x of c.flat()) if (x != null && x !== false) e.append(x instanceof Node ? x : String(x));
+  return e;
+}
+// secenek.poll (#0222): periyodik yoklama (X-Panel-Poll: sunucu kısa ömürlü ortak yanıtı verebilir; istek 20 sn'de kesilir)
+async function api(yol, govde, kat, secenek) {
+  const ayar = { headers: { 'X-Ofis-Anahtar': ANAHTAR }, cache: 'no-store' };
+  if (kat) ayar.headers['X-Ofis-Kat'] = kat;
+  if (govde !== undefined) { ayar.method = 'POST'; ayar.headers['Content-Type'] = 'application/json'; ayar.body = JSON.stringify(govde); }
+  let zamanAsimi = null;
+  if (secenek && secenek.poll) {
+    ayar.headers['X-Panel-Poll'] = '1';
+    if (typeof AbortController === 'function') { const kesici = new AbortController(); ayar.signal = kesici.signal; zamanAsimi = setTimeout(() => kesici.abort(), 20000); }
+  }
+  try {
+    const r = await fetch(yol, ayar);
+    if (r.status === 401) { setTimeout(() => location.reload(), 1200); throw new Error(dilMetni('common.sessionRefreshing', 'Refreshing the session')); }
+    const v = await r.json();
+    if (!r.ok) throw new Error(v.hata || v.cikti || r.statusText);
+    return v;
+  } finally { if (zamanAsimi) clearTimeout(zamanAsimi); }
+}
+function tost(m, hata = false) { const t = E('div', { class: 'tost' + (hata ? ' hata' : ''), role: hata ? 'alert' : 'status', text: m }); document.body.append(t); setTimeout(() => t.remove(), hata ? 8000 : 4500); }
+const katNo = k => (k.kat_no === 0 || k.kat_no === '0') ? 'Z' : String(k.kat_no ?? '?');
+const katBul = id => bina && bina.katlar.find(k => k.id === id);
+function hashKat() { const m = /(?:^|[#&])kat=([a-z0-9-]+)/.exec(location.hash); return m ? m[1] : ''; }
+function hashGorev() { const m = /(?:^|[#&])gorev=([A-Za-z0-9-]+)/.exec(location.hash); return m ? m[1] : ''; }
+
+function katlariCiz() {
+  const ul = $('#katlar'); ul.replaceChildren();
+  const sirali = [...bina.katlar].sort((a, b) => (+b.kat_no || 0) - (+a.kat_no || 0));
+  for (const k of sirali) {
+    const satir = [E('span', { class: 'nokta ' + k.durum }), durumAdi(k.durum)];
+    if (k.tur === 'uygulama') satir.push(' · ' + dilMetni('building.appFloor', 'app'));
+    else if (k.aktif) satir.push(' · ' + dilMetni('building.activeJobs', '{COUNT} jobs', { COUNT: k.aktif }));
+    const rozetler = [];
+    const bekleyenSayi = +k.bekleyen_kart || +k.bekleyen_soru || 0;
+    if (bekleyenSayi) rozetler.push(E('span', { class: 'rozet soru', title: dilMetni('building.pendingBadge', 'Waiting on you') }, '? ', String(bekleyenSayi)));
+    if (k.takilan) rozetler.push(E('span', { class: 'rozet uyari', title: dilMetni('building.stuckBadge', 'Stuck job') }, '! ', String(k.takilan)));
+    const yz = (bina.yazismalar || []).filter(y => (y.kaynak_kat === k.id || y.hedef_kat === k.id) && !['tamamlandi', 'basarisiz', 'iptal'].includes(y.durum)).length;
+    if (yz) rozetler.push(E('span', { class: 'rozet', title: dilMetni('building.messagesBadge', 'Ongoing messages between floors (Comms)') }, '✉ ', String(yz)));
+    const d = E('button', { class: 'kat-dugme', type: 'button', style: renk(k.renk) ? `--kat-renk:${k.renk}` : null, 'aria-current': k.id === secili ? 'page' : null,
+      title: [k.ad, k.alan].filter(Boolean).join(' · '), onclick: () => katSec(k.id, true) },
+      E('span', { class: 'kat-no', 'aria-hidden': 'true' }, katNo(k)),
+      E('span', null, E('div', { class: 'kat-ad' }, (k.simge ? k.simge + ' ' : ''), k.ad), E('div', { class: 'kat-satir' }, satir, rozetler)));
+    d.setAttribute('aria-label', dilMetni('building.floorAria', '{NAME}, floor {NUMBER}, {STATE}', { NAME: k.ad, NUMBER: katNo(k), STATE: durumAdi(k.durum) }));
+    ul.append(E('li', null, d));
+  }
+  const kisi = bina.katlar.reduce((t, k) => t + (+k.kisi || 0), 0);
+  $('#sirketAd').textContent = sirketAdi();
+  $('#sirketAlt').textContent = dilMetni('building.summary', '{FLOORS} floors · {PEOPLE} employees', { FLOORS: bina.katlar.length, PEOPLE: kisi });
+  const yl = $('#yazismalar'); yl.replaceChildren();
+  const ys = (bina.yazismalar || []).slice(0, 10);
+  if (!ys.length) yl.append(E('li', { class: 'bos' }, dilMetni('building.messagesEmpty', 'No messages yet. When a job needs the expertise of another floor, Comms passes it on.')));
+  for (const y of ys) {
+    const kaynak = katBul(y.kaynak_kat), hedef = katBul(y.hedef_kat);
+    yl.append(E('li', { class: 'yz', tabindex: '0', role: 'button', title: `${y.son_olay || ''}${y.ozet ? '\n' + y.ozet : ''}`,
+      onclick: () => yazismaAc(y), onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); yazismaAc(y); } } },
+      E('div', { class: 'yz-yon' }, (kaynak && kaynak.kisa_ad) || y.kaynak_ofis, ' → ', (hedef && hedef.kisa_ad) || y.hedef_ofis),
+      E('div', { class: 'yz-baslik' }, y.baslik || y.kaynak_gorev),
+      E('div', { class: 'yz-durum ' + y.durum }, yzDurumAdi(y.durum), y.tur === 'yardim' ? ' · ' + dilMetni('building.messageType.help', 'help') : y.tur === 'poc' ? ' · ' + dilMetni('building.messageType.poc', 'POC') : '')));
+  }
+  altCubuk();
+}
+function yazismaAc(y) {
+  // Gönderen katın görevini aç (hedef ekip katındaysa onun görevi de o katın panosunda görünür)
+  katSec(y.kaynak_kat, true, y.kaynak_gorev);
+}
+// Her katta iki ayrı düğme:
+//   Katı kapat / aç : mesai — ekip vedalaşıp eve gider, kat (paneliyle) görünür kalır; açınca ekip asansörden gelir.
+//   ⏹ Durdur / ▶ Başlat : tam durdurma — uygulama katında sunucular, ekip katında döngü ve süren adım hemen durur.
+// Ana katın düğmeleri kendi panelinin üst çubuğundadır (Ofisi kapat / Duraklat).
+function altCubuk() {
+  const k = katBul(secili); const d = $('#katDugme'); const dd = $('#katDurdur');
+  if (!k) { d.hidden = true; dd.hidden = true; return; }
+  $('#katBilgi').textContent = `${k.ad}: ${durumAdi(k.durum)}`;
+  if (k.id === 'ana' || k.durum === 'kurulmadi' || (k.tur === 'uygulama' && bina.uzak)) { d.hidden = true; dd.hidden = true; return; }
+  d.hidden = false;
+  if (k.durum === 'durduruldu') {
+    d.textContent = dilMetni('building.start', '▶ Start'); d.className = 'dugme birincil'; d.title = dilMetni('building.startTooltip', 'Start the floor: the team goes back to work');
+    d.onclick = () => katEylem(k, 'ac'); dd.hidden = true; return;
+  }
+  const acik = k.durum !== 'kapali';
+  d.textContent = acik ? dilMetni('building.closeFloor', 'Close floor') : dilMetni('building.openFloor', 'Open floor');
+  d.className = 'dugme' + (acik ? '' : ' birincil');
+  d.title = acik ? dilMetni('building.closeFloorTooltip', 'The working day ends: the team goes home, the floor stays visible') : dilMetni('building.openFloorTooltip', 'The working day starts: the team arrives by lift');
+  d.onclick = () => katEylem(k, acik ? 'kapat' : 'ac');
+  dd.hidden = false; dd.textContent = dilMetni('building.stop', '⏹ Stop'); dd.onclick = () => katEylem(k, 'durdur');
+}
+const KAT_SORU = {
+  kapat: k => dilMetni('building.confirmClose', 'Close {NAME}? The working day ends: {DETAIL}; the team goes home, the floor stays visible.',
+    { NAME: k.ad, DETAIL: k.tur === 'uygulama' ? dilMetni('building.confirmCloseApp', 'the running production finishes, queued jobs wait') : dilMetni('building.confirmCloseTeam', 'staff leave after finishing their step, no new job is taken') }),
+  durdur: k => k.tur === 'uygulama'
+    ? dilMetni('building.confirmStopApp', 'Stop {NAME} completely? Its servers shut down and its panel is not shown on this floor; the running production stops half way (it can be retried from the panel later).', { NAME: k.ad })
+    : dilMetni('building.confirmStopTeam', 'Stop {NAME} completely? The floor loop and the running step stop at once (the step is redone from where it stopped when the floor starts); the team goes home.', { NAME: k.ad }),
+};
+async function katEylem(k, eylem) {
+  if (KAT_SORU[eylem] && !confirm(KAT_SORU[eylem](k))) return;
+  const d = $('#katDugme'), dd = $('#katDurdur'); d.disabled = true; dd.disabled = true;
+  try {
+    const r = await api('/api/kat-' + eylem, { kat: k.id }); tost(r.cikti || dilMetni('common.done', 'Done')); setTimeout(yenile, 1500);
+    // Uygulama katı başlatılınca / durdurulunca kendi paneli yeniden yüklenir (mesai aç / kapat panelde canlı görünür)
+    if (k.tur === 'uygulama' && (eylem === 'durdur' || (eylem === 'ac' && k.durum === 'durduruldu'))) setTimeout(() => { yuklenen = ''; cerceveYukle(); }, eylem === 'ac' ? 7000 : 2000);
+  }
+  catch (e) { tost(e.message, true); } finally { d.disabled = false; dd.disabled = false; }
+}
+function yerTutucu(baslik, metin, dugme, eylem) {
+  $('#katCerceve').hidden = true; $('#katCerceve').removeAttribute('src');
+  $('#yerTutucu').hidden = false; $('#ytBaslik').textContent = baslik; $('#ytMetin').textContent = metin;
+  const d = $('#ytDugme'); d.hidden = !dugme; if (dugme) { d.textContent = dugme; d.onclick = eylem; }
+}
+function cerceveYukle(gorev) {
+  const k = katBul(secili); if (!k) return;
+  const ifr = $('#katCerceve');
+  if (k.tur === 'uygulama') {
+    if (bina.uzak) { yerTutucu(k.ad, dilMetni('building.remoteApp', '{NAME} is an app running on its own server; its panel opens only from this computer. Floor messages are followed from here.', { NAME: k.ad })); yuklenen = ''; return; }
+    if (!k.acik) { yerTutucu(k.ad, dilMetni('building.appStopped', '{NAME} is stopped (its servers are off). When started, its own panel shows on this floor; while the working day is closed the team is shown at home.', { NAME: k.ad }), dilMetni('building.start', '▶ Start'), () => katEylem(k, 'ac')); yuklenen = ''; return; }
+    if (yuklenen === k.id) return;
+    $('#yerTutucu').hidden = true; ifr.hidden = false; ifr.src = k.adres; yuklenen = k.id; return;
+  }
+  if (k.durum === 'kurulmadi') { yerTutucu(k.ad, dilMetni('building.notInstalled', 'This floor is not set up yet (there is no kadro.json in the floor folder).')); yuklenen = ''; return; }
+  const hedef = `/kat/${encodeURIComponent(k.id)}/` + (gorev ? `#gorev=${encodeURIComponent(gorev)}` : '');
+  if (yuklenen === k.id && !gorev) return;
+  $('#yerTutucu').hidden = true; ifr.hidden = false; ifr.src = hedef; yuklenen = k.id;
+}
+function asansor(k) {
+  const kp = $('#kapilar');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+  $('#kapiNo').textContent = katNo(k);
+  kp.classList.add('kapali');
+  return new Promise(r => setTimeout(() => { r(); setTimeout(() => kp.classList.remove('kapali'), 120); }, 340));
+}
+async function katSec(id, kullanici = false, gorev = '') {
+  // İstenen kat yoksa ana kat; kat kısıtlı hesapta (uzak.json > kat_kisitlari) ana kat listede olmayabilir: ilk izinli kat
+  const k = katBul(id) || katBul('ana') || ((bina && bina.katlar && bina.katlar[0]) || null); if (!k) return;
+  const degisti = k.id !== secili;
+  const onceki = katBul(secili);
+  secili = k.id;
+  try { localStorage.setItem('bina.kat', k.id); } catch {}
+  const h = '#kat=' + k.id + (gorev ? '&gorev=' + gorev : '');
+  if (location.hash !== h) history.replaceState(null, '', h);
+  $('#ekranKat').textContent = dilMetni('building.floorDisplay', 'FLOOR {NUMBER}', { NUMBER: katNo(k) });
+  $('#ekranOk').textContent = onceki && degisti ? ((+k.kat_no || 0) > (+onceki.kat_no || 0) ? '▲' : '▼') : '▲▼';
+  document.title = `${k.ad} · ${sirketAdi()}`;
+  katlariCiz();
+  if (kullanici && degisti) await asansor(k);
+  if (degisti || gorev) { if (gorev) yuklenen = ''; cerceveYukle(gorev); }
+}
+// Bina toplam rozeti: /api/bekleyenler > toplam_bina (sunucu gizli katı ve kısıtlı hesapta izinsiz katları saymaz).
+// İstek bu hesabın görebildiği bir ekip katı adına gider (kısıtlı hesapta ana kat izinli olmayabilir).
+async function toplamYenile() {
+  // #0222: önceki istek sürerken yenisi açılmaz (bittiğinde bir kez daha yenilenir)
+  if (toplamYenile.calisiyor) { toplamYenile.tekrar = true; return; }
+  toplamYenile.calisiyor = true;
+  const ekip = (bina && bina.katlar || []).filter(k => k.tur !== 'uygulama' && k.durum !== 'kurulmadi');
+  const kat = (ekip.find(k => k.id === 'ana') || ekip[0] || {}).id;
+  let n = null;
+  try { if (kat) { try { const r = await api('/api/bekleyenler', undefined, kat, { poll: true }); n = Math.max(0, +r.toplam_bina || 0); } catch {} } }
+  finally { toplamYenile.calisiyor = false; if (toplamYenile.tekrar) { toplamYenile.tekrar = false; setTimeout(toplamYenile, 0); } }
+  const d = $('#bekleyenToplam');
+  if (n === null) { d.hidden = true; return; }
+  d.hidden = false;
+  d.textContent = `? ${n}`;
+  d.title = n ? dilMetni('building.pendingTotal', '{COUNT} jobs are waiting on you; their cards are in the Pending box of each floor', { COUNT: n }) : dilMetni('building.pendingNone', 'Nothing is waiting on you');
+  d.setAttribute('aria-label', n ? dilMetni('building.pendingAria', 'Waiting on you: {COUNT}', { COUNT: n }) : dilMetni('building.pendingNone', 'Nothing is waiting on you'));
+  d.style.opacity = n ? '' : '.6';
+  // Toplama girmeyen gizli kat rozetin hedefi de olmaz (#0142)
+  d.onclick = () => { if (!n) return; const k = (bina.katlar || []).find(x => !x.gizli && (+x.bekleyen_kart || +x.bekleyen_soru) > 0); if (k) katSec(k.id, true); };
+}
+// #0222: kendi kendini zamanlayan yenileme (eski setInterval 8 sn yerine). Önceki istek sürerken yenisi açılmaz (bittiğinde bir kez
+// daha); yavaş (> 1 sn) ya da başarısız yanıtta aralık iki katına çıkar (en çok 60 sn), art arda iki hızlı yanıtta 8 sn'ye döner.
+// Sekme gizliyken istek atılmaz (bugünkü gibi), 30 sn'de bir yalnız görünürlük denetlenir; görünür olunca hemen yenilenir.
+const BINA_NORMAL_MS = 8000, BINA_MAX_MS = 60000, BINA_HIDDEN_MS = 30000;
+const binaYoklama = { aralik: BINA_NORMAL_MS, hizliSayi: 0, calisiyor: false, tekrar: false, zamanlayici: null };
+function scheduleBuildingRefresh() {
+  clearTimeout(binaYoklama.zamanlayici);
+  binaYoklama.zamanlayici = setTimeout(yenile, document.visibilityState === 'hidden' ? Math.max(BINA_HIDDEN_MS, binaYoklama.aralik) : binaYoklama.aralik);
+}
+async function yenile() {
+  if (binaYoklama.calisiyor) { binaYoklama.tekrar = true; return; }
+  if (document.visibilityState === 'hidden' && bina) { scheduleBuildingRefresh(); return; }
+  binaYoklama.calisiyor = true;
+  clearTimeout(binaYoklama.zamanlayici); binaYoklama.zamanlayici = null;
+  const bas = Date.now();
+  let basarili = false;
+  try {
+    bina = await api('/api/katlar', undefined, undefined, { poll: true });
+    basarili = true;
+    if (!secili) { let ilk = hashKat(); if (!ilk) { try { ilk = localStorage.getItem('bina.kat') || ''; } catch {} } await katSec(ilk || 'ana', false, hashGorev()); }
+    else { katlariCiz(); const k = katBul(secili); if (k && k.tur === 'uygulama' && ((k.acik && yuklenen !== k.id) || (!k.acik && yuklenen === k.id))) { yuklenen = ''; cerceveYukle(); } }
+    toplamYenile();
+  } catch (e) { $('#sirketAlt').textContent = dilMetni('building.noConnection', 'No connection: {ERROR}', { ERROR: e.message }); }
+  finally {
+    const sure = Date.now() - bas;
+    if (!basarili || sure > 1000) { binaYoklama.aralik = Math.min(BINA_MAX_MS, binaYoklama.aralik * 2); binaYoklama.hizliSayi = 0; }
+    else if (binaYoklama.aralik !== BINA_NORMAL_MS && ++binaYoklama.hizliSayi >= 2) { binaYoklama.aralik = BINA_NORMAL_MS; binaYoklama.hizliSayi = 0; }
+    binaYoklama.calisiyor = false;
+    if (binaYoklama.tekrar) { binaYoklama.tekrar = false; yenile(); } else scheduleBuildingRefresh();
+  }
+}
+// #0222: görünür olan kat paneline haber ver (panel yoklaması sürmüyorsa bir kez hemen yenilenir); yalnız aynı köken
+function notifyPanelVisible() {
+  try { const ifr = $('#katCerceve'); if (ifr && !ifr.hidden && ifr.contentWindow && ifr.getAttribute('src') && ifr.getAttribute('src').startsWith('/kat/')) ifr.contentWindow.postMessage({ type: 'panel-visible' }, location.origin); } catch (e) {}
+}
+// Bina kabuğu ana katın dilini kullanır (istek kat başlığı olmadan ana kata gider). Katalog gelmezse son geçerli kopya / gömülü EN.
+async function dilYukle() {
+  DIL = await dilKatalogAl(() => api('/api/lang'), 'ofis.dil.bina');
+  dilUygula();
+  if (bina) { katlariCiz(); const k = katBul(secili); if (k) { $('#ekranKat').textContent = dilMetni('building.floorDisplay', 'FLOOR {NUMBER}', { NUMBER: katNo(k) }); document.title = `${k.ad} · ${sirketAdi()}`; } toplamYenile(); }
+}
+window.addEventListener('hashchange', () => { const k = hashKat(); if (k && k !== secili) katSec(k, true, hashGorev()); });
+// Kat panelleri başka bir kata geçmek isteyebilir (ör. Innovation Lab'in "ana ofis" bağlantısı): yalnızca aynı kökenden.
+// Bir kat panelinde dil değişince ('dil-degisti') kabuk kataloğu yeniden okur.
+window.addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data) return;
+  if (e.data.tur === 'dil-degisti') { dilYukle(); return; }
+  if (e.data.tur !== 'kat-sec') return;
+  katSec(String(e.data.kat || ''), true, String(e.data.gorev || ''));
+});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { yenile(); notifyPanelVisible(); } });
+dilYukle().finally(() => { yenile(); });
+</script>
+</body>
+</html>

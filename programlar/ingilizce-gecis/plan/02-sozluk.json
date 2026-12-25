@@ -1,0 +1,4536 @@
+{
+ "surum": "2.11",
+ "aciklama": "Names of record fields, settings, stages, roles and values: Turkish (stored) and English (canonical). Read by record-compat.ps1.",
+ "girdiler": [
+  {
+   "kategori": "asama-degeri",
+   "tr": "analiz",
+   "en": "analysis"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "asama-degeri::denetim",
+   "en": "review",
+   "kaynak": "denetim"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "asama-degeri::kabul",
+   "en": "acceptance",
+   "kaynak": "kabul"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "asama-degeri::takildi",
+   "en": "stuck",
+   "kaynak": "takildi"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "bekleme",
+   "en": "awaiting_main_office"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "bekliyor_kullanici",
+   "en": "awaiting_user"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "canliya_al",
+   "en": "deploy"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "elestiri",
+   "en": "critique"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "fikir",
+   "en": "ideation"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "gelistirme",
+   "en": "development"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "iptal",
+   "en": "cancelled"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "karar",
+   "en": "decision"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "kat_bekliyor",
+   "en": "awaiting_floor"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "kesif",
+   "en": "discovery"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "kontrol",
+   "en": "checks"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "maliyet",
+   "en": "costing"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "onay_bekliyor",
+   "en": "awaiting_approval"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "plan",
+   "en": "plan"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "poc_plan",
+   "en": "poc_plan"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "puanlama",
+   "en": "scoring"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "reddedildi",
+   "en": "rejected"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "tamam",
+   "en": "done"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "tamamla",
+   "en": "finalize"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "teslim",
+   "en": "delivery"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "test",
+   "en": "test"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "yardim",
+   "en": "help"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "yardim_bekliyor",
+   "en": "awaiting_help"
+  },
+  {
+   "kategori": "asama-degeri",
+   "tr": "yeni",
+   "en": "new"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:altyapi",
+   "en": "infrastructure"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:altyapi.baglanti_bilgileri",
+   "en": "infrastructure.connectionInfo"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:altyapi.ipuclari",
+   "en": "infrastructure.tips"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:altyapi.kurallar",
+   "en": "infrastructure.rules"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:altyapi.makineler",
+   "en": "infrastructure.machines"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:altyapi.makineler[].aciklama",
+   "en": "infrastructure.machines[].description"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:altyapi.makineler[].ad",
+   "en": "infrastructure.machines[].name"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:altyapi.makineler[].ip",
+   "en": "infrastructure.machines[].ip"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:altyapi.makineler[].isletim",
+   "en": "infrastructure.machines[].os"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:altyapi.makineler[].vmx",
+   "en": "infrastructure.machines[].vmx"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:altyapi.makineler[].yonetim",
+   "en": "infrastructure.machines[].management"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:altyapi.vmrun",
+   "en": "infrastructure.vmrun"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:bildirim",
+   "en": "notifications"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:bildirim.ayni_bildirim_arasi_dk",
+   "en": "notifications.duplicateNotificationMin"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:bildirim.masaustu",
+   "en": "notifications.desktop"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:bildirim.ozet_saatleri",
+   "en": "notifications.summaryHours"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:bildirim.telefon",
+   "en": "notifications.phone"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:bildirim.telefon.kanal",
+   "en": "notifications.phone.channel"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:bildirim.telefon.ntfy_konu",
+   "en": "notifications.phone.ntfyTopic"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:bildirim.telefon.ntfy_sunucu",
+   "en": "notifications.phone.ntfyServer"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:claude",
+   "en": "claude"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:claude.exe",
+   "en": "claude.exe"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:claude.kullanim_dosyasi",
+   "en": "claude.usageFile"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:claude.kullanim_dosyasi_gecerlilik_saat",
+   "en": "claude.usageFileValidityHours"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:claude.min_kalan_yuzde",
+   "en": "claude.minRemainingPercent"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:danisman",
+   "en": "consultant"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:danisman.aciklama",
+   "en": "consultant.description"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:danisman.ag_erisimi",
+   "en": "consultant.networkAccess"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:danisman.etkin",
+   "en": "consultant.enabled"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:danisman.izinli_araclar",
+   "en": "consultant.allowedTools"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:danisman.push_engeli",
+   "en": "consultant.pushBlock"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:danisman.yasak_araclar",
+   "en": "consultant.forbiddenTools"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:danisman.zaman_asimi_dk",
+   "en": "consultant.timeoutMin"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:dongu",
+   "en": "loop"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:dongu.adim_arasi_sn",
+   "en": "loop.stepIntervalSec"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:dongu.bekci_dk",
+   "en": "loop.watchdogMin"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:dongu.bos_bekleme_sn",
+   "en": "loop.idleWaitSec"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:dongu.calisma_saatleri",
+   "en": "loop.workingHours"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:dongu.hata_bekleme_dk",
+   "en": "loop.errorWaitMin"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:dongu.max_adim_denemesi",
+   "en": "loop.maxStepAttempts"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:gorev",
+   "en": "task"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:gorev.diff_karakter_siniri",
+   "en": "task.diffCharLimit"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:gorev.kanit_klasorleri",
+   "en": "task.evidenceFolders"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:gorev.lider_kabul",
+   "en": "task.managerAcceptance"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:gorev.max_degisen_dosya",
+   "en": "task.maxChangedFiles"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:gorev.max_kanit_dosya",
+   "en": "task.maxEvidenceFiles"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:gorev.max_tur",
+   "en": "task.maxRounds"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:gorev.yeni_proje_kok",
+   "en": "task.newProjectRoot"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:gunluk_sinir",
+   "en": "dailyLimit"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:gunluk_sinir.claude",
+   "en": "dailyLimit.claude"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:gunluk_sinir.codex",
+   "en": "dailyLimit.codex"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:gunluk_sinir.gemini",
+   "en": "dailyLimit.gemini"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:ik",
+   "en": "hr"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:ik.gunluk_ise_alim_siniri",
+   "en": "hr.dailyHireLimit"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:ik.tam_yetki_verebilir",
+   "en": "hr.canGrantFull"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:iletisim",
+   "en": "comms"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:iletisim.gunluk_eposta_siniri",
+   "en": "comms.dailyEmailLimit"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:korunan_desenler",
+   "en": "protectedPatterns"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:language",
+   "en": "language"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:recordSchemaVersion",
+   "en": "recordSchemaVersion"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:model_katalogu",
+   "en": "modelCatalog"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:model_katalogu.aciklama",
+   "en": "modelCatalog.description"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:model_katalogu.claude",
+   "en": "modelCatalog.claude"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:model_katalogu.claude[].ad",
+   "en": "modelCatalog.claude[].name"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:model_katalogu.claude[].model",
+   "en": "modelCatalog.claude[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:model_katalogu.claude[].not",
+   "en": "modelCatalog.claude[].note"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:model_katalogu.codex",
+   "en": "modelCatalog.codex"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:model_katalogu.codex[].ad",
+   "en": "modelCatalog.codex[].name"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:model_katalogu.codex[].model",
+   "en": "modelCatalog.codex[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:model_katalogu.codex[].not",
+   "en": "modelCatalog.codex[].note"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:ortak_klasorler",
+   "en": "sharedFolders"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:ortak_klasorler.aciklama",
+   "en": "sharedFolders.description"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:ortak_klasorler.yollar",
+   "en": "sharedFolders.paths"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:paralel",
+   "en": "parallel"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:paralel.aciklama",
+   "en": "parallel.description"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:paralel.adim_siniri",
+   "en": "parallel.stepLimit"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:paralel.en_fazla",
+   "en": "parallel.max"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:paralel.etkin",
+   "en": "parallel.enabled"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:planlama",
+   "en": "planning"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:planlama.aciklama",
+   "en": "planning.description"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:planlama.analiz",
+   "en": "planning.analysis"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:planlama.en_fazla_parca",
+   "en": "planning.maxParts"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:planlama.kesif",
+   "en": "planning.discovery"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:planlama.onay_kapisi",
+   "en": "planning.approvalGate"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:planlama.qa_testi",
+   "en": "planning.qaTest"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:planlama.urun_soru_hakki",
+   "en": "planning.productQuestionQuota"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:puanlama",
+   "en": "scoring"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:puanlama.aciklama",
+   "en": "scoring.description"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:puanlama.etkin",
+   "en": "scoring.enabled"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller",
+   "en": "roles"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.ag",
+   "en": "roles.network"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.ag[].arac",
+   "en": "roles.network[].tool"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.ag[].efor",
+   "en": "roles.network[].effort"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.ag[].model",
+   "en": "roles.network[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.backend",
+   "en": "roles.backend"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.backend[].arac",
+   "en": "roles.backend[].tool"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.backend[].efor",
+   "en": "roles.backend[].effort"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.backend[].model",
+   "en": "roles.backend[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.cto",
+   "en": "roles.cto"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.cto[].arac",
+   "en": "roles.cto[].tool"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.cto[].efor",
+   "en": "roles.cto[].effort"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.cto[].model",
+   "en": "roles.cto[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.danisman",
+   "en": "roles.consultant"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.danisman[].arac",
+   "en": "roles.consultant[].tool"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.danisman[].model",
+   "en": "roles.consultant[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.denetci",
+   "en": "roles.reviewer"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.denetci[].arac",
+   "en": "roles.reviewer[].tool"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.denetci[].efor",
+   "en": "roles.reviewer[].effort"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.denetci[].model",
+   "en": "roles.reviewer[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.frontend",
+   "en": "roles.frontend"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.frontend[].arac",
+   "en": "roles.frontend[].tool"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.frontend[].efor",
+   "en": "roles.frontend[].effort"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.frontend[].model",
+   "en": "roles.frontend[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.gelistirici",
+   "en": "roles.developer"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.gelistirici[].arac",
+   "en": "roles.developer[].tool"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.gelistirici[].efor",
+   "en": "roles.developer[].effort"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.gelistirici[].model",
+   "en": "roles.developer[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.kasif",
+   "en": "roles.explorer"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.kasif[].arac",
+   "en": "roles.explorer[].tool"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.kasif[].efor",
+   "en": "roles.explorer[].effort"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.kasif[].model",
+   "en": "roles.explorer[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.lider",
+   "en": "roles.manager"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.lider[].arac",
+   "en": "roles.manager[].tool"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.lider[].efor",
+   "en": "roles.manager[].effort"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.lider[].model",
+   "en": "roles.manager[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.sistem",
+   "en": "roles.system"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.sistem[].arac",
+   "en": "roles.system[].tool"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.sistem[].efor",
+   "en": "roles.system[].effort"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.sistem[].model",
+   "en": "roles.system[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.urun",
+   "en": "roles.product"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.urun[].arac",
+   "en": "roles.product[].tool"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.urun[].efor",
+   "en": "roles.product[].effort"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.urun[].model",
+   "en": "roles.product[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.{key}",
+   "en": "roles.{key}"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.{key}[].arac",
+   "en": "roles.{key}[].tool"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.{key}[].efor",
+   "en": "roles.{key}[].effort"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:roller.{key}[].model",
+   "en": "roles.{key}[].model"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:sorun_giderici",
+   "en": "incident"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:sorun_giderici.en_eski_saat",
+   "en": "incident.maxAgeHours"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:sorun_giderici.etkin",
+   "en": "incident.enabled"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:sorun_giderici.gorev_basina_en_fazla",
+   "en": "incident.maxPerTask"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:surum",
+   "en": "version"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:yardimlasma",
+   "en": "collaboration"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:yardimlasma.derinlik",
+   "en": "collaboration.depth"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:yardimlasma.etkin",
+   "en": "collaboration.enabled"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:yardimlasma.gorev_basina_en_fazla",
+   "en": "collaboration.maxPerTask"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:yonetim",
+   "en": "management"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:yonetim.aciklama",
+   "en": "management.description"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:yonetim.aralik_saat",
+   "en": "management.intervalHours"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:yonetim.en_az_biten",
+   "en": "management.minFinished"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:yonetim.etkin",
+   "en": "management.enabled"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:yonetim.ilke_karakter_siniri",
+   "en": "management.principleCharLimit"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:yonetim.ilke_siniri",
+   "en": "management.principleLimit"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:zaman_asimi_dk",
+   "en": "timeoutMin"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:zaman_asimi_dk.altyapi",
+   "en": "timeoutMin.infrastructure"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:zaman_asimi_dk.claude",
+   "en": "timeoutMin.claude"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:zaman_asimi_dk.codex",
+   "en": "timeoutMin.codex"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:zaman_asimi_dk.dogrulama",
+   "en": "timeoutMin.verification"
+  },
+  {
+   "kategori": "ayar-anahtari",
+   "tr": "ayarlar.json:zaman_asimi_dk.gemini",
+   "en": "timeoutMin.gemini"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:aciklama",
+   "en": "description"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:ad",
+   "en": "name"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:arac",
+   "en": "tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:asama",
+   "en": "stage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:baslik",
+   "en": "title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:birlestirme",
+   "en": "mergeCommit"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:dogrulama",
+   "en": "verification"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:durum",
+   "en": "state"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:efor",
+   "en": "effort"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:etkin",
+   "en": "enabled"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:gerekce",
+   "en": "rationale"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:gorev",
+   "en": "task"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:gorevler",
+   "en": "tasks"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:guncelleme",
+   "en": "updatedAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:kategori",
+   "en": "category"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:kaynak",
+   "en": "source"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:klasor",
+   "en": "folder"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:neden",
+   "en": "reason"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:not",
+   "en": "note"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:ozet",
+   "en": "summary"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:proje",
+   "en": "project"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:puan",
+   "en": "score"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:renk",
+   "en": "color"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:rol",
+   "en": "role"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:surum",
+   "en": "version"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:tarih",
+   "en": "date"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:tur",
+   "en": "round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:yedek",
+   "en": "backup"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:yuzde",
+   "en": "percent"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "*:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "api-yaniti:basarili",
+   "en": "ok"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "api-yaniti:hata",
+   "en": "error"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "api-yaniti:language",
+   "en": "language"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "api-yaniti:texts",
+   "en": "texts"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "arac-haklari.json:asim",
+   "en": "overage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "arac-haklari.json:bes_saat",
+   "en": "fiveHour"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "arac-haklari.json:haftalik",
+   "en": "weekly"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "arac-haklari.json:pencere_dk",
+   "en": "windowMin"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "arac-haklari.json:sifirlanma",
+   "en": "resetsAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:ag",
+   "en": "network"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:alt",
+   "en": "subCategory"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:ana_gorev",
+   "en": "parentTask"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:ayrinti",
+   "en": "detail"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:basarili",
+   "en": "succeeded"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:baslangic_acik_vmler",
+   "en": "initialRunningVms"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:birlikte",
+   "en": "collaborations"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:calisma_klasoru",
+   "en": "workFolder"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:calisma_klasoru_kaldirildi",
+   "en": "workFolderRemoved"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:canliya_alim",
+   "en": "deployment"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:commit_mesaji",
+   "en": "commitMessage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:cozum_durumu",
+   "en": "resolutionState"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:cozum_hata",
+   "en": "resolutionErrors"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:cozum_inceleme",
+   "en": "resolutionReviewedAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:cozum_sayisi",
+   "en": "resolutionCount"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:cozum_son_karar",
+   "en": "resolutionDecision"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:cozum_teshis",
+   "en": "resolutionDiagnosis"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:dal",
+   "en": "branch"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:danisman",
+   "en": "consultant"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:danisman_mod",
+   "en": "consultantMode"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:deneme",
+   "en": "attempt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:denetci",
+   "en": "reviewer"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:destek",
+   "en": "support"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:dogrulayan",
+   "en": "verifier"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:dosya_sayisi",
+   "en": "fileCount"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:ek_inceleme",
+   "en": "extraReviews"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:gecmis",
+   "en": "history"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:gelistirici",
+   "en": "developer"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:gelistirme_isleri",
+   "en": "devAssignments"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:gereksinim_durumu",
+   "en": "requirementsState"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:guvenlik",
+   "en": "security"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:guvenlik_hassas",
+   "en": "securitySensitive"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:hedef",
+   "en": "target"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:hedef_rol",
+   "en": "targetRole"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:inceleyen",
+   "en": "reviewerRole"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:inceleyen_arac",
+   "en": "reviewerTool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:ipucu",
+   "en": "hint"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:is",
+   "en": "work"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:istenen_rol",
+   "en": "requestedRole"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:istenen_sorumlu",
+   "en": "requestedOwner"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:isteyen",
+   "en": "requester"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:kapsam",
+   "en": "scope"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:kasif",
+   "en": "explorer"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:kaynak_klasor",
+   "en": "sourceFolder"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:kesif_durumu",
+   "en": "discoveryState"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:kok_neden",
+   "en": "rootCause"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:lider",
+   "en": "manager"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:max_tur",
+   "en": "maxRounds"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:mimar",
+   "en": "architect"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:olay",
+   "en": "event"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:olusturma",
+   "en": "createdAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:onay_iste",
+   "en": "approvalRequest"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:onay_sonrasi_is",
+   "en": "afterApprovalWork"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:onceki_gorev",
+   "en": "previousTask"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:onceki_proje",
+   "en": "previousProject"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:onceki_tip",
+   "en": "previousType"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:oncelik",
+   "en": "priority"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:onlem",
+   "en": "prevention"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:puan_ajan",
+   "en": "agentScore"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:puan_yonetici",
+   "en": "managerScore"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:qa_test_dosyalari",
+   "en": "qaTestFiles"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:qa_testi",
+   "en": "qaTest"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:sistem",
+   "en": "sysadmin"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:son_hata",
+   "en": "lastError"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:son_kontrol",
+   "en": "lastCheck"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:sonraki_deneme",
+   "en": "nextAttemptAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:soru_donus_asama",
+   "en": "questionReturnStage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:soru_zamani",
+   "en": "questionAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:sorumlu",
+   "en": "ownerRole"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:sure_sn",
+   "en": "durationSec"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:takildi_asama",
+   "en": "stuckStage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:takildi_zamani",
+   "en": "stuckAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:temel_commit",
+   "en": "baseCommit"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:teslim",
+   "en": "delivery"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:tester",
+   "en": "qa"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:tip",
+   "en": "type"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:urun",
+   "en": "product"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:uygulayan",
+   "en": "implementer"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:yardim_donus_asama",
+   "en": "helpReturnStage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:yardim_istek",
+   "en": "helpRequest"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:yardim_isteyen",
+   "en": "helpRequester"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:yardim_karari",
+   "en": "helpDecision"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:yardim_sayisi",
+   "en": "helpCount"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:yonlendiren",
+   "en": "routedBy"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum.json:yonlendirme_karari",
+   "en": "routingDecision"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:claude",
+   "en": "claude"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:claude.asim",
+   "en": "claude.overage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:claude.bes_saat",
+   "en": "claude.fiveHour"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:claude.bes_saat.durum",
+   "en": "claude.fiveHour.state"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:claude.bes_saat.sifirlanma",
+   "en": "claude.fiveHour.resetsAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:claude.bes_saat.yuzde",
+   "en": "claude.fiveHour.percent"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:claude.guncelleme",
+   "en": "claude.updatedAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:claude.haftalik",
+   "en": "claude.weekly"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:claude.haftalik.durum",
+   "en": "claude.weekly.state"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:claude.haftalik.sifirlanma",
+   "en": "claude.weekly.resetsAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:claude.haftalik.yuzde",
+   "en": "claude.weekly.percent"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:codex",
+   "en": "codex"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:codex.bes_saat",
+   "en": "codex.fiveHour"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:codex.bes_saat.pencere_dk",
+   "en": "codex.fiveHour.windowMin"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:codex.bes_saat.sifirlanma",
+   "en": "codex.fiveHour.resetsAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:codex.bes_saat.yuzde",
+   "en": "codex.fiveHour.percent"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:codex.guncelleme",
+   "en": "codex.updatedAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:codex.haftalik",
+   "en": "codex.weekly"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:codex.haftalik.pencere_dk",
+   "en": "codex.weekly.windowMin"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:codex.haftalik.sifirlanma",
+   "en": "codex.weekly.resetsAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:codex.haftalik.yuzde",
+   "en": "codex.weekly.percent"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/arac-haklari.json:codex.plan",
+   "en": "codex.plan"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/bekleyen-gecisi.json:gorevler",
+   "en": "tasks"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/bekleyen-gecisi.json:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/bildirim_zamanlari.json:{key}",
+   "en": "{key}"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/bildirimler.jsonl:baslik",
+   "en": "title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/bildirimler.jsonl:metin",
+   "en": "text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/bildirimler.jsonl:onem",
+   "en": "severity"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/bildirimler.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/danisman.jsonl:gorev",
+   "en": "task"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/danisman.jsonl:kim",
+   "en": "who"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/danisman.jsonl:metin",
+   "en": "text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/danisman.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/denetci.jsonl:arac",
+   "en": "tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/denetci.jsonl:kim",
+   "en": "who"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/denetci.jsonl:metin",
+   "en": "text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/denetci.jsonl:oneri",
+   "en": "suggestion"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/denetci.jsonl:oneri.aciklama",
+   "en": "suggestion.description"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/denetci.jsonl:oneri.baslik",
+   "en": "suggestion.title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/denetci.jsonl:oneri.kabul",
+   "en": "suggestion.acceptance"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/denetci.jsonl:oneri.oncelik",
+   "en": "suggestion.priority"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/denetci.jsonl:oneri.rol",
+   "en": "suggestion.role"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/denetci.jsonl:oneri.tur",
+   "en": "suggestion.round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/denetci.jsonl:sure_sn",
+   "en": "durationSec"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/denetci.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/duyurular.jsonl:ad",
+   "en": "name"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/duyurular.jsonl:anahtar",
+   "en": "key"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/duyurular.jsonl:departman",
+   "en": "department"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/duyurular.jsonl:gorev",
+   "en": "task"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/duyurular.jsonl:tanisma",
+   "en": "introduction"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/duyurular.jsonl:tur",
+   "en": "round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/duyurular.jsonl:yetki",
+   "en": "permission"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/duyurular.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/guvenlik.jsonl:arac",
+   "en": "tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/guvenlik.jsonl:kim",
+   "en": "who"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/guvenlik.jsonl:metin",
+   "en": "text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/guvenlik.jsonl:oneri",
+   "en": "suggestion"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/guvenlik.jsonl:oneri.aciklama",
+   "en": "suggestion.description"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/guvenlik.jsonl:oneri.baslik",
+   "en": "suggestion.title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/guvenlik.jsonl:oneri.kabul",
+   "en": "suggestion.acceptance"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/guvenlik.jsonl:oneri.oncelik",
+   "en": "suggestion.priority"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/guvenlik.jsonl:oneri.rol",
+   "en": "suggestion.role"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/guvenlik.jsonl:oneri.tur",
+   "en": "suggestion.round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/guvenlik.jsonl:sure_sn",
+   "en": "durationSec"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/guvenlik.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/ik.jsonl:arac",
+   "en": "tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/ik.jsonl:kim",
+   "en": "who"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/ik.jsonl:metin",
+   "en": "text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/ik.jsonl:oneri",
+   "en": "suggestion"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/ik.jsonl:oneri.aciklama",
+   "en": "suggestion.description"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/ik.jsonl:oneri.baslik",
+   "en": "suggestion.title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/ik.jsonl:oneri.kabul",
+   "en": "suggestion.acceptance"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/ik.jsonl:oneri.oncelik",
+   "en": "suggestion.priority"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/ik.jsonl:oneri.rol",
+   "en": "suggestion.role"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/ik.jsonl:oneri.tur",
+   "en": "suggestion.round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/ik.jsonl:sure_sn",
+   "en": "durationSec"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/ik.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/iletisim.jsonl:arac",
+   "en": "tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/iletisim.jsonl:kim",
+   "en": "who"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/iletisim.jsonl:metin",
+   "en": "text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/iletisim.jsonl:sure_sn",
+   "en": "durationSec"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/iletisim.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/kalp.json:adim",
+   "en": "step"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/kalp.json:durum",
+   "en": "state"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/kalp.json:gorev",
+   "en": "task"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/kalp.json:pid",
+   "en": "pid"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/kalp.json:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/kilitler.json:claude",
+   "en": "claude"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/kilitler.json:claude.bitis",
+   "en": "claude.until"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/kilitler.json:claude.neden",
+   "en": "claude.reason"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/kilitler.json:{key}",
+   "en": "{key}"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/kilitler.json:{key}.bitis",
+   "en": "{key}.until"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/kilitler.json:{key}.neden",
+   "en": "{key}.reason"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/lider.jsonl:arac",
+   "en": "tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/lider.jsonl:kim",
+   "en": "who"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/lider.jsonl:metin",
+   "en": "text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/lider.jsonl:oneri",
+   "en": "suggestion"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/lider.jsonl:oneri.aciklama",
+   "en": "suggestion.description"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/lider.jsonl:oneri.baslik",
+   "en": "suggestion.title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/lider.jsonl:oneri.hedef",
+   "en": "suggestion.target"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/lider.jsonl:oneri.kabul",
+   "en": "suggestion.acceptance"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/lider.jsonl:oneri.oncelik",
+   "en": "suggestion.priority"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/lider.jsonl:oneri.proje",
+   "en": "suggestion.project"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/lider.jsonl:oneri.tur",
+   "en": "suggestion.round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/lider.jsonl:sure_sn",
+   "en": "durationSec"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/lider.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sayaclar.json:claude",
+   "en": "claude"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sayaclar.json:codex",
+   "en": "codex"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sayaclar.json:gemini",
+   "en": "gemini"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sayaclar.json:ozet_gonderilen",
+   "en": "summariesSent"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sayaclar.json:takilan",
+   "en": "stuck"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sayaclar.json:tamamlanan",
+   "en": "completed"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sayaclar.json:tarih",
+   "en": "date"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sistem.jsonl:arac",
+   "en": "tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sistem.jsonl:kim",
+   "en": "who"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sistem.jsonl:metin",
+   "en": "text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sistem.jsonl:oneri",
+   "en": "suggestion"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sistem.jsonl:oneri.aciklama",
+   "en": "suggestion.description"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sistem.jsonl:oneri.baslik",
+   "en": "suggestion.title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sistem.jsonl:oneri.hedef",
+   "en": "suggestion.target"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sistem.jsonl:oneri.kabul",
+   "en": "suggestion.acceptance"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sistem.jsonl:oneri.oncelik",
+   "en": "suggestion.priority"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sistem.jsonl:oneri.tur",
+   "en": "suggestion.round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sistem.jsonl:sure_sn",
+   "en": "durationSec"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sistem.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/son-canliya-alim.json:atlanan",
+   "en": "skipped"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/son-canliya-alim.json:baslik",
+   "en": "title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/son-canliya-alim.json:birlestirme",
+   "en": "mergeCommit"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/son-canliya-alim.json:degisen",
+   "en": "changed"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/son-canliya-alim.json:dogrulama",
+   "en": "verification"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/son-canliya-alim.json:eklenen",
+   "en": "added"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/son-canliya-alim.json:geri_alindi",
+   "en": "rolledBack"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/son-canliya-alim.json:gorev",
+   "en": "task"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/son-canliya-alim.json:onceki",
+   "en": "previous"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/son-canliya-alim.json:silinen",
+   "en": "removed"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/son-canliya-alim.json:yedek",
+   "en": "backup"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/son-canliya-alim.json:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sorun-giderici.jsonl:arac",
+   "en": "tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sorun-giderici.jsonl:kim",
+   "en": "who"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sorun-giderici.jsonl:metin",
+   "en": "text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sorun-giderici.jsonl:sure_sn",
+   "en": "durationSec"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/sorun-giderici.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/tasarimci-ui.jsonl:arac",
+   "en": "tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/tasarimci-ui.jsonl:kim",
+   "en": "who"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/tasarimci-ui.jsonl:metin",
+   "en": "text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/tasarimci-ui.jsonl:oneri",
+   "en": "suggestion"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/tasarimci-ui.jsonl:oneri.aciklama",
+   "en": "suggestion.description"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/tasarimci-ui.jsonl:oneri.baslik",
+   "en": "suggestion.title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/tasarimci-ui.jsonl:oneri.kabul",
+   "en": "suggestion.acceptance"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/tasarimci-ui.jsonl:oneri.oncelik",
+   "en": "suggestion.priority"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/tasarimci-ui.jsonl:oneri.rol",
+   "en": "suggestion.role"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/tasarimci-ui.jsonl:oneri.tur",
+   "en": "suggestion.round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/tasarimci-ui.jsonl:sure_sn",
+   "en": "durationSec"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/tasarimci-ui.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:arac",
+   "en": "tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:dosya",
+   "en": "file"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:durum",
+   "en": "state"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:ilke_sayisi",
+   "en": "principleCount"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:istendi",
+   "en": "requested"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:oncelik_degisiklikleri",
+   "en": "priorityChanges"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:oneriler",
+   "en": "suggestions"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:oneriler[].aciklama",
+   "en": "suggestions[].description"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:oneriler[].baslik",
+   "en": "suggestions[].title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:oneriler[].kabul",
+   "en": "suggestions[].acceptance"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:oneriler[].oncelik",
+   "en": "suggestions[].priority"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:oneriler[].proje",
+   "en": "suggestions[].project"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:oneriler[].rol",
+   "en": "suggestions[].role"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:oneriler[].tur",
+   "en": "suggestions[].round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:ozet",
+   "en": "summary"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/yonetim/son.json:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:arac",
+   "en": "tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:baglam_pencere",
+   "en": "contextWindow"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:baglam_tepe",
+   "en": "peakContext"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:basarili",
+   "en": "ok"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:cikis",
+   "en": "output"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:etiket",
+   "en": "label"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:giris",
+   "en": "input"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:gorev",
+   "en": "task"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:hata",
+   "en": "error"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:istek",
+   "en": "request"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:istem_karakter",
+   "en": "promptCharacters"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:kaynak",
+   "en": "source"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:maliyet_usd",
+   "en": "costUsd"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:model",
+   "en": "model"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:model_gercek",
+   "en": "actualModel"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:olcum",
+   "en": "measurement"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:onbellek_okuma",
+   "en": "cacheRead"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:onbellek_yazma",
+   "en": "cacheWrite"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:rol",
+   "en": "role"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:sure_sn",
+   "en": "durationSec"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:toplam",
+   "en": "total"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:yerine",
+   "en": "insteadOf"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "durum/{file}.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:ag",
+   "en": "network"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:ana_gorev",
+   "en": "parentTask"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:asama",
+   "en": "stage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:baslangic_acik_vmler",
+   "en": "initialRunningVms"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:baslik",
+   "en": "title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlestirme",
+   "en": "mergeCommit"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlestirme.cakisan",
+   "en": "mergeCommit.conflicting"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlestirme.durum",
+   "en": "mergeCommit.state"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlestirme.gecen",
+   "en": "mergeCommit.elapsed"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlestirme.main_commit",
+   "en": "mergeCommit.mainCommit"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlestirme.neden",
+   "en": "mergeCommit.reason"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlestirme.toplam",
+   "en": "mergeCommit.total"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlestirme.zaman",
+   "en": "mergeCommit.time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlikte",
+   "en": "collaborations"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlikte[].arac",
+   "en": "collaborations[].tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlikte[].basarili",
+   "en": "collaborations[].succeeded"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlikte[].isteyen",
+   "en": "collaborations[].requester"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlikte[].rol",
+   "en": "collaborations[].role"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:birlikte[].zaman",
+   "en": "collaborations[].time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:calisma_klasoru",
+   "en": "workFolder"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:calisma_klasoru_kaldirildi",
+   "en": "workFolderRemoved"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:canliya_alim",
+   "en": "deployment"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:canliya_alim.atlanan",
+   "en": "deployment.skipped"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:canliya_alim.birlestirme",
+   "en": "deployment.mergeCommit"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:canliya_alim.dosya_sayisi",
+   "en": "deployment.fileCount"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:canliya_alim.durum",
+   "en": "deployment.state"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:canliya_alim.yedek",
+   "en": "deployment.backup"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:canliya_alim.zaman",
+   "en": "deployment.time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:commit",
+   "en": "commit"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:commit_mesaji",
+   "en": "commitMessage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:cozum_durumu",
+   "en": "resolutionState"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:cozum_hata",
+   "en": "resolutionErrors"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:cozum_inceleme",
+   "en": "resolutionReviewedAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:cozum_kullaniciya",
+   "en": "userResolution"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:cozum_sayisi",
+   "en": "resolutionCount"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:cozum_son_karar",
+   "en": "resolutionDecision"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:cozum_sonraki",
+   "en": "nextResolution"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:cozum_teshis",
+   "en": "resolutionDiagnosis"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:dal",
+   "en": "branch"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:danisman",
+   "en": "consultant"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:danisman_mod",
+   "en": "consultantMode"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:deneme",
+   "en": "attempt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:denetci",
+   "en": "reviewer"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:destek",
+   "en": "support"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:devam_gorevi",
+   "en": "continuationTask"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:devralan",
+   "en": "successor"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:devralan.denetci",
+   "en": "successor.reviewer"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:dogrulama",
+   "en": "verification"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:dogrulayan",
+   "en": "verifier"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:ek_inceleme",
+   "en": "extraReviews"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:elle_tasima",
+   "en": "manualMove"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:elle_tasima.asama",
+   "en": "manualMove.stage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:elle_tasima.onceki",
+   "en": "manualMove.previous"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:elle_tasima.zaman",
+   "en": "manualMove.time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gecmis",
+   "en": "history"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gecmis[].arac",
+   "en": "history[].tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gecmis[].asama",
+   "en": "history[].stage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gecmis[].ayrinti",
+   "en": "history[].detail"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gecmis[].olay",
+   "en": "history[].event"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gecmis[].sure_sn",
+   "en": "history[].durationSec"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gecmis[].tur",
+   "en": "history[].round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gecmis[].zaman",
+   "en": "history[].time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gelistirici",
+   "en": "developer"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gelistirme_isleri",
+   "en": "devAssignments"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gelistirme_isleri[].arac",
+   "en": "devAssignments[].tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gelistirme_isleri[].durum",
+   "en": "devAssignments[].state"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gelistirme_isleri[].is",
+   "en": "devAssignments[].work"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gelistirme_isleri[].rol",
+   "en": "devAssignments[].role"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gelistirme_isleri[].tur",
+   "en": "devAssignments[].round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:gereksinim_durumu",
+   "en": "requirementsState"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:guncelleme",
+   "en": "updatedAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:guvenlik",
+   "en": "security"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:guvenlik_hassas",
+   "en": "securitySensitive"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:hedef",
+   "en": "target"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:hedef_rol",
+   "en": "targetRole"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:id",
+   "en": "id"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:ik",
+   "en": "hr"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:inceleyen",
+   "en": "reviewerRole"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:inceleyen_arac",
+   "en": "reviewerTool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:ipucu",
+   "en": "hint"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:istenen_rol",
+   "en": "requestedRole"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:istenen_sorumlu",
+   "en": "requestedOwner"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kalan_sorunlar",
+   "en": "remainingIssues"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kapsam",
+   "en": "scope"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart",
+   "en": "card"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.ac",
+   "en": "card.open"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.ac.dosya",
+   "en": "card.open.file"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.ac.gorev",
+   "en": "card.open.task"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.dugmeler",
+   "en": "card.buttons"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.kart_id",
+   "en": "card.cardId"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.ne",
+   "en": "card.what"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.neden",
+   "en": "card.reason"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.onay_sonrasi",
+   "en": "card.afterApproval"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.onay_sonrasi.bagli",
+   "en": "card.afterApproval.linked"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.onay_sonrasi.baslik",
+   "en": "card.afterApproval.title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.onay_sonrasi.metin",
+   "en": "card.afterApproval.text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.onay_sonrasi.proje",
+   "en": "card.afterApproval.project"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.onay_sonrasi.tur",
+   "en": "card.afterApproval.round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.red_sonrasi",
+   "en": "card.afterRejection"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.red_sonrasi.bagli",
+   "en": "card.afterRejection.linked"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.red_sonrasi.baslik",
+   "en": "card.afterRejection.title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.red_sonrasi.metin",
+   "en": "card.afterRejection.text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.red_sonrasi.proje",
+   "en": "card.afterRejection.project"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.red_sonrasi.tur",
+   "en": "card.afterRejection.round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.secenekler",
+   "en": "card.options"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.secenekler.onayla",
+   "en": "card.options.approve"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.secenekler.reddet",
+   "en": "card.options.reject"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.secenekler.sonra",
+   "en": "card.options.after"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.tur",
+   "en": "card.round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart.zaman",
+   "en": "card.time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart_sira",
+   "en": "cardOrder"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kart_yanitlari",
+   "en": "cardResponses"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kasif",
+   "en": "explorer"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kategori_sonraki",
+   "en": "nextCategory"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kaynak_klasor",
+   "en": "sourceFolder"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kesif_durumu",
+   "en": "discoveryState"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:klasor",
+   "en": "folder"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kok_neden",
+   "en": "rootCause"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kok_neden.ad",
+   "en": "rootCause.name"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kok_neden.alt",
+   "en": "rootCause.subCategory"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kok_neden.arac",
+   "en": "rootCause.tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kok_neden.asama",
+   "en": "rootCause.stage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kok_neden.kategori",
+   "en": "rootCause.category"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kok_neden.kaynak",
+   "en": "rootCause.source"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kok_neden.onlem",
+   "en": "rootCause.prevention"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kok_neden.ozet",
+   "en": "rootCause.summary"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:kok_neden.zaman",
+   "en": "rootCause.time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:komutlar",
+   "en": "commands"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:komutlar[].asama",
+   "en": "commands[].stage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:komutlar[].emir",
+   "en": "commands[].command"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:komutlar[].kim",
+   "en": "commands[].who"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:komutlar[].not",
+   "en": "commands[].note"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:komutlar[].zaman",
+   "en": "commands[].time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:lider",
+   "en": "manager"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:max_tur",
+   "en": "maxRounds"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:mimar",
+   "en": "architect"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:nasil_acilir",
+   "en": "openInstructions"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:olusturma",
+   "en": "createdAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:onay_gecisi",
+   "en": "approvalTransition"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:onay_iste",
+   "en": "approvalRequest"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:onay_karti_gorev",
+   "en": "approvalCardTask"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:onay_sonrasi_is",
+   "en": "afterApprovalWork"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:onceki_gorev",
+   "en": "previousTask"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:onceki_proje",
+   "en": "previousProject"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:onceki_tip",
+   "en": "previousType"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:oncelik",
+   "en": "priority"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:ozet",
+   "en": "summary"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:proje",
+   "en": "project"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:puan_ajan",
+   "en": "agentScore"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:puan_ajan.arac",
+   "en": "agentScore.tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:puan_ajan.gerekce",
+   "en": "agentScore.rationale"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:puan_ajan.puan",
+   "en": "agentScore.score"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:puan_ajan.rol",
+   "en": "agentScore.role"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:puan_ajan.zaman",
+   "en": "agentScore.time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:puan_yonetici",
+   "en": "managerScore"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:puan_yonetici.arac",
+   "en": "managerScore.tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:puan_yonetici.gerekce",
+   "en": "managerScore.rationale"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:puan_yonetici.puan",
+   "en": "managerScore.score"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:puan_yonetici.rol",
+   "en": "managerScore.role"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:puan_yonetici.zaman",
+   "en": "managerScore.time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:qa_test_dosyalari",
+   "en": "qaTestFiles"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:qa_testi",
+   "en": "qaTest"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:sistem",
+   "en": "system"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:son_hata",
+   "en": "lastError"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:son_kontrol",
+   "en": "lastCheck"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:sonraki_deneme",
+   "en": "nextAttemptAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:soru_donus_asama",
+   "en": "questionReturnStage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:soru_soran",
+   "en": "questioner"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:soru_zamani",
+   "en": "questionAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:sorumlu",
+   "en": "ownerRole"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:takildi_asama",
+   "en": "stuckStage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:takildi_zamani",
+   "en": "stuckAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:temel_commit",
+   "en": "baseCommit"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:teslim",
+   "en": "delivery"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:teslim.dosyalar",
+   "en": "delivery.files"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:teslim.dosyalar[].github_disi",
+   "en": "delivery.files[].excludedFromGithub"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:teslim.dosyalar[].neden",
+   "en": "delivery.files[].reason"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:teslim.dosyalar[].yol",
+   "en": "delivery.files[].path"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:teslim.klasor",
+   "en": "delivery.folder"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:teslim.yalniz_yerel",
+   "en": "delivery.localOnly"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:teslim.yol",
+   "en": "delivery.path"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:teslim.zaman",
+   "en": "delivery.time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:tester",
+   "en": "qa"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:tip",
+   "en": "type"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:tur",
+   "en": "round"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:urun",
+   "en": "product"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:urun_soru_sayisi",
+   "en": "productQuestionCount"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:uygulayan",
+   "en": "implementer"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:yardim_bekleyen",
+   "en": "waitingForHelp"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:yardim_donus_asama",
+   "en": "helpReturnStage"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:yardim_gorevi",
+   "en": "helpTask"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:yardim_istek",
+   "en": "helpRequest"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:yardim_isteyen",
+   "en": "helpRequester"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:yardim_karari",
+   "en": "helpDecision"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:yardim_sayisi",
+   "en": "helpCount"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:yonlendiren",
+   "en": "routedBy"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:yonlendirme_karari",
+   "en": "routingDecision"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "gorevler/*/durum.json:{key}",
+   "en": "{key}"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:aciklama",
+   "en": "description"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:surum",
+   "en": "version"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler",
+   "en": "members"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].ad",
+   "en": "members[].name"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].anahtar",
+   "en": "members[].key"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].araclar",
+   "en": "members[].tools"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].araclar[].arac",
+   "en": "members[].tools[].tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].araclar[].efor",
+   "en": "members[].tools[].effort"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].araclar[].model",
+   "en": "members[].tools[].model"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].departman",
+   "en": "members[].department"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].dogrudan_is",
+   "en": "members[].directWork"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].faaliyet_metni",
+   "en": "members[].activityText"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].ise_alan",
+   "en": "members[].hiredBy"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].ise_alinma",
+   "en": "members[].hiredAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].istem",
+   "en": "members[].prompt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].kod_yazar",
+   "en": "members[].writesCode"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].renk",
+   "en": "members[].color"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].renk_koyu",
+   "en": "members[].colorDark"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].rol_tr",
+   "en": "members[].titleTr"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].tanisma",
+   "en": "members[].introduction"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].uzman_isi",
+   "en": "members[].takesSpecialistWork"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].uzmanlik",
+   "en": "members[].expertise"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].yerlesik",
+   "en": "members[].builtIn"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kadro.json:uyeler[].yetki",
+   "en": "members[].permission"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kalp.json:adim",
+   "en": "step"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:aciklama",
+   "en": "description"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar",
+   "en": "floors"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].ad",
+   "en": "floors[].name"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].alan",
+   "en": "floors[].domain"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].id",
+   "en": "floors[].id"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].kat_no",
+   "en": "floors[].floorNo"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].kisa_ad",
+   "en": "floors[].shortName"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].kok",
+   "en": "floors[].root"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].panel",
+   "en": "floors[].panel"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].renk",
+   "en": "floors[].color"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].simge",
+   "en": "floors[].icon"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].tur",
+   "en": "floors[].type"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].uygulama",
+   "en": "floors[].app"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].uygulama.adres",
+   "en": "floors[].app.url"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].uygulama.api",
+   "en": "floors[].app.api"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].uygulama.baslat",
+   "en": "floors[].app.startScript"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].uygulama.baslat_arg",
+   "en": "floors[].app.startArgs"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].uygulama.durdur",
+   "en": "floors[].app.stopScript"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].uygulama.durdur_arg",
+   "en": "floors[].app.stopArgs"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].uygulama.kisi",
+   "en": "floors[].app.headcount"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].uygulama.ofis",
+   "en": "floors[].app.officePath"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].uygulama.ofis_ac_arg",
+   "en": "floors[].app.openOfficeArgs"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:katlar[].yalniz_yerel",
+   "en": "floors[].localOnly"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:sirket",
+   "en": "company"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar.json:surum",
+   "en": "version"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/bildirimler.jsonl:baslik",
+   "en": "title"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/bildirimler.jsonl:metin",
+   "en": "text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/bildirimler.jsonl:onem",
+   "en": "severity"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/bildirimler.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/fikirci.jsonl:arac",
+   "en": "tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/fikirci.jsonl:kim",
+   "en": "who"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/fikirci.jsonl:metin",
+   "en": "text"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/fikirci.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:arac",
+   "en": "tool"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:baglam_pencere",
+   "en": "contextWindow"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:baglam_tepe",
+   "en": "peakContext"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:basarili",
+   "en": "ok"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:cikis",
+   "en": "output"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:etiket",
+   "en": "label"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:giris",
+   "en": "input"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:gorev",
+   "en": "task"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:istek",
+   "en": "request"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:istem_karakter",
+   "en": "promptCharacters"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:kaynak",
+   "en": "source"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:maliyet_usd",
+   "en": "costUsd"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:model",
+   "en": "model"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:model_gercek",
+   "en": "actualModel"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:olcum",
+   "en": "measurement"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:onbellek_okuma",
+   "en": "cacheRead"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:onbellek_yazma",
+   "en": "cacheWrite"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:rol",
+   "en": "role"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:sure_sn",
+   "en": "durationSec"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:toplam",
+   "en": "total"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "katlar/durum/{file}.jsonl:zaman",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "kilitler.json:bitis",
+   "en": "until"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "ofisler.json:kat",
+   "en": "floor"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "ofisler.json:panel_gorevi",
+   "en": "panelTask"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "ofisler.json:panel_portu",
+   "en": "panelPort"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "ofisler.json:tur",
+   "en": "type"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "projeler.json:projeler",
+   "en": "projects"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "projeler.json:projeler[].aciklama",
+   "en": "projects[].description"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "projeler.json:projeler[].ad",
+   "en": "projects[].name"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "projeler.json:projeler[].dogrulama",
+   "en": "projects[].verification"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "projeler.json:projeler[].kendi",
+   "en": "projects[].own"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "projeler.json:projeler[].klasor",
+   "en": "projects[].folder"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "projeler.json:projeler[].temel_dal",
+   "en": "projects[].baseBranch"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "sayaclar.json:ozet_gonderilen",
+   "en": "summariesSent"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "sayaclar.json:takilan",
+   "en": "stuck"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "sayaclar.json:tamamlanan",
+   "en": "completed"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "schemaVersion",
+   "en": "schemaVersion"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "son-canliya-alim.json:atlanan",
+   "en": "skipped"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "son-canliya-alim.json:degisen",
+   "en": "changed"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "son-canliya-alim.json:eklenen",
+   "en": "added"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "son-canliya-alim.json:geri_alindi",
+   "en": "rolledBack"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "son-canliya-alim.json:onceki",
+   "en": "previous"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "son-canliya-alim.json:silinen",
+   "en": "removed"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "*_durumu=hazir",
+   "en": "ready"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "canliya_alim.durum=canlida",
+   "en": "live"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "cozum_durumu=yeniden_denendi",
+   "en": "retried"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "kapsam=buyuk",
+   "en": "large"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "kapsam=kucuk",
+   "en": "small"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "kapsam=orta",
+   "en": "medium"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "kat=ana",
+   "en": "main"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "katlar.tur=ekip",
+   "en": "team"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "katlar.tur=uygulama",
+   "en": "app"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "ofisler.tur=yaratici",
+   "en": "creative"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "son_kontrol=GEÇTİ",
+   "en": "PASSED"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "son_kontrol=KALDI",
+   "en": "FAILED"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "tip=altyapi",
+   "en": "infrastructure"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "tip=danisman",
+   "en": "consultant"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "tip=genel",
+   "en": "general"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "tip=iletisim",
+   "en": "comms"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "tip=uzman",
+   "en": "specialist"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "tip=yaratici",
+   "en": "creative"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "tip=yazilim",
+   "en": "software"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "yetki=oku",
+   "en": "read"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "yetki=tam",
+   "en": "full"
+  },
+  {
+   "kategori": "json-degeri",
+   "tr": "yetki=yaz",
+   "en": "write"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "ag",
+   "en": "network"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "analist",
+   "en": "analyst"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "backend",
+   "en": "backend"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "cto",
+   "en": "cto"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "denetci",
+   "en": "reviewer"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "ds-gelistirici",
+   "en": "ds-developer"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "elestirmen",
+   "en": "critic"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "fikirci",
+   "en": "ideator"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "frontend",
+   "en": "frontend"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "gelistirici",
+   "en": "developer"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "gelistirici-2",
+   "en": "developer-2"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "guvenlik",
+   "en": "security"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "ik",
+   "en": "hr"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "iletisim",
+   "en": "comms"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "karar-verici",
+   "en": "decision-maker"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "kasif",
+   "en": "explorer"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "lider",
+   "en": "manager"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "mimar",
+   "en": "architect"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "planlamaci",
+   "en": "planner"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "puanlayici",
+   "en": "scorer"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "rol-anahtari::danisman",
+   "en": "consultant",
+   "kaynak": "danisman"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "rol-anahtari::maliyet",
+   "en": "cost-analyst",
+   "kaynak": "maliyet"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "ses-tasarimci",
+   "en": "sound-designer"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "sistem",
+   "en": "sysadmin"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "sorun-giderici",
+   "en": "incident"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "tasarimci-grafik",
+   "en": "graphic-designer"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "tasarimci-ui",
+   "en": "ui-designer"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "tester",
+   "en": "qa"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "universe-gelistirici",
+   "en": "universe-developer"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "urun",
+   "en": "product"
+  },
+  {
+   "kategori": "rol-anahtari",
+   "tr": "webi-gelistirici",
+   "en": "webi-developer"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-root.json:purpose",
+   "en": "purpose"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-root.json:rootPath",
+   "en": "rootPath"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-journal.jsonl:action",
+   "en": "action"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-journal.jsonl:capturedHash",
+   "en": "capturedHash"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-journal.jsonl:fileId",
+   "en": "fileId"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-journal.jsonl:group",
+   "en": "group"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-journal.jsonl:newHash",
+   "en": "newHash"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-journal.jsonl:newLength",
+   "en": "newLength"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-journal.jsonl:oldHash",
+   "en": "oldHash"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-journal.jsonl:reason",
+   "en": "reason"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-journal.jsonl:rootId",
+   "en": "rootId"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-journal.jsonl:state",
+   "en": "state"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-journal.jsonl:time",
+   "en": "time"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-journal.jsonl:version",
+   "en": "version"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:applicationFloors",
+   "en": "applicationFloors"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:dictionaryVersion",
+   "en": "dictionaryVersion"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:exitCode",
+   "en": "exitCode"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:finishedAt",
+   "en": "finishedAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:groups",
+   "en": "groups"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:groups[].fieldChanges",
+   "en": "groups[].fieldChanges"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:groups[].files",
+   "en": "groups[].files"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:groups[].group",
+   "en": "groups[].group"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:groups[].lines",
+   "en": "groups[].lines"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:groups[].outcomes",
+   "en": "groups[].outcomes"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:groups[].reasons",
+   "en": "groups[].reasons"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:groups[].records",
+   "en": "groups[].records"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:ignoredJournalLines",
+   "en": "ignoredJournalLines"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:logsIncluded",
+   "en": "logsIncluded"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:missingFiles",
+   "en": "missingFiles"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:mode",
+   "en": "mode"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:outOfScopeLogs",
+   "en": "outOfScopeLogs"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:protectedFloor",
+   "en": "protectedFloor"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:protectedFloor.accounted",
+   "en": "protectedFloor.accounted"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:protectedFloor.attention",
+   "en": "protectedFloor.attention"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:protectedFloor.present",
+   "en": "protectedFloor.present"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:refusal",
+   "en": "refusal"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:refusalDetail",
+   "en": "refusalDetail"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:startedAt",
+   "en": "startedAt"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:totals",
+   "en": "totals"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:totals.attention",
+   "en": "totals.attention"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:totals.fieldChanges",
+   "en": "totals.fieldChanges"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:totals.files",
+   "en": "totals.files"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:totals.lines",
+   "en": "totals.lines"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:totals.records",
+   "en": "totals.records"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:unknownPaths",
+   "en": "unknownPaths"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:unknownPaths[].count",
+   "en": "unknownPaths[].count"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:unknownPaths[].group",
+   "en": "unknownPaths[].group"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:unknownPaths[].path",
+   "en": "unknownPaths[].path"
+  },
+  {
+   "kategori": "json-alani",
+   "tr": "record-migration-report.json:version",
+   "en": "version"
+  }
+ ]
+}

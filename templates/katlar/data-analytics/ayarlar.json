@@ -1,0 +1,136 @@
+{
+  "surum": 1,
+  "language": "en",
+  "ofis": {
+    "ad": "Data and Analytics Office",
+    "kisa_ad": "D&A Office",
+    "aciklama": "",
+    "bilgi_dosyasi": "{KAT_KOKU}\\bilgi\\sap-ortami.md",
+    "arac_kiti": "{KAT_KOKU}\\araclar\\sap"
+  },
+  "roller": {
+    "lider": [
+      {
+        "arac": "claude",
+        "model": "claude-opus-5-6"
+      },
+      {
+        "arac": "claude",
+        "model": "claude-fable-5-2"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "gelistirici": [
+      {
+        "arac": "claude",
+        "model": "claude-opus-5-6"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.3-astra",
+        "efor": "high"
+      }
+    ],
+    "denetci": [
+      {
+        "arac": "claude",
+        "model": "opus"
+      },
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.3-astra",
+        "efor": "high"
+      }
+    ],
+    "sistem": [
+      {
+        "arac": "claude",
+        "model": "claude-opus-5-6"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.3-astra",
+        "efor": "high"
+      }
+    ],
+    "ag": [
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "claude",
+        "model": "opus"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ],
+    "sorun-giderici": [
+      {
+        "arac": "claude",
+        "model": "opus"
+      },
+      {
+        "arac": "claude",
+        "model": "sonnet"
+      },
+      {
+        "arac": "codex",
+        "model": "gpt-6.2-sol",
+        "efor": "high"
+      }
+    ]
+  },
+  "gunluk_sinir": {
+    "claude": 60,
+    "codex": 40,
+    "gemini": 0
+  },
+  "gorev": {
+    "max_tur": 3,
+    "max_degisen_dosya": 60,
+    "diff_karakter_siniri": 80000,
+    "lider_kabul": true,
+    "yeni_proje_kok": ""
+  },
+  "altyapi": {
+    "vmrun": "",
+    "baglanti_bilgileri": "",
+    "makineler": [],
+    "kurallar": [
+      "Work only on the machines the user has defined and only within the scope of the job.",
+      "Do not change the security settings of the host computer; report steps that need administrator rights.",
+      "Before you shut down a virtual machine, check for active sessions; do not end a session unless the job clearly asks for it. Prefer a soft shutdown.",
+      "Steps that cannot be undone need clear permission in the job and a backup first.",
+      "Never write passwords into a report, a message or a script; read connection data only at run time.",
+      "Do not touch the scripts of the office or files of other jobs.",
+      "Download only from official sources and report source and file."
+    ],
+    "ipuclari": [
+      "Read the environment first: {KAT_KOKU}\\bilgi\\sap-ortami.md and {KAT_KOKU}\\araclar\\sap\\BENIOKU.md.",
+      "Load connection data with . .\\araclar\\sap\\parola-yukle.ps1; never write it into a file or a report."
+    ]
+  },
+  "aciklama": "Settings of this floor only; everything that is missing here comes from the settings of the main floor."
+}
