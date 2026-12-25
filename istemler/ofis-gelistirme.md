@@ -29,6 +29,11 @@ merges it into the mirror's main, copies it to live and verifies it; if verifica
 - Inline scripts in the panel HTML run under a nonce-based CSP; do not add external resources. Variables in the first script (PikselOfis) are not visible
   from the second script; access them through `PikselOfis.*`.
 - Keep the change small; for the place whose behaviour changes, look at its test or add one (`testler\*.test.ps1`, offline, sandbox with a fake agent).
+- The English panel shows the fixed Turkish texts of reports, of a job's history and of failed steps in English. The table is the "report words" block of
+  `ofis\panel.html` and `ofis\panel-innovation-lab.html` (both copies stay identical); files and records keep the Turkish text. A job that adds or changes such
+  a text in the engine adds or changes its row, too. `testler\report-words.test.ps1` names the sentences without a row that stand directly in a call such as
+  `Gecmis-Ekle` or `Takildi`; it does not see a text that comes from a variable, so check those by hand. A history row with a third value 1 also translates the
+  details of its event (also add it to the list `$detailsByEngine` of the test); without it they stay as they are: words of the user or of an agent.
 
 ## Testler (kontrol aşamasında otomatik koşar; sen de koşabilirsin)
     powershell -NoProfile -ExecutionPolicy Bypass -File testler\ofis-duman.test.ps1     (parsing, BOM, JSON, page scripts, floor loading)

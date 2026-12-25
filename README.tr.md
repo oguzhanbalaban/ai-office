@@ -67,7 +67,7 @@ Her yeni pencerede önce `Set-ExecutionPolicy` satırını çalıştırın.
 ## Bilmeniz gerekenler
 
 - Yalnızca Windows'ta çalışır.
-- Proje Türkçe başladı: dosya ve işlev adları Türkçedir. Panel ve istemler İngilizcedir, panelden Türkçeye geçilir. Raporlardaki sabit sözcükler, başlıklar ve ofisin kısa notları dosyalarda Türkçe kalır (`KARAR: ONAY`); panel İngilizceyken bunları İngilizce gösterir.
+- Proje Türkçe başladı: dosya ve işlev adları Türkçedir. Panel ve istemler İngilizcedir, panelden Türkçeye geçilir. Raporlardaki sabit sözcükler ile iş geçmişindeki ve hata nedenlerindeki hazır cümleler dosyalarda Türkçe kalır (`KARAR: ONAY`); panel İngilizceyken bunları İngilizce gösterir.
 - Veri ve analitik katı kendi SAP sunucularınızı ister.
 - Bir Windows hesabında tek kopya kullanın; ikinci kopya aynı kilit ve görev adlarını paylaşır.
 - Yapay zekâ hata yapar; birleştirmeden önce değişikliği okuyun.

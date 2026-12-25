@@ -2613,7 +2613,7 @@ function departmentLabels() {
 // ---------------------------------------------------------------- report words (same copy in panel.html and panel-innovation-lab.html)
 // The agents and the engine write the fixed words of a report in Turkish (KARAR: ONAY, ## Bulgular). The files stay as they are;
 // reportMd() shows these words in English while the panel is English. Only label lines, headings and lines that the engine writes itself
-// change, never code or other text. Source files, instructions, deliveries, chat and an invalid plan show the real text.
+// change, never code or other text. reportEvent() does the same for the history of a job and the reasons of failed steps. Source files, instructions, deliveries, chat and an invalid plan show the real text.
 // Labels and values have the names of $script:ProtocolDefinition (ortak.ps1); testler\report-words.test.ps1 compares them.
 const reportLabels = { KARAR: 'DECISION', KAPSAM: 'SCOPE', ATAMA: 'ASSIGNMENT', PUAN: 'SCORE', PUAN_GEREKCE: 'SCORE_REASON', QA_TESTI: 'QA_TEST',
   SORUMLU: 'OWNER', EK_INCELEME: 'EXTRA_REVIEW', GELISTIRME_ONERISI: 'DEV_PROPOSAL', GUVENLIK_HASSAS: 'SECURITY_SENSITIVE', TEST_KOMUTU: 'TEST_COMMAND',
@@ -2638,7 +2638,8 @@ const reportValues = {
   QA_TESTI: reportYesNo, GUVENLIK_HASSAS: reportYesNo, EK_INCELEME: reportYesNo, INCELEYEN: reportYesNo, DESTEK: reportYesNo, TEST_KOMUTU: reportYesNo };
 // Whole texts at the places of an engine line, with the step names and the stage names (ortak.ps1 > AsamaAdlari)
 const reportCommon = { ...reportYesNo, '(yok)': '(none)', gecti: 'PASSED', kaldi: 'FAILED', 'zaman asimi': 'TIMED OUT', temiz: 'clean', sinirsiz: 'no limit',
-  onayladi: 'Approved', reddetti: 'Rejected', kapatti: 'Closed', yanit: 'Answer', telefon: 'phone', acik: 'on', kapali: 'off', tek: 'one part', 'onyuz+arkauc': 'front end + back end', belirtilmedi: 'not given', genel: 'general', '(teslim asamasinda varsayilan hedef)': '(the default target at delivery)',
+  onayladi: 'Approved', reddetti: 'Rejected', kapatti: 'Closed', yanit: 'Answer', telefon: 'phone', acik: 'on', kapali: 'off', tek: 'one part', 'onyuz+arkauc': 'front end + back end', belirtilmedi: 'not given', kullanici: 'user', basarisiz: 'failed', tamamlanamadi: 'could not be completed', 'iptal edildi': 'cancelled', bulunamadi: 'not found', 'ne uretildi': 'What was produced', nerede: 'Where', 'nasil acilir': 'How to open it', 'senden beklenen': 'What is expected from you', 'kalan / bilinen sorunlar': 'Remaining / known issues', 'cozulmemis cakisma': 'unresolved conflict', 'sahnelenmis degisiklik': 'staged changes',
+  '(engineering manager planda belirleyecek)': '(the Engineering Manager names them in the plan)', '(engineering manager uzman akisinda sececek)': '(the Engineering Manager chooses in the next step)', genel: 'general', '(teslim asamasinda varsayilan hedef)': '(the default target at delivery)',
   'hemen (calismasi buna bagli; birlikte calisma uygun)': 'right away (the work depends on it; a colleague can help on the spot)', 'uzman isi': 'specialist job',
   'sunucu / kurulum talebi (system administrator + network engineer)': 'server / setup request (System Administrator + Network Engineer)',
   '(engineering manager secer)': '(the Engineering Manager chooses)', '(teslimde varsayilan hedef)': '(the default target at delivery)',
@@ -2679,7 +2680,9 @@ const reportHeadings = { 'acik kalanlar': 'Open items', brif: 'Brief', 'danisman
   puanlama: 'Scoring', 'son durum': 'State at the end of the job', sorunlar: 'Problems', 'takilmanin nedeni': 'Why the job was stuck', 'teslim dosyalari': 'Deliverables',
   'uygulanan oncelik degisiklikleri': 'Priority changes made' };
 // Text that the engine writes, [Turkish, English]. Kinds: "# " title of a file, "## " deeper heading, "- " line in the head of a file, nothing: any line.
-// Places: {} any text (a common word is translated), {s} a staff key, {n} the name of a staff member, {d} disks. The first row that fits wins.
+// Places: {} any text (a common word is translated), {s} staff keys, {n} the name of a staff member, {d} disks, {c} a number, {t} a tool, {w} who,
+// {h} a job number, {i} a text without ";", {e} another text of this kind, {p} failed checks, {k} failed commands,
+// {x} words of an agent or of a program (as they are). The first row that fits wins.
 const reportLines = [
   ['# Sonuç: {}', '# Result: {}'],
   ['# Keşif (talep başı)', '# Discovery (start of the request)'],
@@ -2720,6 +2723,7 @@ const reportLines = [
   ['## Yardım işi #{} tamamlandı: {}', '## Help job #{} is done: {}'],
   ['## Yardım işi #{} iptal edildi: {}', '## Help job #{} was cancelled: {}'],
   ['## Yardım işi #{} bulunamadı: {}', '## Help job #{} was not found: {}'],
+  ['## Yardım işi #{} tamamlanamadı: {}', '## Help job #{} could not be completed: {}'],
   ['## Yardım işi tamamlandı', '## The help job is done'],
   ['## İsteyenin çıktısı (kırpılmış)', '## Output of the requester (shortened)'],
   ['## Önceki revizyon geri bildirimleri', '## Feedback from earlier revisions'],
@@ -2727,6 +2731,14 @@ const reportLines = [
   ['## Giden (ekip betiği gönderdi)', '## Outgoing (sent by the team script)'],
   ['## Giden', '## Outgoing'],
   ['## {} ekip içinde yardım istedi; Engineering Manager bunu sana soruyor', '## {} asked the team for help; the Engineering Manager passes the question to you'],
+  ['# Bu bir sunucu / kurulum talebi; git diff yok. Yapılanlar için Turlar sekmesindeki uygulama ve doğrulama raporlarına bak.', '# This is a server / setup request; there is no git diff. The implementation and verification reports are on the Rounds tab.'],
+  ['# Bu bir uzman işi; git diff yok. Teslimler için Çıktılar sekmesine bak.', '# This is a specialist job; there is no git diff. The deliverables are on the Outputs tab.'],
+  ['# Çalışma klasöründeki güncel değişiklikler ({}..çalışma ağacı)', '# Current changes in the working folder ({}..working tree)'],
+  ['# Henüz git\'e eklenmemiş yeni dosyalar:', '# New files that are not in git yet:'],
+  ['# {} dalı ({}..{})', '# Branch {} ({}..{})'],
+  ['# git hata verdi: {}', '# git reported an error: {}'],
+  ['# (değişiklik yok)', '# (no change)'],
+  ['# … diff {} karakterde kesildi', '# … diff cut at {} characters'],
   ['- Proje: {}', '- Project: {}'],
   ['- Öncelik: {}', '- Priority: {}'],
   ['- Eklenme: {}', '- Added: {}'],
@@ -2773,9 +2785,10 @@ const reportLines = [
   ['- Canlıya alınmayan (ayar dosyaları): {}', '- Not deployed (settings files): {}'],
   ['Hiçbir dosya değişmemiş; görev uygulanmamış görünüyor.', 'No file has changed; the job does not seem to be done.'],
   ['Çok fazla dosya değişmiş ({} kod ve öbür dosya, sınır {}); kapsam taşmış olabilir.', 'Too many files have changed ({} code and other files, limit {}); the work may go beyond the job.'],
+  ['Çok fazla dosya değişmiş ({}); kapsam taşmış olabilir.', 'Too many files have changed ({}); the work may go beyond the job.'],
   ['Çok fazla kanıt dosyası değişmiş ({}, sınır {}; {}); kanıtlar birleştirilmeli ya da azaltılmalı.', 'Too many evidence files have changed ({}, limit {}; {}); combine them or keep fewer.'],
   ['Korunan dosya değişmiş: {}', 'A protected file has changed: {}'],
-  ['Eklenen satırlarda {} olası gizli bilgi (parola/anahtar) var; kaldırılmalı ya da yapılandırmaya taşınmalı.', 'The added lines contain {} possible secrets (password or key); remove them or move them to a configuration file.'],
+  ['Eklenen satırlarda {} olası gizli bilgi (parola/anahtar) var; kaldırılmalı ya da yapılandırmaya taşınmalı.', 'The added lines contain possible secrets (password or key): {}; remove them or move them to a configuration file.'],
   ['Doğrulama başarısız: {} (KALDI (kod {}))', 'Verification failed: {} (FAILED (code {}))'],
   ['Doğrulama başarısız: {} (ZAMAN AŞIMI)', 'Verification failed: {} (TIMED OUT)'],
   ['Çıktı klasöründe teslim dosyası yok.', 'There is no file in the output folder.'],
@@ -2812,6 +2825,8 @@ const reportLines = [
   ['Fikir hattına verildi (fikir → eleştiri → POC planı → maliyet → karar → ana kat → puan). Alan: {}; POC hedefi: {}.', 'Given to the idea pipeline (idea → critique → POC plan → cost → decision → main floor → score). Area: {}; target of the POC: {}.'],
   ['Önceki turun raporları: {}. Kullanıcının bu turda farklı ya da daha dikkatli bir sonuç beklediğini varsay.', 'Reports of the previous round: {}. Assume that the user expects a different or more careful result this time.'],
   ['Kullanıcının notu:', 'Note from the user:'],
+  ['Bu görev henüz bir çalışma dalı açmadı; gösterilecek diff yok.', 'This job has no working branch yet; there is no diff to show.'],
+  ['Çalışma klasörü ya da dal bulunamadı.', 'The working folder or the branch was not found.'],
   ['Onaylandı.', 'Approved.'],
   ['Reddedildi.', 'Rejected.'],
   ['Artık gerekmiyor.', 'No longer needed.'],
@@ -2855,6 +2870,7 @@ const reportLines = [
   ['Yardım işi tamamlandı.', 'The help job is done.'],
   ['Yardım işi bulunamadı.', 'The help job was not found.'],
   ['Bu yardım işi iptal edildi; yardım gelmedi. Elinden gelen kısmı yap ya da başka bir yol dene.', 'This help job was cancelled; no help came. Do the part you can or try another way.'],
+  ['Yardım başka bir kattan istenemedi: {e} Elinden gelen kısmı yap ya da başka bir yol dene.', 'No other floor could be asked for help: {e} Do the part you can or try another way.'],
   ['Yardım başka bir kattan istenemedi: {}', 'No other floor could be asked for help: {}'],
   ['Elinden gelen kısmı yap ya da başka bir yol dene.', 'Do the part you can or try another way.'],
   ['(gönderilecek e-posta ya da bildirim yok)', '(no e-mail or notification to send)'],
@@ -2872,12 +2888,491 @@ const reportLines = [
   ['(henüz yapılmadı)', '(not done yet)'],
   ['(Bu turda değişiklik gerekmedi; {}. turdaki özeti:)', '(No change was needed in this round; summary from round {}:)'],
   ['… (kırpıldı)', '… (shortened)']];
-// A row in three kinds of parts: the kind (its marker), the fixed texts and the places between them
-const reportRows = { '# ': [], '## ': [], '- ': [], '': [] };
-for (const [tr, en] of reportLines) {
-  const kind = /^(?:##? |- )?/.exec(tr)[0], cut = text => text.slice(kind.length).split(/\{[snd]?\}/);
-  reportRows[kind].push({ tr: cut(tr), en: cut(en), places: (tr.match(/\{[snd]?\}/g) || []).map(x => x.slice(1, -1)) });
-}
+// Sentences that the engine writes into the history of a job, with their details, the reasons of failed steps and the flow of floor messages.
+// A third value 1: the engine writes the details of this event, too. The details of other events are words of the user or of an agent and stay
+const reportHistory = [
+  ['{e} Çıktının sonu: {}', '{e} End of the output: {}'],
+  ['{e} (ekip içi yardım hakkı doldu)', '{e} (team help allowance used up)'],
+  ['{e}; kullanıcının onayı bekleniyor', '{e}; waiting for the approval of the user', 1],
+  ['{e} (#{} kartında)', '{e} (on card #{})'],
+  ['{e} (main {})', '{e} (main {})'],
+  ['keşif tamam', 'discovery done', 1],
+  ['keşif gerekmedi', 'no discovery needed', 1],
+  ['keşif raporu hazır', 'discovery report ready'],
+  ['plan hazır', 'plan ready', 1],
+  ['gereksinimler hazır (soru hakkı dolu; varsayımlarla)', 'requirements ready (question limit reached; open points filled with assumptions)'],
+  ['gereksinimler hazır', 'requirements ready'],
+  ['gereksinimler hazır{}', 'requirements ready{}'],
+  ['uygulama bitti', 'implementation finished'],
+  ['geliştirme bitti', 'development finished', 1],
+  ['çalışma bitti', 'work finished'],
+  ['iş yapıldı', 'work done', 1],
+  ['iş tamamlandı', 'job done', 1],
+  ['talep kapatıldı', 'request closed'],
+  ['bilgi istendi', 'information requested'],
+  ['program hatası', 'program error'],
+  ['otomatik kontroller geçti', 'automatic checks passed', 1],
+  ['denetim ertelendi', 'check postponed', 1],
+  ['otomatik kontroller kaldı: {p}', 'automatic checks failed: {p}'],
+  ['destek rolü yok; doğrulama atlandı', 'no support role; verification skipped'],
+  ['doğrulama onayladı', 'verification passed'],
+  ['doğrulama düzeltme istedi', 'verification asked for changes'],
+  ['inceleyen yok; Engineering Manager bakacak', 'no reviewer; the Engineering Manager will look at it'],
+  ['inceleme onayladı', 'review passed'],
+  ['inceleme düzeltme istedi', 'review asked for changes'],
+  ['ek inceleme düzeltme istedi', 'extra review asked for changes'],
+  ['ek inceleme ekip içi yardım istedi', 'the extra review asked the team for help'],
+  ['{w} ek inceleme yapamadı', '{w} could not do the extra review', 1],
+  ['{w} ek incelemesi: onayladı', 'extra review by {w}: approved'],
+  ['{w} ek incelemesi: düzeltme istedi', 'extra review by {w}: asked for changes'],
+  ['{w} ek incelemesi: {}', 'extra review by {w}: {}'],
+  ['Code Reviewer onayladı', 'Code Reviewer approved'],
+  ['Code Reviewer düzeltme istedi', 'Code Reviewer asked for changes'],
+  ['Engineering Manager kabul etti', 'Engineering Manager accepted the work'],
+  ['Engineering Manager reddetti', 'Engineering Manager rejected the work'],
+  ['{w} kullanıcıdan bilgi istedi', '{w} asked the user for information'],
+  ['{w} soru sordu', '{w} asked a question'],
+  ['QA testi atlandı', 'QA test skipped', 1],
+  ['QA testleri geçti', 'QA tests passed', 1],
+  ['QA Engineer hata buldu', 'QA Engineer found a bug'],
+  ['{w} payını bitirdi', '{w} finished its part', 1],
+  ['Product Manager talebi netleştirecek', 'Product Manager will clarify the request'],
+  ['{w} işi uzman çalışana yönlendirdi', '{w} passed the job to a specialist', 1],
+  ['{w} işi altyapı ekibine yönlendirdi', '{w} passed the job to the infrastructure team'],
+  ['Engineering Manager yazılım ekibine verdi', 'Engineering Manager gave it to the software team', 1],
+  ['Engineering Manager altyapı ekibine verdi', 'Engineering Manager gave it to the infrastructure team', 1],
+  ['Engineering Manager uzmana verdi', 'Engineering Manager gave it to a specialist', 1],
+  ['{w} fikir hattına verdi', '{w} gave it to the idea pipeline', 1],
+  ['Engineering Manager İK\'dan işe alım istedi', 'Engineering Manager asked HR to hire someone'],
+  ['İK: mevcut çalışan yeterli: {}', 'HR: an existing employee can do this job: {}'],
+  ['İK: mevcut çalışan yeterli', 'HR: an existing employee can do this job'],
+  ['İK: bu iş yapay zeka çalışanıyla yapılamaz', 'HR: an AI employee cannot do this job'],
+  ['İK: yapay zeka çalışanıyla yapılamaz', 'HR: an AI employee cannot do this'],
+  ['İK işe aldı: {} ({}, yetki: oku)', 'HR hired: {} ({}, rights: read)', 1],
+  ['İK işe aldı: {} ({}, yetki: yaz)', 'HR hired: {} ({}, rights: write)', 1],
+  ['İK işe aldı: {} ({}, yetki: tam)', 'HR hired: {} ({}, rights: full)', 1],
+  ['İK işe aldı: {} ({}, yetki: {})', 'HR hired: {} ({}, rights: {})', 1],
+  ['İK yeni çalışanı işe aldı', 'HR hired the new employee'],
+  ['işe alım sınırına ulaşıldı', 'hiring limit reached'],
+  ['Outsource Consultantʼa verildi', 'given to the Outsource Consultant', 1],
+  ['Outsource Consultant işi bitirdi', 'Outsource Consultant finished the job', 1],
+  ['Outsource Consultant işe dönüyor', 'Outsource Consultant returns to the job', 1],
+  ['Outsource Consultant {c} dosya; panelde Çıktılar sekmesinde.', 'Files from the Outsource Consultant: {c}; see the Outputs tab in the panel.'],
+  ['Outsource Consultant Dal: {} ({}); inceleyip birleştirebilirsin.', 'Outsource Consultant: branch {} ({}); you can review and merge it.'],
+  ['Outsource Consultant Kodda değişiklik yok.', 'Outsource Consultant: no code changes.'],
+  ['çalışma klasörü hazır', 'working folder ready'],
+  ['çalışma klasörü yok; yeniden hazırlanacak', 'no working folder; it will be prepared again'],
+  ['çalışma dalı hazır', 'working branch ready'],
+  ['{w} yardım istedi', '{w} asked for help'],
+  ['Incident Manager yardım işi açtı', 'Incident Manager opened a help job'],
+  ['{w} ({} istedi) yardım işi açtı', '{w} opened a help job (asked by {})', 1],
+  ['{w} yardım işi açtı', '{w} opened a help job', 1],
+  ['yardım işi iptal edildi', 'help job cancelled'],
+  ['yardım geldi', 'help arrived', 1],
+  ['yardım isteği bulunamadı; adım yeniden çalışacak', 'help request not found; the step runs again'],
+  ['yardım başka kata iletilemedi', 'the help request could not be passed to another floor', 1],
+  ['ekip içi yardım hakkı sıfırlandı', 'team help allowance reset', 1],
+  ['{w} yanıtladı (birlikte çalışma geçersizdi: \'{s}\')', '{w} answered (could not bring in \'{s}\' to help)'],
+  ['{w} yanıtladı (atama geçersizdi: \'{s}\')', '{w} answered (could not give the help job to \'{s}\')'],
+  ['Engineering Manager yanıtladı', 'Engineering Manager answered'],
+  ['Engineering Manager yardım isteğini sana sordu', 'Engineering Manager passed the help request on to you'],
+  ['Engineering Manager {} ile birlikte çalışmayı başlattı', 'Engineering Manager asked {} to help right away'],
+  ['{w} birlikte çalışamadı', '{w} could not help', 1],
+  ['{w} birlikte çalıştı; {} sürüyor', '{w} helped; {} goes on'],
+  ['Incident Manager inceleyemedi', 'Incident Manager could not investigate', 1],
+  ['Incident Manager karar veremedi', 'Incident Manager could not decide'],
+  ['Incident Manager kullanıcıya bıraktı', 'Incident Manager left it to the user'],
+  ['{w} doğrulama komutu ekledi', '{w} added a verification command'],
+  ['Incident Manager işi altyapı ekibine aktardı', 'Incident Manager passed the job to the infrastructure team'],
+  ['Incident Manager işi uzmana aktardı', 'Incident Manager passed the job to a specialist', 1],
+  ['takıldı', 'stuck', 1],
+  ['sınır bekleniyor', 'waiting for a usage limit to reset', 1],
+  ['deneme başarısız', 'attempt failed', 1],
+  ['yeni tura dönüldü', 'sent back for a new round', 1],
+  ['günlük hak sıfırlandı', 'daily quota reset', 1],
+  ['CTO önceliği değiştirdi', 'CTO changed the priority'],
+  ['kullanıcı komut verdi: {} devam ettirdi (şu anki adım: {}, yapan: {})', 'user gave a command: {} moves the job on (current step: {}, done by: {})'],
+  ['kullanıcı komut verdi: {} devraldı ({} yerine)', 'user gave a command: {} takes over (instead of {})'],
+  ['kullanıcı komut verdi: {w} işi geri aldı ({} bıraktı)', 'user gave a command: {w} takes the job back from {}'],
+  ['kullanıcı komut verdi: {w} zaten bu adımın sahibi; iş ilerletiliyor', 'user gave a command: {w} already does this step; the job moves on'],
+  ['kullanıcı komut verdi: {w} bu işte {} rolünü zaten üstlenmişti; iş ilerletiliyor', 'user gave a command: {w} had already taken over from {} in this job; the job moves on'],
+  ['kullanıcı komut verdi: {}', 'user gave a command: {}'],
+  ['kullanıcı devam ettirdi', 'user resumed the job'],
+  ['{w} devam ettirdi', '{w} resumed the job'],
+  ['kullanıcı panoda taşıdı: {} -> {}', 'user moved it on the board: {} -> {}'],
+  ['kullanıcı iptal etti', 'user cancelled the job'],
+  ['kullanıcı kapattı: artık gerekmiyor', 'user closed it: no longer needed'],
+  ['kullanıcı gorev.md dosyasını güncelledi', 'user edited gorev.md'],
+  ['kullanıcı onayladı; sıradaki aşama başladı', 'user approved; the next stage has started'],
+  ['kullanıcı reddetti; ekip düzeltmeye döndü', 'user rejected it; the team is fixing it'],
+  ['kullanıcı yanıtladı; ekip işi yeniden ele alıyor', 'user answered; the team takes the job up again'],
+  ['kullanıcı onayladı', 'user approved'],
+  ['kullanıcı reddetti', 'user rejected it'],
+  ['kullanıcı karttan onayladı', 'user approved on the card'],
+  ['kullanıcı karttan reddetti', 'user rejected it on the card'],
+  ['kullanıcı karttan yanıtladı', 'user answered on the card'],
+  ['kullanıcı karttan kapattı', 'user closed it on the card'],
+  ['kullanıcı karttan {}', 'user answered on the card: {}'],
+  ['kullanıcı canlıya almayı onayladı', 'user approved the deployment'],
+  ['kullanıcı canlıya almadı', 'user decided not to deploy it'],
+  ['kart yanıtı kayda geçti', 'answer on the card recorded', 1],
+  ['adım {} onaylandı', 'step {} approved'],
+  ['adım {} onaylanmadı', 'step {} not approved'],
+  ['onay var olan #{} işine bağlandı (yeni iş açılmadı)', 'approval linked to the existing job #{} (no new job)'],
+  ['ret var olan #{} işine bağlandı (yeni iş açılmadı)', 'rejection linked to the existing job #{} (no new job)'],
+  ['devam işi #{} açıldı', 'follow-up job #{} opened'],
+  ['düzeltme işi #{} açıldı', 'fix job #{} opened'],
+  ['Bekleyenler kutusuna alındı: onayın bekleniyordu', 'moved to the Pending box: it was waiting for your approval'],
+  ['Bekleyenler kutusuna alındı: onay #{} kartında', 'moved to the Pending box: the approval is on card #{}'],
+  ['teslim kartı reddedildi', 'delivery card refused', 1],
+  ['onay kapısı: commit edilmedi', 'approval gate: not committed', 1],
+  ['commit edildi; canlıya alınacak', 'committed; it will be deployed'],
+  ['commit edildi; canlıya alma kullanıcının onayında', 'committed; the deployment waits for the approval of the user', 1],
+  ['commit edildi', 'committed'],
+  ['canlıya alınacak kod değişikliği yok', 'no code change to deploy'],
+  ['canlıya alındı', 'deployed', 1],
+  ['canlıya alma yarıda kesildi', 'deployment interrupted', 1],
+  ['canlıya alma geri alındı', 'deployment rolled back', 1],
+  ['taşıma sonrası adım sonucu yok sayıldı', 'result of the step ignored: the job had been moved', 1],
+  ['iptal sonrası adım sonucu yok sayıldı', 'result of the step ignored: the job had been cancelled', 1],
+  ['yan hat durduruldu; adım sonucu yok sayıldı', 'side lane stopped; result of the step ignored', 1],
+  ['paralel çalışma bitti', 'parallel line ended', 1],
+  ['Birleştir: main\'e birleştirildi', 'Merge: merged into main', 1],
+  ['Birleştir: reddedildi', 'Merge: refused', 1],
+  ['Birleştir: dal zaten birleşik', 'Merge: the branch is already merged', 1],
+  ['Birleştir: dal yok', 'Merge: no branch', 1],
+  ['Birleştir: deneniyor', 'Merge: trial running', 1],
+  ['Birleştir: ertelendi', 'Merge: postponed', 1],
+  ['fikir hattına alındı', 'taken into the idea pipeline', 1],
+  ['fikirler hazır', 'ideas ready'],
+  ['eleştiri hazır', 'critique ready'],
+  ['POC planı hazır', 'POC plan ready'],
+  ['maliyet hesaplandı', 'cost estimated'],
+  ['POC onaylandı', 'POC approved'],
+  ['revizyon istendi', 'revision requested', 1],
+  ['Revizyon sınırında yeniden revizyon istendi; otomatik red', 'another revision was requested at the revision limit; rejected automatically'],
+  ['yerel teslim hazır', 'local delivery ready', 1],
+  ['AI Ofisʼe teslim edildi', 'delivered to the main office', 1],
+  ['AI Ofis işi tamamladı', 'the main office finished the job'],
+  ['AI Ofisʼte takıldı', 'stuck in the main office', 1],
+  ['AI Ofisʼte yeniden yürüyor', 'running again in the main office', 1],
+  ['çıktı puanlandı', 'output scored', 1],
+  ['yerel uygulama çıktısı eklendi', 'output of the local implementation added'],
+  ['{w} reddetti', '{w} rejected it'],
+  ['{w} işi {} katına verdi; Comms iletti', '{w} gave the job to the {} floor; Comms passed it on', 1],
+  ['{w} işi tamamladı; Comms raporladı', '{w} finished the job; Comms reported it'],
+  ['Comms teslim aldı: {} katından iş', 'Comms received a job from the {} floor'],
+  ['Comms iptal etti', 'Comms cancelled it', 1],
+  ['{w} isteği yazdı ({} → {})', '{w} wrote the request ({} → {})'],
+  ['{w} işi aldı: {}', '{w} took the job: {}'],
+  ['{w} şu an yanıt vermiyor; kat açılınca Comms işi teslim edecek ({})', 'the {w} floor does not answer now; Comms delivers the job when it opens ({})'],
+  ['{w} şu an kapalı; iş sırada, kat açılınca başlar', 'the {w} floor is closed now; the job is queued and starts when it opens'],
+  ['{w} teslim aldı: #{}', '{w} received it: #{}'],
+  ['{w} POC teslim paketini {} katına iletti', '{w} passed the POC package to the {} floor'],
+  ['Gönderen görev iptal edildi; Comms hedefteki işi geri çekti', 'The sending job was cancelled; Comms withdrew the job on the other floor'],
+  ['Gönderen görev iptal edildi (hedefteki iş sürüyorsa o katta tamamlanır ya da iptal edilir)', 'The sending job was cancelled (if the job on the other floor still runs, that floor finishes or cancels it)'],
+  ['Hedef kat bulunamadı: {}', 'Target floor not found: {}'],
+  ['Hedef görev bulunamadı: {}', 'Target job not found: {}'],
+  ['{w} açıldı; Comms işi teslim etti: {}', 'the {w} floor opened; Comms delivered the job: {}'],
+  ['{w} ekibi işe başladı', 'the team of the {w} floor started the work'],
+  ['{w} katında takıldı (o katın Incident Managerʼı ilgileniyor)', 'stuck on the {w} floor (the Incident Manager of that floor takes care of it)'],
+  ['{w} katında sırada', 'queued on the {w} floor'],
+  ['{w} işi tamamladı', '{w} finished the job'],
+  ['{w} işi tamamlayamadı ({})', '{w} could not finish the job ({})'],
+  ['{w} sonucu ekibine raporladı', '{w} reported the result to its own team'],
+  ['sorumlu: {s}', 'owner: {s}'],
+  ['inceleyen: {s}', 'reviewer: {s}'],
+  ['destek: {s}', 'support: {s}'],
+  ['aranan: {}', 'wanted: {}'],
+  ['proje: {}', 'project: {}'],
+  ['hedef: {}', 'target: {}'],
+  ['alan: {}', 'area: {}'],
+  ['ek inceleme: {s}', 'extra review: {s}'],
+  ['iş dağılımı: {i}', 'assignments: {i}'],
+  ['QA testi: {i}', 'QA test: {i}'],
+  ['doğrulamaya eklendi: {}', 'added to the verification: {}'],
+  ['eksik: {e}', 'missing: {e}'],
+  ['puan: {}/10', 'score: {}/10'],
+  ['revizyon {}/{}', 'revision {}/{}'],
+  ['{c} teslim dosyası', 'deliverables: {c}'],
+  ['{c} test dosyası dala eklendi', 'test files added to the branch: {c}'],
+  ['{c} dosya · yedek {}', 'files: {c} · backup {}'],
+  ['{c} dosya', 'files: {c}'],
+  ['{c} komut', 'commands: {c}'],
+  ['{c} VM açık', 'running VMs: {c}'],
+  ['{c} parça: {}', 'parts: {c} · {}'],
+  ['{c} parça', 'parts: {c}'],
+  ['parça {c}/{c}; sırada {}', 'part {c}/{c}; next: {}'],
+  ['{c} yapay zekâ çağrısı', 'AI calls: {c}'],
+  ['depoda {c} dosya var (yeni proje)', 'files in the repository: {c} (new project)'],
+  ['#{h} tamamlandı', '#{h} done'],
+  ['#{h} iptal edildi', '#{h} cancelled'],
+  ['#{h} tamamlanamadı', '#{h} could not be completed'],
+  ['#{h} bulunamadı', '#{h} not found'],
+  ['#{h} → İK (işe alım)', '#{h} → HR (hiring)'],
+  ['#{h} → {w}', '#{h} → {w}'],
+  ['{w} onayı', 'approval of {w}'],
+  ['canlıya alınırken aynanın main dalına birleşti', 'merged into the main branch of the mirror during the deployment'],
+  ['ayrı çalışma klasöründe', 'in a working folder of its own'],
+  ['Kullanıcının doğrudan ataması', 'given directly by the user'],
+  ['{}, {c} adım; {e}', '{}, steps: {c}; {e}'],
+  ['ekip duraklatıldı', 'the team was paused'],
+  ['kullanıcı hattı durdurdu', 'the user stopped the parallel line'],
+  ['görev kaydı okunamadı', 'the record of the job could not be read'],
+  ['yeniden deneme bekliyor ({})', 'waiting for the next try ({})'],
+  ['adım sınırı ({})', 'step limit ({})'],
+  ['iş başka bir süreçte yürütülüyor', 'another process is running the job'],
+  ['aynı anda en fazla {} paralel iş yürüyebilir', 'at most {} jobs can run at the same time'],
+  ['ofisin kendi işleri yalnız ana sırada yürür', 'jobs on the office itself run only in the main queue'],
+  ['işin hangi projeye ait olduğu belli değil', 'it is not clear which project the job belongs to'],
+  ['{} projesinde başka bir iş sürüyor', 'another job of project {} is running'],
+  ['şu an süren #{} işiyle bağlantılı', 'it belongs to job #{}, which is running'],
+  ['bir ofis güncellemesi bekliyor ya da sürüyor', 'an office update is waiting or running'],
+  ['ofis kayıtları dönüştürülüyor', 'office records are being converted'],
+  ['gerekli kaynak şu an başka bir işte kullanılıyor ({})', 'another job is using what this job needs ({})'],
+  ['yan hattaki işle neyi paylaştığı bilinmiyor', 'it is not known what it shares with the job in the side lane'],
+  ['mesai bitti', 'working hours are over'],
+  ['otomatik yan hat kapatıldı', 'the automatic side lane was switched off'],
+  ['ana sırada bekleyen bir işe yol verildi', 'it gave way to a job that waits in the main queue'],
+  ['yapay zekâ kullanım hakkı ana sıra için korunuyor', 'the AI allowance is being saved for the main queue'],
+  ['yapay zekâ kullanım hakkının güncel durumu bilinmiyor', 'the current AI allowance is not known'],
+  ['C: sürücüsünde sanal makine için yeterli boş alan yok', 'drive C: has too little free space for a virtual machine'],
+  ['başarısız bir denetim tek başına yineleniyor', 'a failed check is being repeated alone'],
+  ['başka kattan yardım bekleniyor', 'it waits for help from another floor'],
+  ['görev kaydı okunamadı ya da yazılamadı', 'the record of the job could not be read or written'],
+  ['paralel hat şu an açılamıyor ({})', 'the parallel line cannot be opened now ({})'],
+  ['hata: {}', 'error: {}'],
+  ['{} hakkı sıfırlandı; iş sınır yüzünden takıldığı yerden sürüyor', '{} quota reset; the job goes on where the limit had stopped it'],
+  ['{} hakkı sıfırlandı; beklemeden yeniden denenecek; sınır yüzünden yanan {} deneme hakkı geri verildi', '{} quota reset; the next try starts at once; attempts lost to the limit and given back: {}'],
+  ['{} hakkı sıfırlandı; beklemeden yeniden denenecek', '{} quota reset; the next try starts at once'],
+  ['{} hakkı sıfırlandı; beklemeden yeniden denenecek{}', '{} quota reset; the next try starts at once{}'],
+  ['{}: yardım sayacı {} → 0 (sınır {}); deneme hakkı geri verildi: {}; iş takıldığı yerden sürdürüldü', '{}: help counter {} → 0 (limit {}); attempts given back: {}; the job goes on where it was stuck'],
+  ['{}: yardım sayacı {} → 0 (sınır {}); deneme hakkı geri verildi: {}', '{}: help counter {} → 0 (limit {}); attempts given back: {}'],
+  ['KARAR satırı yok; otomatik kontrol karar verecek', 'no DECISION line; the automatic check decides'],
+  ['QA Engineer kadroda yok ya da modeli seçili değil', 'QA Engineer is not on the staff or has no model'],
+  ['yazışma {} → {} (kat şu an yanıt vermiyor; açılınca teslim edilecek)', 'message {} → {} (the floor does not answer now; it is delivered when the floor opens)'],
+  ['yazışma {} → {}', 'message {} → {}'],
+  ['kart {} ya da durum.ps1 -CanliyaAl {}', 'card {} or durum.ps1 -CanliyaAl {}'],
+  ['Kart {} artık geçerli değildi (iş başka yoldan sürmüş); yanıt yalnız kayda geçti.', 'Card {} was no longer valid (the job had gone on in another way); the answer was only recorded.'],
+  ['telefon: {}', 'phone: {}'],
+  ['AI Ofis görevi #{}', 'main office job #{}'],
+  ['teslim.json; uygulama çıktısı sonuc-ekle.ps1 ile eklenecek', 'teslim.json; add the output of the implementation with sonuc-ekle.ps1'],
+  ['({} aşaması bu akışta yok)', '(this flow has no stage "{}")'],
+  ['\'{}\' adımı (tur {c}) panoda taşındıktan sonra bitti; sonucu kaydedilmedi', 'The step \'{}\' (round {c}) ended after the job was moved on the board; its result was not saved'],
+  ['\'{}\' adımı (tur {c}) iptalden sonra bitti; sonucu kaydedilmedi (adım görevi \'{}\', tur {c} durumuna taşıyacaktı)', 'The step \'{}\' (round {c}) ended after the job was cancelled; its result was not saved (it would have moved the job to \'{}\', round {c})'],
+  ['\'{}\' adımı (tur {c}) iptalden sonra bitti; sonucu kaydedilmedi', 'The step \'{}\' (round {c}) ended after the job was cancelled; its result was not saved'],
+  ['\'{}\' adımı (tur {c}) yarıda kesildi; aynı aşamadan yeniden yapılacak', 'The step \'{}\' (round {c}) was cut off; it is done again from the same stage'],
+  ['Denetim tek başına yinelenemedi; aynı aşamadan yeniden denenecek. Tur ve deneme hakkı harcanmadı.', 'The check could not be repeated alone; it is tried again from the same stage. No round and no attempt was used up.'],
+  ['Deneme hakkı harcanmadı; {}\'de yeniden denenecek. {e}', 'No attempt was used up; the next try is at {}. {e}'],
+  ['{c} turda tamamlanamadı. Son sorun: {e}', 'Not finished in {c} rounds. Last problem: {e}'],
+  ['\'{}\' aşaması {c} denemede tamamlanamadı: {e}', 'The stage \'{}\' was not finished in {c} attempts: {e}'],
+  ['Engineering Manager plan yazamadı: {e}', 'Engineering Manager could not write the plan: {e}'],
+  ['Engineering Manager son kararı veremedi: {e}', 'Engineering Manager could not make the final decision: {e}'],
+  ['Engineering Manager yardım isteğini değerlendiremedi: {e}', 'Engineering Manager could not look at the help request: {e}'],
+  ['Engineering Manager işi yönlendiremedi: {e}', 'Engineering Manager could not route the job: {e}'],
+  ['Engineering Manager yazılım işi dedi ama geçerli bir proje vermedi (PROJE: \'{}\')', 'Engineering Manager chose software work but named no valid project (PROJECT: \'{}\')'],
+  ['{w} işi başka bir kata vermek istedi ama iletilemedi: {e}', '{w} wanted to give the job to another floor, but it could not be passed on: {e}'],
+  ['Gönderen görev ({}) iptal edildi', 'The sending job ({}) was cancelled'],
+  ['tam yetki istendi', 'full rights were asked for'],
+  ['ayarlar izin vermediği için yaz verildi', 'the settings do not allow this, so the rights are: write'],
+  ['bilinmeyen araç atlandı: {}', 'unknown tool left out: {}'],
+  ['komut çalıştırabilen yedek olarak zincirin sonuna codex eklendi', 'codex added at the end of the chain as a fallback that can run commands'],
+  ['Hedef kat bu katın kendisi.', 'The target floor is this floor itself.'],
+  ['Bu iş zaten {} katından geldi; geri gönderilemez.', 'This job came from the {} floor; it cannot be sent back.'],
+  ['Katlar arası iletişim zinciri sınırı doldu.', 'The limit for passing jobs on between floors is reached.'],
+  ['Böyle bir kat yok ya da kullanılamıyor: \'{}\'', 'There is no such floor or it cannot be used: \'{}\''],
+  ['Product Manager talebi analiz edemedi: {e}', 'Product Manager could not analyse the request: {e}'],
+  ['Codebase Explorer depoyu tarayamadı: {e}', 'Codebase Explorer could not scan the repository: {e}'],
+  ['QA Engineer test edemedi: {e}', 'QA Engineer could not test: {e}'],
+  ['{w} doğrulayamadı: {e}', '{w} could not verify: {e}'],
+  ['{w} inceleyemedi: {e}', '{w} could not review: {e}'],
+  ['İK çalışamadı: {e}', 'HR could not work: {e}'],
+  ['İK çıktısında KARAR satırı yok ({})', 'The answer of HR has no DECISION line ({})'],
+  ['İK tanımı reddedildi: {e}', 'The definition from HR was refused: {e}'],
+  ['Geçerli bir unvan (ad) yok.', 'It has no valid job title (ad).'],
+  ['Uzmanlık tanımı yok.', 'It does not describe the expertise (uzmanlik).'],
+  ['İK tanımı manifest servisine yazılamadı: {}', 'The definition from HR could not be saved in the manifest service: {}'],
+  ['Kadroda İK çalışanı yok.', 'There is no HR employee on the staff.'],
+  ['İK çıktısında JSON tanım bloğu yok.', 'The answer of HR has no JSON block with the definition.'],
+  ['İK\'nın JSON tanımı geçersiz: {}', 'The JSON definition from HR is not valid: {}'],
+  ['{w} çalışamadı: {e}', '{w} could not work: {e}'],
+  ['Denetim çıktısında KARAR satırı yok ({})', 'The code review has no DECISION line ({})'],
+  ['Doğrulama çıktısında KARAR satırı yok ({})', 'The verification has no DECISION line ({})'],
+  ['İnceleme çıktısında KARAR satırı yok ({})', 'The review has no DECISION line ({})'],
+  ['Kabul çıktısında KARAR satırı yok ({})', 'The acceptance has no DECISION line ({})'],
+  ['Plan çıktısında KARAR satırı yok ({})', 'The plan has no DECISION line ({})'],
+  ['Test çıktısında KARAR satırı yok ({})', 'The test report has no DECISION line ({})'],
+  ['Gereksinim çıktısında geçerli bir KARAR satırı yok ({})', 'The requirements have no valid DECISION line ({})'],
+  ['çıktıda KARAR: HAZIR satırı yok', 'the answer has no DECISION: READY line'],
+  ['Yardım kararında geçerli bir KARAR satırı yok ({})', 'The help decision has no valid DECISION line ({})'],
+  ['Yönlendirme çıktısında geçerli bir KARAR satırı yok ({})', 'The routing has no valid DECISION line ({})'],
+  ['Planda geçerli bir SORUMLU yok (\'{s}\')', 'The plan names no valid OWNER (\'{s}\')'],
+  ['Planda geçerli bir SORUMLU yok (\'{}\')', 'The plan names no valid OWNER (\'{}\')'],
+  ['Keşif raporu boş ya da çok kısa ({})', 'The discovery report is empty or too short ({})'],
+  ['Bu katta fikir hattı yok (KARAR: YARATICI geçersiz)', 'This floor has no idea pipeline (DECISION: CREATIVE is not valid)'],
+  ['{t}: {e}', '{t}: {e}'],
+  ['günlük sınır doldu ({})', 'daily limit reached ({})'],
+  ['{w} girişi geçersiz ({}\'e kadar)', '{w} sign-in not valid (next try at {})'],
+  ['Claude kullanım hakkı az (5 saatlik pencerede kalan %{}, haftalık %{}; %{} sahibe ayrılır; {}\'e kadar)', 'little left in the Claude account (5-hour window: {}% left, week: {}% left; {}% is kept for you; until {})'],
+  ['Claude kullanım hakkı az (kalan %{})', 'little left in the Claude account ({}% left)'],
+  ['{e} ({}\'e kadar)', '{e} (until {})'],
+  ['{w} kullanım sınırı', '{w} usage limit'],
+  ['{w} kota sınırı', '{w} quota limit'],
+  ['{w} girişi geçersiz', '{w} sign-in not valid'],
+  ['model kullanılamıyor', 'the model is not available'],
+  ['model bu Claude CLI sürümünde kullanılamıyor', 'this version of the Claude CLI cannot run the model'],
+  ['Gemini girişi/katmanı uygun değil', 'the Gemini sign-in or plan does not fit'],
+  ['işi yapanla aynı model; incelemede atlanır', 'same model as the one that did the work; skipped in the review'],
+  ['atlandı', 'skipped'],
+  ['zaman aşımı ({} dk)', 'timed out ({} min)'],
+  ['zaman aşımı', 'timed out'],
+  ['bilinmeyen araç: {}', 'unknown tool: {}'],
+  ['çıktı çözülemedi (kod {}): {x}', 'the output could not be read (code {}): {x}'],
+  ['boş çıktı', 'empty output'],
+  ['görev iptal edildi; ajan durduruldu', 'the job was cancelled; the agent was stopped'],
+  ['görev kullanıcı tarafından iptal edildi', 'the user cancelled the job'],
+  ['{w} bulunamadı', '{w} not found'],
+  ['kod {}: {x}', 'code {}: {x}'],
+  ['yardım istendi: {x}', 'help requested: {x}'],
+  ['Doğrulama başarısız: {}', 'Verification failed: {}'],
+  ['Commit edilecek değişiklik bulunamadı.', 'No change to commit was found.'],
+  ['Teslim kartı eksik: {e}', 'The delivery card is not complete: {e}'],
+  ['TESLIM.md yok', 'no TESLIM.md'],
+  ['teslim kartı denetlenemedi: {}', 'the delivery card could not be checked: {}'],
+  ['teslim kartı denetlenemedi', 'the delivery card could not be checked'],
+  ['teslim kartı zarfı geçersiz: {}', 'the envelope of the delivery card is not valid: {}'],
+  ['boş ya da eksik bölüm: {s}', 'empty or missing section: {s}'],
+  ['Devam edemedi: {e}', 'Could not go on: {e}'],
+  ['Sorumlu çalışan kadroda yok: {}', 'The owner is not on the staff: {}'],
+  ['Outsource Consultant işi yapamadı: {x}', 'Outsource Consultant could not do the job: {x}'],
+  ['Başka kata verilen iş {}: {x}', 'Job given to another floor ({}): {x}'],
+  ['AI Ofisʼteki görev #{} iptal edildi. POCʼu yeniden göndermek için işi panoda Teslim şeridine taşı; vazgeçtiysen iptal et.', 'Job #{} in the main office was cancelled. To send the POC again, move the job to the Delivery lane on the board; if you gave up on it, cancel it.'],
+  ['Proje bir git deposu değil: {}', 'The project is not a git repository: {}'],
+  ['Canlıya alma yarıda kesildi ({}. kez). {e}', 'The deployment was interrupted (times so far: {}). {e}'],
+  ['Canlıya alma yarıda kesildi; canlı önceki sürüme döndürüldü, iş baştan canlıya alınacak.', 'The deployment was interrupted; the live office went back to the version before it and the job will be deployed again from the start.'],
+  ['{e} Ayna: {e}.', '{e} Mirror: {e}.'],
+  ['ayna önceki commit\'e alınamadı', 'the mirror could not be set back to the commit before'],
+  ['ayna beklenmeyen bir commit\'te; elle denetlenmeli', 'the mirror is at an unexpected commit; check it by hand'],
+  ['ayna temizlenemedi ({e})', 'the mirror could not be cleaned ({e})'],
+  ['Canlıya alma yarıda kesildi ve geri yükleme tamamlanamadı (eksik: {}; başarısız: {}; uyuşmayan: {}).', 'The deployment was interrupted and the restore could not be finished (missing: {}; failed: {}; different: {}).'],
+  ['{e}; geri yükleme tamamlanamadı (eksik: {}; başarısız: {}; uyuşmayan: {})', '{e}; the restore could not be finished (missing: {}; failed: {}; different: {})'],
+  ['kullanıcı geri aldı', 'the user rolled it back'],
+  ['kullanıcı istedi', 'the user asked for it'],
+  ['döngü canlıya almadan sonra üst üste {} kez hata verdi', 'the loop failed {} times in a row after the deployment'],
+  ['Başka bir canlıya alma sürüyor; ayna eşitlenemedi (sonra yeniden denenmeli)', 'Another deployment is running; the mirror could not be synchronised (try again later)'],
+  ['Yarım kalmış canlıya alma kurtarılamadı: {e}', 'An unfinished deployment could not be recovered: {e}'],
+  ['Ofisin kaynak deposu temiz değil ({e}); eşitleme yapılmadı, depo elle denetlenmeli', 'The source repository of the office is not clean ({e}); nothing was synchronised, check the repository by hand'],
+  ['Ofisin kaynak deposu yok: {}', 'The source repository of the office is missing: {}'],
+  ['git klasörü okunamadı', 'the git folder could not be read'],
+  ['git index okunamadı', 'the git index could not be read'],
+  ['yarım kalmış git işlemi: {s}', 'an unfinished git operation: {s}'],
+  ['yarım canlıya alma günlüğü okunamadı; canlı ve ayna elle denetlenmeli ({})', 'the journal of the unfinished deployment could not be read; check the live office and the mirror by hand ({})'],
+  ['Canlıya alınamadı: yarım kalmış canlıya alma kurtarılamadı. {e}', 'Not deployed: an unfinished deployment could not be recovered. {e}'],
+  ['Canlıya alınamadı: ofisin kaynak deposu temiz değil ({e})', 'Not deployed: the source repository of the office is not clean ({e})'],
+  ['Canlıya alınamadı: aday dosyalar birleştirme commit\'iyle uyuşmuyor ({}); canlıya dokunulmadı, ayna eski haline döndü.', 'Not deployed: the candidate files do not match the merge commit ({}); the live office was not touched and the mirror went back to its earlier state.'],
+  ['Canlıya alınamadı: {e}', 'Not deployed: {e}'],
+  ['Canlıya alma doğrulamadan geçmedi; geri alındı. {e}', 'The deployment did not pass the verification; it was rolled back. {e}'],
+  ['Canlıya alma doğrulamadan geçmedi ve geri alma tamamlanamadı. {e}', 'The deployment did not pass the verification and the rollback could not be finished. {e}'],
+  ['Doğrulama geçmedi; canlı yedekten TAM geri yüklenemedi (eksik: {}; başarısız: {}; uyuşmayan: {}). Canlı elle denetlenmeli.', 'The verification failed and the live office could NOT be restored completely from the backup (missing: {}; failed: {}; different: {}). Check the live office by hand.'],
+  ['{c} betik ayrıştırıldı', 'Scripts parsed: {c}'],
+  ['Ayrıştırma hatası: {}: {x} (satır {c})', 'Parse error: {}: {x} (line {c})'],
+  ['korunan kat #{c}', 'protected floor #{c}'],
+  ['korunan kat paneli #{c}', 'panel of protected floor #{c}'],
+  ['Kat yüklendi: {e}', 'Floor loaded: {e}'],
+  ['Kat yüklenemedi: {e} (yükleme denetimi geçmedi; korunan katın ham çıktısı kayda alınmadı)', 'Floor not loaded: {e} (it did not pass the loading check; the raw output of a protected floor is not recorded)'],
+  ['Kat yüklenemedi: {}: {x}', 'Floor not loaded: {}: {x}'],
+  ['Host köprüsü yanıt veriyor (ana kat, kayıt sınırından)', 'Host bridge answers (main floor, through the record boundary)'],
+  ['Host köprüsü okuyamadı (çıkış {}; ham yanıt kayda alınmadı)', 'Host bridge could not read (exit {}; its raw answer is not recorded)'],
+  ['Katalog geçersiz: {e}', 'Catalogue not valid: {e}'],
+  ['en / tr anahtar kümeleri farklı ({c} anahtar)', 'en and tr do not have the same keys (different: {c})'],
+  ['{c} anahtarda boş değer', 'keys without a text: {c}'],
+  ['{c} anahtarda yer tutucu uyuşmuyor', 'keys with different placeholders: {c}'],
+  ['Katalog geçerli (en / tr {c} anahtar)', 'Catalogue valid (en / tr, {c} keys)'],
+  ['Katalog iskelet (0 anahtar)', 'Catalogue is only a frame (0 keys)'],
+  ['Panel sunucusu yeniden başlatıldıktan sonra yanıt vermedi', 'Panel server did not answer after the restart'],
+  ['Panel yeniden başladı ({})', 'Panel restarted ({})'],
+  ['Panel sayfası açılmadı: {e} ({c}); {c} deneme, {c} sn', 'Panel page did not open: {e} ({c}); attempts: {c}, {c} s'],
+  ['Panel sayfası açılmadı: {e} ({c})', 'Panel page did not open: {e} ({c})'],
+  ['Panel sayfası açıldı: {e} ({c}. denemede, {c} sn)', 'Panel page opened: {e} (attempt {c}, {c} s)'],
+  ['Panel /api/durum yanıt vermedi ({c})', 'Panel /api/durum did not answer ({c})'],
+  ['Panel API yanıt veriyor', 'Panel API answers'],
+  ['Sayfa betiği hatalı: {}: {x}', 'Error in a page script: {}: {x}'],
+  ['Canlıdaki dosyalar adayla uyuşmuyor: {}', 'The live files do not match the candidate: {}'],
+  ['Görev dalı ({}) ofisin güncel koduyla çakıştı; birleştirilemedi. Dal yeniden ele alınmalı (canlı bu arada değişmiş).{}', 'The branch of the job ({}) conflicts with the current code of the office and could not be merged. It must be taken up again (the live office has changed meanwhile).{}'],
+  ['İstem şablonu bulunamadı: {}', 'Prompt template not found: {}'],
+  ['Paylaşılan durum dosyası kilitlenemedi ({} ms): {}', 'A shared state file could not be locked ({} ms): {}'],
+  ['Yeni proje klasörü boş değil ve bir git deposu değil: {}', 'The folder of the new project is not empty and is not a git repository: {}'],
+  ['Birleştirme beklenmeyen bir hatayla durdu: {}', 'The merge stopped on an unexpected error: {}'],
+  ['Rollback Git conflict: {e}', 'Rollback Git conflict: {e}'],
+  ['geri alma commit\'i çakıştı; ayna canlıdan eşitlendi', 'the revert commit had a conflict; the mirror was synchronised from the live office'],
+  ['geri alma commit\'i çakıştı ve ayna eşitlenemedi: {e}', 'the revert commit had a conflict and the mirror could not be synchronised: {e}'],
+  ['ayna temizlenemedi ({e}); elle denetlenmeli', 'the mirror could not be cleaned ({e}); check it by hand'],
+  ['Proje klasörü bulunamadı: {}', 'Project folder not found: {}'],
+  ['Proje klasörü bir git deposu değil: {}', 'The project folder is not a git repository: {}'],
+  ['Dal ({}) artık yok; birleştirilecek bir şey kalmadı.', 'The branch ({}) is gone; nothing is left to merge.'],
+  ['Dal ({}) zaten {}\'e birleştirilmiş; yapılacak bir şey yok.', 'The branch ({}) is already merged into {}; there is nothing to do.'],
+  ['Ana dal ({}) bu depoda yok; main değişmedi.', 'This repository has no main branch ({}); main is unchanged.'],
+  ['Ana klasörde ({}) kaydedilmemiş değişiklik var; {} değişmedi. Önce o değişiklikleri kaydet ya da geri al.', 'The main folder ({}) has changes that are not committed; {} is unchanged. Commit or undo those changes first.'],
+  ['Ana klasörde ({}) kaydedilmemiş değişiklik var; {} değişmedi.', 'The main folder ({}) has changes that are not committed; {} is unchanged.'],
+  ['Birleşik hal geçici klasörde deneniyor ({} -> {}).', 'Trying the merged state in a temporary folder ({} -> {}).'],
+  ['Birleşik hal geçici klasörde deneniyor; testler koşuyor.', 'The merged state is being tried in a temporary folder; the tests are running.'],
+  ['Geçici deneme klasörü açılamadı; {} değişmedi.', 'The temporary folder for the trial could not be opened; {} is unchanged.'],
+  ['Çakışma var; {} değişmedi. Çakışan dosyalar: {}', 'There is a conflict; {} is unchanged. Files in conflict: {}'],
+  ['Birleştirme yapılamadı; {} değişmedi. {}', 'The merge failed; {} is unchanged. {}'],
+  ['Test komutu tanımlı değil; 0 test koştu. {} değişmedi.', 'No test command is set; 0 tests ran. {} is unchanged.'],
+  ['Testlerde sayılabilen bir sonuç çıkmadı (0 test koştu); {} değişmedi. Başarısız komut: {k}', 'The tests gave no result that can be counted (0 tests ran); {} is unchanged. Failed command: {k}'],
+  ['Testlerde sayılabilen bir sonuç çıkmadı (0 test koştu); {} değişmedi.', 'The tests gave no result that can be counted (0 tests ran); {} is unchanged.'],
+  ['Testler geçmedi ({} test geçti); {} değişmedi. Başarısız komut: {k}', 'The tests did not pass ({} tests passed); {} is unchanged. Failed command: {k}'],
+  ['Testler geçmedi ({} test geçti); {} değişmedi.', 'The tests did not pass ({} tests passed); {} is unchanged.'],
+  ['Testler sonuç vermeden durdu; {} değişmedi.', 'The tests stopped without a result; {} is unchanged.'],
+  ['Birleştirme yarıda durdu; {} değişmedi. Sonra yeniden denenecek.', 'The merge stopped half-way; {} is unchanged. It is tried again later.'],
+  ['{} deneme sırasında değişti; hiçbir şey yapılmadı. Birleştir\'i yeniden dene.', '{} changed during the trial; nothing was done. Try Merge again.'],
+  ['{} ileri alınamadı; değişmedi. {}', '{} could not be moved forward; it is unchanged. {}'],
+  ['Birleştirildi: {} artık {}. Testler: {} test geçti.', 'Merged: {} is now {}. Tests: {} passed.'],
+  ['Birleştirildi: {} artık {}. Testler: {}.', 'Merged: {} is now {}. Tests: {}.'],
+  ['Bu depoda başka bir Birleştir sürüyor; biraz sonra yeniden dene.', 'Another merge is running in this repository; try again a little later.'],
+  ['Ofiste başka bir Birleştir sürüyor; biraz sonra yeniden dene.', 'Another merge is running in the office; try again a little later.'],
+  ['{w} kabul etti', '{w} accepted the work'],
+  ['{w} onayladı', '{w} approved'],
+  ['{w} düzeltme istedi', '{w} asked for changes'],
+  ['git {} başarısız ({}): {}', 'git {} failed ({}): {}'],
+  ['Teslim paketi geçerli JSON değil (baslik, aciklama, kabul).', 'The delivery package is not valid JSON (baslik, aciklama, kabul).'],
+  ['Karar çıktısı tam bir KARAR: ONAYLA/REVIZE/REDDET satırı içermelidir.', 'The decision needs exactly one line DECISION: GREENLIGHT/REVISE/DECLINE.'],
+  ['Hedef proje eksik: proje-ekle.ps1 -Proje ya da ayarlar.json > yaratici.varsayilan_proje gerekli. Görevin proje alanını düzeltip "Devam" de.', 'The target project is missing: use proje-ekle.ps1 -Proje or ayarlar.json > yaratici.varsayilan_proje. Correct the project of the job and choose "Continue".'],
+  ['Yerel uygulama çıktısı bulunamadı; sonuc-ekle.ps1 kullanın.', 'The output of the local implementation was not found; use sonuc-ekle.ps1.'],
+  ['Puanlama tam bir PUAN: 1-10 satırı içermelidir.', 'The scoring needs exactly one line SCORE: 1-10.'],
+  ['Bilinmeyen fikir hattı aşaması: {}', 'Unknown stage of the idea pipeline: {}'],
+  ['Fikir hattında bu aşamaya taşınamaz: {}', 'The idea pipeline cannot move a job to this stage: {}'],
+  ['İş zaten bu aşamada ({})', 'The job is already at this stage ({})'],
+  ['Bu aşama için önce {} gerekli; daha önceki bir şeride taşı', 'This stage needs {} first; move the job to an earlier lane'],
+  ['Teslim için onaylı karar gerekir; önce Kararʼa taşı', 'The delivery needs an approved decision; move the job to Decision first'],
+  ['Geçersiz görev kimliği: {}', 'Job number not valid: {}'],
+  ['ana_ofis_yolu yapılandırılmamış.', 'ana_ofis_yolu is not set.'],
+  ['Ana ofisin gorev-ekle.ps1 dosyası bulunamadı: {}', 'gorev-ekle.ps1 of the main office was not found: {}'],
+  ['Aynı teslim anahtarıyla birden fazla ana ofis görevi var; elle uzlaştırın.', 'More than one job of the main office has the same delivery key; put this right by hand.'],
+  ['Teslim alanı eksik: {}', 'A field of the delivery is missing: {}'],
+  ['Geçersiz teslim anahtarı.', 'The delivery key is not valid.'],
+  ['En az bir kabul ölçütü gerekli.', 'At least one acceptance criterion is needed.'],
+  ['Kabul ölçütleri boş olmayan metinler olmalıdır.', 'The acceptance criteria must be texts that are not empty.'],
+  ['Teslim kaydı başka bir ana ofise/anahtara ait.', 'The delivery record belongs to another main office or key.'],
+  ['Önceki teslimin sonucu belirsiz. Ana ofis kayıtlarını inceleyin; yinelenen görev oluşturmamak için otomatik yeniden gönderilmedi.', 'The result of the earlier delivery is not known. Look at the records of the main office; it was not sent again by itself, so that no second job is created.'],
+  ['Ana ofise teslim doğrulanamadı. {}', 'The delivery to the main office could not be confirmed. {}'],
+  ['Ana ofis görev durumu okunamadı: {}', 'The state of the job in the main office could not be read: {}'],
+  ['Ana ofis görevinin aşaması okunamadı: {}', 'The stage of the job in the main office could not be read: {}'],
+  ['Puanlama için ana ofis görevi tamamlanmış olmalıdır.', 'The scoring needs a finished job in the main office.'],
+  ['görev iptal edildi', 'the job was cancelled'],
+  ['iş programı cevap vermedi (kod {}): {}', 'the program of the job gave no answer (code {}): {}'],
+  ['iş programı çok fazla yapay zekâ çağrısı istedi', 'the program of the job asked for too many AI calls'],
+  ['Kaynak deposu main dalında değil ({})', 'The source repository is not on the main branch ({})'],
+  ['Canlıya alma kapsamı hesaplanamadı: {}', 'The scope of the deployment could not be computed: {}']];
+// The rows by kind (their marker; the history is a kind of its own): the fixed texts and the places between them
+const reportRows = { '# ': [], '## ': [], '- ': [], '': [], history: [] };
+const reportAdd = (kind, tr, en, details) => {
+  const cut = text => text.split(/\{[a-z]?\}/);
+  reportRows[kind].push({ tr: cut(tr), en: cut(en), places: (tr.match(/\{[a-z]?\}/g) || []).map(x => x.slice(1, -1)), details });
+};
+for (const [tr, en] of reportLines) { const kind = /^(?:##? |- )?/.exec(tr)[0]; reportAdd(kind, tr.slice(kind.length), en.slice(kind.length)); }
+for (const [tr, en, details] of reportHistory) reportAdd('history', tr, en, details);
 const reportLabelLine = new RegExp('^(\\s*(?:(?:[-*+>]|#{1,6})\\s+){0,3}[*_`]{0,3})(' + Object.keys(reportLabels).join('|') + ')([*_`]{0,3}\\s*:\\s*)(.*)$', 's');
 const reportWord = (map, text) => { const k = map && text.length < 200 ? normalizeDepartment(text) : ''; return k && Object.prototype.hasOwnProperty.call(map, k) ? map[k] : ''; };
 const reportTurkish = () => !!(DIL && DIL.language === 'tr');
@@ -2903,18 +3398,32 @@ function reportFit(text, parts) {
   }
   return found;
 }
-const reportIsStaff = name => !!(veri && (veri.roller || []).some(r => r.ad === name));
-function reportRow(text, kind) {
+// What a place accepts, and how its text is shown. next(text) translates a text inside a text (reportEvent)
+const reportAccepts = { n: x => !!(veri && (veri.roller || []).some(r => r.ad === x)), c: x => /^\d+$/.test(x), t: x => /^[a-z]+\/\S+$/.test(x), s: x => !/[;:|]/.test(x),
+  w: x => x.length <= 60 && /^(?:[^:;|.,]|\.(?=\S))+$/.test(x), h: x => /^@?[\w-]+$/.test(x), i: x => !x.includes(';') };
+// The checks are joined with "; " and hold "; " themselves: a new one begins with one of these words
+const reportChecks = /; (?=Hiçbir dosya|Çok fazla|Korunan dosya|Eklenen satırlarda|Doğrulama başarısız:|Çıktı klasöründe)/;
+const reportCommand = x => x.replace(/\(çıkış kodu (-?\d+)\)$/, '(exit code $1)').replace(/\(zaman aşımı\)$/, '(timed out)').replace(/\(süre doldu, koşmadı\)$/, '(the time was up, not run)');
+function reportPlace(kind, x, next) {
+  if (kind === 'x') return x;
+  if (kind === 'e') return reportWord(reportCommon, x) || (next ? next(x) : x);
+  if (kind === 'p') return x.split(reportChecks).map(next).join('; ');
+  if (kind === 'k') return x.split('; ').map(reportCommand).join('; ');
+  if (kind === 'd') return x.split(' GB boş').join(' GB free');
+  if (kind === 's') return x.split(', ').map(k => reportWord(reportCommon, k) || rolAdi(k)).join(', ');
+  const reason = /^([^\s(,;]+)(\s*[(,;].*)$/s.exec(x), yes = reason && reportWord(reportYesNo, reason[1]);
+  return reportWord(reportCommon, x) || (yes ? yes + reason[2] : x);
+}
+function reportFind(text, kind) {
   for (const row of reportRows[kind]) {
     const found = reportFit(text, row.tr);
-    if (!found || found.some((x, i) => row.places[i] === 'n' && !reportIsStaff(x))) continue;
-    return row.en.map((part, i) => {
-      if (i === row.places.length) return part;
-      const x = found[i], reason = /^([^\s(,;]+)(\s*[(,;].*)$/s.exec(x), yes = reason && reportWord(reportYesNo, reason[1]);
-      return part + (row.places[i] === 'd' ? x.split(' GB boş').join(' GB free') : reportWord(reportCommon, x) || (row.places[i] === 's' ? rolAdi(x) : yes ? yes + reason[2] : x));
-    }).join('').trimEnd();
+    if (found && found.every((x, i) => !reportAccepts[row.places[i]] || reportAccepts[row.places[i]](x))) return { row, found };
   }
-  return '';
+  return null;
+}
+function reportRow(text, kind, next) {
+  const hit = reportFind(text, kind); if (!hit) return '';
+  return hit.row.en.map((part, i) => part + (i < hit.found.length ? reportPlace(hit.row.places[i], hit.found[i], next) : '')).join('').trimEnd();
 }
 // A known heading, also with a number or ** before it and a count, a note, a colon or a dash after it ("1. Bulgular", "Bulgular (2)", "Özet:")
 function reportHeading(text) {
@@ -2948,6 +3457,62 @@ function reportWords(text) {
   }).join('\n');
 }
 const reportMd = text => md(reportWords(text));
+// A note above a diff ("# (değişiklik yok)")
+const reportNote = line => reportTurkish() ? line : reportLine(line, false);
+// The reasons of several tools are joined with " | "; any other " | " belongs to a command, a program or an agent (the last tool can be cut off)
+const reportTools = /( \| ?)(?=[a-z]+\/\S+: |[a-z]*(?:\/\S*)?\.\.\.$)/;
+// The report of the check after a deployment: in a history its lines stand in one line ("38 betik ayrıştırıldı Kat yüklendi: ana ...")
+const reportCheck = /^(?:Canlıya alma doğrulamadan geçmedi; geri alındı\. )?(?:\d+ betik ayrıştırıldı|Ayrıştırma hatası: ).* (?=Ayrıştırma hatası: |Kat yüklen|Host köprüsü |Katalog |Panel |Sayfa betiği )/s;
+const reportCheckLine = / (?=Ayrıştırma hatası: |Kat yüklen(?:di|emedi): |Host köprüsü (?:yanıt|okuyamadı)|Katalog (?:geçersiz: |geçerli |iskelet )|Panel (?:sunucusu yeniden|yeniden başladı|sayfası açıl|\/api\/durum yanıt|API yanıt)|Sayfa betiği hatalı: )/;
+// A text that the engine wrote: one sentence, several ("a; b", "#12 tamamlandı, #13 tamamlandı") or the reasons of several tools
+// ("claude/opus: a | codex/x: b"). A part without a row stays as it is. Texts inside texts: a few levels are enough
+function reportEvent(text, depth = 0) {
+  const all = String(text || '');
+  if (!all || all.length > 5000 || depth > 6 || reportTurkish()) return all;
+  const next = part => reportEvent(part, depth + 1);
+  if (reportCheck.test(all)) return all.split(reportCheckLine).map(next).join('. ');
+  const tools = all.split(reportTools); if (tools.length > 1) return tools.map((x, i) => i % 2 ? x : next(x)).join('');
+  const whole = reportRow(all, '', next) || reportRow(all, 'history', next); if (whole) return whole;
+  // A shortened text ("Codex kullanım sınırı (13:2..."): the sentence before the cut, with the time as far as it is there
+  const cut = all.endsWith('...') && /^([^()]*[^\s().])( ?\([^()]*)?\.\.\.$/s.exec(all), start = cut ? reportRow(cut[1], '', next) || reportRow(cut[1], 'history', next) : '';
+  if (start) return start + (/^ ?\(\d\d:\d{0,2}/.exec(cut[2] || '') || [''])[0] + '...';
+  if (all.includes('; ')) return all.split('; ').map(next).join('; ');
+  const list = all.includes(', ') ? all.split(', ').map(x => reportRow(x, 'history', next)) : [''];
+  return list.every(Boolean) ? list.join(', ') : all;
+}
+// Words that the engine puts before (or in place of) the words of the user or of an agent: [event, Turkish, English]
+const reportOpenings = [[/^kullanıcı karttan /, /^telefon:(?= |$)/, 'phone:'], [/^Engineering Manager İK'dan işe alım istedi$/, /^aranan:(?= |$)/, 'wanted:'],
+  [/^kullanıcı kapattı: artık gerekmiyor/, /^((?:#\S+ kartında kapatıldı: )?)Artık gerekmiyor\.$/, '$1No longer needed.'], [/^kullanıcı kapattı: artık gerekmiyor/, /^(#\S+) kartında kapatıldı:(?= |$)/, 'closed on card $1:'],
+  [/^kullanıcı panoda taşıdı: /, /^eski teslim arşivlendi:(?= teslim)/, 'earlier delivery archived:'],
+  [/^Incident Manager devam ettirdi$/, /^Takılmayı gidermek için açılan (#\S+ \(.{1,300}?\)) tamamlandı\.(?= |$)/, 'Job $1, opened to get this job going again, is done.'],
+  [/ birlikte çalıştı; /, /^## Yapılanlar(?= )/, '## Done']];
+// The details of an event. Notes of the user and texts of agents stay; only the words of the engine before them are translated
+function reportDetail(event, text) {
+  const all = String(text || ''), name = String(event || '');
+  if (!all || reportTurkish()) return all;
+  const hit = reportFind(name, 'history');
+  if (event === 'AI Ofisʼte yeniden yürüyor') return asamaAdi(all);   // the bare name of a stage ("tamamla")
+  if (hit && hit.row.details) return reportWord(reportCommon, all) || reportEvent(all);
+  return reportOpenings.reduce((shown, [of, start, english]) => of.test(name) ? shown.replace(start, english) : shown, all);
+}
+// The box of a closed job shows the note of the user, or the engine's own text when the user wrote nothing
+const reportClosed = text => reportDetail('kullanıcı kapattı: artık gerekmiyor', text);
+// A notification is stored in the language of the day; only the reason that the engine put into its own frame text can still be Turkish
+const reportFrames = [['notify.jobWaits.body', '#{ID} waits until {TIME} and goes on by itself. Reason: {REASON}'],
+  ['notify.incidentFailed.body', '#{NO}: {REASON} Incident Manager could not investigate it either. To continue, press "Continue" in the panel.'],
+  ['notify.taskStuck.body', '#{ID}: {REASON} To continue, press "Continue" in the panel or run durum.ps1 -Devam {ID}'],
+  ['notify.taskCompleted.notMerged', 'Not merged: {REASON} After fixing the cause, you can retry with Merge in the panel.']];
+function reportNotice(text) {
+  const all = String(text || '');
+  if (!all || reportTurkish()) return all;
+  for (const [key, english] of reportFrames) {
+    const [before, after] = dilMetni(key, english).split('{REASON}').map(x => x.split(/\{[A-Z]+\}/));
+    if (!after) continue;
+    const opening = before[before.length - 1], start = all.indexOf(opening), from = start + opening.length, end = after[0] ? all.lastIndexOf(after[0]) : all.length;
+    if (start >= 0 && end >= from && (before.length === 1 || all.startsWith(before[0]))) return all.slice(0, from) + reportEvent(all.slice(from, end)) + all.slice(end);
+  }
+  return all;
+}
 // ---------------------------------------------------------------- report words end
 // ---------------------------------------------------------------- dil seçici (E01b): katın dili; metinler /api/lang kataloğundan
 // Seçici yalnız katalog gelince görünür (eski sunucuda gizli kalır). Kayıt POST /api/lang (anahtar ve kat başlığıyla, api()).
@@ -3177,8 +3742,8 @@ function kisiAyrintisi(r, v) {
     E('div', { class: 'mb-satir' }, E('span', { class: 'mb-etiket', text: r.arac_kaynak === ARAC_SIMDI ? dilMetni('panel.toolNow', 'Now') : dilMetni('panel.toolNext', 'Next') }),
       E('span', { class: 'arac-chip' + (r.arac ? '' : ' yok'), text: r.arac ? aracMetni(r.arac) : dilMetni('panel.noTool', 'no suitable tool'), title: r.son_kullanilan ? dilMetni('panel.lastTaskToolTitle', 'Used in the last task: {TOOL}', { TOOL: r.son_kullanilan }) : '' })),
     (r.zincir || []).length ? E('ul', { class: 'zincir', 'aria-label': dilMetni('panel.fallbackChain', 'Fallback chain') }, ...r.zincir.map(z =>
-      E('li', { class: (z.neden ? 'kisitli' : '') + (z.kimlik === r.arac ? ' secili' : ''), title: z.neden || dilMetni('panel.available', 'available') },
-        E('span', { class: 'zn' }), E('span', { class: 'zk', text: aracMetni(z.kimlik) }), z.neden ? E('span', { class: 'zneden', text: z.neden }) : null))) : null,
+      E('li', { class: (z.neden ? 'kisitli' : '') + (z.kimlik === r.arac ? ' secili' : ''), title: reportEvent(z.neden) || dilMetni('panel.available', 'available') },
+        E('span', { class: 'zn' }), E('span', { class: 'zk', text: aracMetni(z.kimlik) }), z.neden ? E('span', { class: 'zneden', text: reportEvent(z.neden) }) : null))) : null,
     (sure.textContent || r.not) ? E('div', { class: 'mb-alt' }, sure, r.not ? E('span', { text: r.not }) : null) : null,
     r.bugun && r.bugun.cagri ? E('div', { class: 'mb-alt' }, E('span', { text: dilMetni('panel.callsToday', '{CALLS} agent calls today · {TOKENS} tokens', { CALLS: r.bugun.cagri, TOKENS: sayiKisa(r.bugun.toplam) }) })) : null,
     r.uzmanlik ? E('div', { class: 'kk-uzm', text: r.uzmanlik }) : null,
@@ -3343,7 +3908,7 @@ function yonetimCiz(v) {
   const oz = [];
   if (y.ozet) oz.push(E('p', { class: 'yt-ozet', text: y.ozet }));
   else oz.push(E('p', { class: 'soluk', text: dilMetni('panel.cto.about', 'While the office is idle the CTO reviews the recent period of the team: job outcomes, returns to a new round, stuck and cancellation reasons, resource use, unmerged branches. It turns lessons learned into team principles sent with every job, prioritises jobs not yet started and suggests jobs (you approve the suggestions).') }));
-  if (y.durum === 'basarisiz' && y.hata) oz.push(E('div', { class: 'kutu uyari', text: dilMetni('panel.cto.lastAttemptFailed', 'Last attempt failed: {ERROR}', { ERROR: y.hata }) }));
+  if (y.durum === 'basarisiz' && y.hata) oz.push(E('div', { class: 'kutu uyari', text: dilMetni('panel.cto.lastAttemptFailed', 'Last attempt failed: {ERROR}', { ERROR: reportEvent(y.hata) }) }));
   if ((y.oncelik_degisiklikleri || []).length) oz.push(E('div', { class: 'soluk', text: dilMetni('panel.cto.priorityChanges', 'Priority changes: ') + y.oncelik_degisiklikleri.map(d => `#${noKisa(d.gorev)} ${d.onceki} → ${d.yeni}`).join(', ') }));
   $('#ytOzet').replaceChildren(...oz);
   $('#ytOneriler').replaceChildren(...(y.oneriler || []).map(o => oneriEl(o)));
@@ -3541,7 +4106,7 @@ function zincirCiz(odak) {
     const tasi = (j, k) => { const [x] = kr.zincir.splice(i, 1); kr.zincir.splice(j, 0, x); zincirCiz({ i: j, k }); };
     return E('li', { class: 'kz-satir' + (neden ? ' kisitli' : '') },
       E('span', { class: 'kz-sira', text: String(i + 1) }), E('span', { class: 'kz-arac ' + z.arac, title: z.arac }),
-      sec, efor, neden ? E('span', { class: 'kz-neden', text: neden, title: neden }) : null,
+      sec, efor, neden ? E('span', { class: 'kz-neden', text: reportEvent(neden), title: reportEvent(neden) }) : null,
       E('button', { class: 'kz-ikon', type: 'button', text: '↑', 'aria-label': dilMetni('panel.card.moveUp', 'Move model {NUMBER} up', { NUMBER: i + 1 }), disabled: i === 0, dataset: { k: 'yukari' }, onclick: () => tasi(i - 1, 'yukari') }),
       E('button', { class: 'kz-ikon', type: 'button', text: '↓', 'aria-label': dilMetni('panel.card.moveDown', 'Move model {NUMBER} down', { NUMBER: i + 1 }), disabled: i === kr.zincir.length - 1, dataset: { k: 'asagi' }, onclick: () => tasi(i + 1, 'asagi') }),
       E('button', { class: 'kz-ikon', type: 'button', text: '✕', 'aria-label': dilMetni('panel.card.removeModel', 'Remove model {NUMBER}', { NUMBER: i + 1 }), disabled: kr.zincir.length <= 1, dataset: { k: 'sil' }, onclick: () => { kr.zincir.splice(i, 1); zincirCiz({ i: Math.min(i, kr.zincir.length - 1), k: 'sil' }); } }));
@@ -3941,7 +4506,7 @@ function kartNotu(g) {
   if (g.asama === 'takildi' && g.cozum_durumu === 'kullanici' && g.cozum_kullaniciya) return E('div', { class: 'gk-cozum', text: '🙋 ' + kes(g.cozum_kullaniciya, 170) });
   if ((g.asama === 'yardim' || g.asama === 'yardim_bekliyor') && g.yardim_istek) return E('div', { class: 'gk-cozum', text: `🙋 ${kisaRolAdi(g.yardim_isteyen) || dilMetni('panel.teamLower', 'team')}: ${kes(g.yardim_istek, 150)}` });
   if (g.asama === 'takildi' && g.cozum_teshis) return E('div', { class: 'gk-cozum', text: '🔧 ' + kes(g.cozum_teshis, 170) });
-  if (g.son_hata && !['tamam', 'iptal'].includes(g.asama)) return E('div', { class: 'gk-hata', text: kes(String(g.son_hata), 150) });
+  if (g.son_hata && !['tamam', 'iptal'].includes(g.asama)) return E('div', { class: 'gk-hata', text: kes(reportEvent(g.son_hata), 150) });
   return null;
 }
 function kokNedenEtiketi(g) {
@@ -4207,14 +4772,14 @@ function sayaclariCiz(v) {
     kutu(dilMetni('panel.counter.calls', '{TOOL} calls', { TOOL: 'Claude' }), s.claude, s.pay && s.pay.claude ? 0 : s.sinir.claude, 'claude'), kutu(dilMetni('panel.counter.calls', '{TOOL} calls', { TOOL: 'Codex' }), s.codex, s.sinir.codex, 'codex')];
   if (gemini) liste.push(kutu(dilMetni('panel.counter.calls', '{TOOL} calls', { TOOL: 'Gemini' }), s.gemini, s.sinir.gemini, 'gemini'));
   $('#sayaclar').replaceChildren(...liste);
-  $('#kilitler').replaceChildren(...(v.kilitler || []).map(k => E('li', { text: dilMetni('panel.counter.locked', 'Restricted: {KEY} — {REASON} (until {TIME})', { KEY: k.anahtar, REASON: k.neden, TIME: saatMetni(k.bitis) }) })));
+  $('#kilitler').replaceChildren(...(v.kilitler || []).map(k => E('li', { text: dilMetni('panel.counter.locked', 'Restricted: {KEY} — {REASON} (until {TIME})', { KEY: k.anahtar, REASON: reportEvent(k.neden), TIME: saatMetni(k.bitis) }) })));
 }
 function bildirimleriCiz(v) {
   const l = v.bildirimler || [];
   if (!l.length) { $('#bildirimler').replaceChildren(E('li', {}, E('span', { class: 'soluk', text: dilMetni('panel.noNotifications', 'No notifications yet.') }))); return; }
   $('#bildirimler').replaceChildren(...l.map(b => E('li', {},
     E('span', { class: 'b-zaman', text: tarihSaat(b.zaman) }), E('span', { class: 'b-baslik' + (b.onem === 'yuksek' ? ' yuksek' : ''), text: b.baslik }),
-    E('span', { class: 'b-metin', text: b.metin }))));
+    E('span', { class: 'b-metin', text: reportNotice(b.metin) }))));
 }
 let gunlukImza = '';
 function gunlukCiz(v) {
@@ -4877,7 +5442,7 @@ function kullanimCiz(d) {
       E('th', { class: 'gizle-m', text: dilMetni('panel.usage.colTool', 'Tool') }), E('th', { class: 'sag', text: dilMetni('panel.tokenLabel', 'Token') }), E('th', { class: 'sag', text: dilMetni('panel.usage.colContext', 'Context') }), E('th', { class: 'sag gizle-m', text: dilMetni('panel.usage.colTime', 'Duration') }))),
     E('tbody', {}, ...son.map(c => E('tr', {},
       E('td', { text: tarihSaat(c.zaman) }), E('td', { text: rolAdi(c.rol) }),
-      E('td', {}, etiketAdi(c.etiket), c.basarili ? null : E('span', { class: 'hata-yazi', title: c.hata || '', text: dilMetni('panel.usage.failedSuffix', ' · failed') })),
+      E('td', {}, etiketAdi(c.etiket), c.basarili ? null : E('span', { class: 'hata-yazi', title: reportEvent(c.hata), text: dilMetni('panel.usage.failedSuffix', ' · failed') })),
       E('td', { class: 'gizle-m' }, c.gorev ? E('button', { class: 'baglanti', type: 'button', text: '#' + noKisa(c.gorev), onclick: () => gorevAc(c.gorev) }) : E('span', { class: 'soluk', text: '—' })),
       E('td', { class: 'gizle-m mono', text: aracMetni(c.arac) }), E('td', { class: 'sag', text: sayiKisa(c.toplam) }),
       E('td', { class: 'sag', text: c.yuzde != null ? yuzdeMetni(Math.round(c.yuzde)) : '—' }), E('td', { class: 'sag gizle-m', text: sureMetni(c.sure_sn) })))));
@@ -5090,7 +5655,7 @@ function katYazismaSekmesi(d) {
       E('h4', { text: dilMetni('panel.tab.brief', 'Brief') }), reportMd(y.brif || dilMetni('panel.empty', '(empty)'))];
     if ((y.kabul || []).length) parca.push(E('h4', { text: dilMetni('panel.floorMsg.acceptance', 'Acceptance') }), E('ul', null, y.kabul.map(k => E('li', { text: k }))));
     if (y.sonuc && (y.sonuc.rapor || y.sonuc.ham)) parca.push(E('h4', { text: dilMetni('panel.floorMsg.result', 'Returned result (Comms report)') }), reportMd(y.sonuc.rapor || y.sonuc.ham));
-    parca.push(E('h4', { text: dilMetni('panel.floorMsg.flow', 'Flow') }), E('ul', null, (y.gecmis || []).map(o => E('li', { text: `${tarihSaat(o.zaman)} · ${o.olay}${o.kim ? ' (' + o.kim + ')' : ''}` }))));
+    parca.push(E('h4', { text: dilMetni('panel.floorMsg.flow', 'Flow') }), E('ul', null, (y.gecmis || []).map(o => E('li', { text: `${tarihSaat(o.zaman)} · ${reportEvent(o.olay)}${o.kim ? ' (' + o.kim + ')' : ''}` }))));
     return parca.filter(Boolean);
   });
 }
@@ -5100,7 +5665,7 @@ const CANLI_DURUM = {
   get bekliyor() { return dilMetni('panel.deploy.waiting', '⏸️ Waiting for your approval (automatic deploy is off)'); }, get degisiklik_yok() { return dilMetni('panel.deploy.noChange', 'There was no code change to deploy'); } };
 function canliSekmesi(d, g) {
   const c = g.canliya_alim || {};
-  const p = [E('div', { class: 'kutu' }, `${CANLI_DURUM[c.durum] || c.durum || ''}${c.zaman ? ' · ' + tarihSaat(c.zaman) : ''}` + (c.dosya_sayisi ? ' · ' + dilMetni('panel.deploy.files', '{COUNT} files', { COUNT: c.dosya_sayisi }) : '') + (c.neden ? ' · ' + c.neden : ''))];
+  const p = [E('div', { class: 'kutu' }, `${CANLI_DURUM[c.durum] || c.durum || ''}${c.zaman ? ' · ' + tarihSaat(c.zaman) : ''}` + (c.dosya_sayisi ? ' · ' + dilMetni('panel.deploy.files', '{COUNT} files', { COUNT: c.dosya_sayisi }) : '') + (c.neden ? ' · ' + reportEvent(c.neden) : ''))];
   const dugme = (metin, yol, soru) => E('button', { class: 'dugme kucuk', type: 'button', text: metin, onclick: async () => {
     if (!await onayla(metin, soru, metin)) return;
     try { const r = await api(yol, { id: g.id }); tost(r.cikti || dilMetni('common.ok', 'OK')); setTimeout(yenile, 1500); } catch (e) { tost(e.message, true); }
@@ -5170,7 +5735,7 @@ function birlestirSonucu(s) {
     if (s.main_commit) ic.push(E('div', {}, dilMetni('panel.merge.newCommit', 'New main commit: '), kopyaDugmesi(String(s.main_commit), 'main commit')));
     ic.push(E('div', { text: dilMetni('panel.merge.tests', 'Tests: {PASSED}/{TOTAL} passed', { PASSED: Number(s.gecen) || 0, TOTAL: Number(s.toplam) || 0 }) }));
   } else if (s.durum === 'reddedildi' && Number(s.toplam) > 0) ic.push(E('div', { text: dilMetni('panel.merge.tests', 'Tests: {PASSED}/{TOTAL} passed', { PASSED: Number(s.gecen) || 0, TOTAL: Number(s.toplam) }) }));
-  if (s.neden && s.durum !== 'birlestirildi') ic.push(E('div', { class: 'birlestir-neden', text: s.neden }));
+  if (s.neden && s.durum !== 'birlestirildi') ic.push(E('div', { class: 'birlestir-neden', text: reportEvent(s.neden) }));
   const c = (s.cakisan || []).filter(Boolean);
   if (c.length) ic.push(E('div', {}, E('b', { text: dilMetni('panel.merge.conflicts', 'Conflicting files:') }), E('ul', { class: 'teslim-satirlar' }, c.map(f => E('li', {}, E('code', { text: String(f) }))))));
   return E('div', { class: sinif, role: 'status' }, ...ic);
@@ -5210,13 +5775,13 @@ function birlestirBolumu(d, g) {
 }
 function ozetSekmesi(d, g) {
   const parca = [];
-  if (g.asama === 'tamam' && g.kapatildi) parca.push(E('div', { class: 'kutu', text: dilMetni('panel.summary.closed', 'Closed: no longer needed') + (g.kapatildi.neden ? ' · ' + g.kapatildi.neden : '') + (g.kapatildi.zaman ? ' · ' + tarihSaat(g.kapatildi.zaman) : '') }));
+  if (g.asama === 'tamam' && g.kapatildi) parca.push(E('div', { class: 'kutu', text: dilMetni('panel.summary.closed', 'Closed: no longer needed') + (g.kapatildi.neden ? ' · ' + reportClosed(g.kapatildi.neden) : '') + (g.kapatildi.zaman ? ' · ' + tarihSaat(g.kapatildi.zaman) : '') }));
   const teslimK = teslimBolumu(d, g);
   if (teslimK) parca.push(teslimK);
   else if (g.asama === 'tamam' && g.ozet) parca.push(E('div', { class: 'kutu iyi', text: g.ozet }));
   const birK = birlestirBolumu(d, g);
   if (birK) parca.push(birK);
-  if (g.son_hata) parca.push(E('div', { class: 'kutu hata', text: g.son_hata }));
+  if (g.son_hata) parca.push(E('div', { class: 'kutu hata', text: reportEvent(g.son_hata) }));
   if (g.sonraki_deneme && new Date(g.sonraki_deneme) > new Date()) parca.push(E('div', { class: 'kutu uyari', text: dilMetni('panel.summary.retry', 'The last step failed; retry around {TIME} (attempt {ATTEMPT}).', { TIME: tarihSaat(g.sonraki_deneme), ATTEMPT: g.deneme }) }));
   if (d.bekleyen_geri_bildirim) parca.push(E('div', { class: 'kutu uyari', text: dilMetni('panel.summary.roundLimit', 'Round limit reached. Continuing allows one more round using the latest feedback below (see the last round on the Rounds tab).') }));
   // Ekip içi yardım hakkı: sayaç ve sıfırlama düğmesi
@@ -5283,9 +5848,9 @@ function ozetSekmesi(d, g) {
     const kotu = /başarısız|takıldı|reddetti|düzeltme|kaldı|iptal/i.test(x.olay || '');
     const iyi = /hazır|bitti|geçti|onayladı|kabul etti|commit/i.test(x.olay || '');
     return E('li', { class: kotu ? 'zc-hata' : iyi ? 'zc-iyi' : '' },
-      E('div', { class: 'zc-ust' }, E('span', { class: 'zc-zaman', text: tarihSaat(x.zaman) }), asamaRozeti(x.asama, asamaAdi(x.asama)), E('span', { class: 'zc-olay', text: x.olay }),
+      E('div', { class: 'zc-ust' }, E('span', { class: 'zc-zaman', text: tarihSaat(x.zaman) }), asamaRozeti(x.asama, asamaAdi(x.asama)), E('span', { class: 'zc-olay', text: reportEvent(x.olay) }),
         x.tur ? E('span', { class: 'zc-zaman', text: dilMetni('panel.history.round', 'round {NUMBER}', { NUMBER: x.tur }) }) : null),
-      (x.arac || x.ayrinti) ? E('div', { class: 'zc-ayrinti', text: [x.arac ? `${aracMetni(x.arac)}${x.sure_sn ? ` · ${sureMetni(x.sure_sn)}` : ''}` : '', x.ayrinti].filter(Boolean).join(' — ') }) : null);
+      (x.arac || x.ayrinti) ? E('div', { class: 'zc-ayrinti', text: [x.arac ? `${aracMetni(x.arac)}${x.sure_sn ? ` · ${sureMetni(x.sure_sn)}` : ''}` : '', reportDetail(x.olay, x.ayrinti)].filter(Boolean).join(' — ') }) : null);
   })));
   return parca;
 }
@@ -5438,7 +6003,7 @@ function diffCiz(metin) {
     else if (s.startsWith('-')) c = 'd-sil';
     else if (s.startsWith('@@')) c = 'd-hunk';
     else if (s.startsWith('#')) c = 'd-not';
-    const sp = document.createElement('span'); if (c) sp.className = c; sp.textContent = s + '\n'; parca.append(sp);
+    const sp = document.createElement('span'); if (c) sp.className = c; sp.textContent = (c === 'd-not' || satirlar.length === 1 ? reportNote(s) : s) + '\n'; parca.append(sp);
   }
   pre.append(parca);
   return pre;
