@@ -141,7 +141,7 @@ For Claude the office reads the real percentages of your plan. For Codex and Gem
 ## Good to know
 
 - Windows only.
-- The project began in Turkish. File names, function names and most code comments are Turkish. The panel and the prompts are English, with a switch to Turkish. The window of the team, the log, the history of a job and most error reasons are still in Turkish.
+- The project began in Turkish. File names, function names and most code comments are Turkish. The panel and the prompts are English, with a switch to Turkish. The report files keep fixed Turkish words, headings and short notes of the engine, for example `KARAR: ONAY` and `KARAR: DUZELT`; the English panel shows them in English (`DECISION: APPROVE`, `DECISION: FIX`). The window of the team, the log, the history of a job, the notes above a diff and most error reasons are still in Turkish.
 - The Data and Analytics floor needs your own SAP servers; describe them in `katlar\data-analytics\bilgi\sap-ortami.md`.
 - Use one copy per Windows account: a second copy shares the names of the locks and of the automatic start.
 - AI makes mistakes. Read a change before you merge it.

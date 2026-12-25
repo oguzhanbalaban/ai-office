@@ -390,7 +390,7 @@
   "innovationLab.motto": "from idea to evidence",
   "innovationLab.moveCost": "Cost is recalculated, then a decision is made.",
   "innovationLab.moveCritique": "Critique is rewritten and later stations run again.",
-  "innovationLab.moveDecision": "Head of Product decides again (ONAYLA / REVIZE / REDDET).",
+  "innovationLab.moveDecision": "Head of Product decides again (GREENLIGHT / REVISE / DECLINE).",
   "innovationLab.moveDelivery": "The approved POC is repackaged and sent to Main office as a new job (local delivery if no bridge). The old delivery is archived; the previous Main office job is retained.",
   "innovationLab.moveIdeas": "Ideas are generated again, then critique, POC plan, cost and decision run again. Existing deliveries are archived.",
   "innovationLab.movePlan": "Creative Director rewrites the plan, then the job runs in a new round.",
